@@ -12,6 +12,7 @@ Read the files in `rules/` before changing code. Each file is one rule, with the
 | [rules/css-variables.md](rules/css-variables.md) | Colors, shadows, radii… are CSS variables, never hard-coded in `className`  |
 | [rules/i18n.md](rules/i18n.md)                   | Locale files are flat `a.b.c` keys, no nested objects                       |
 | [rules/testing.md](rules/testing.md)             | Test first, unit and DOM tests, what this game must always test             |
+| [rules/commits.md](rules/commits.md)             | Commit message and PR title format, scopes, no agent signature              |
 | [rules/a11y.md](rules/a11y.md)                   | Accessibility and web interface guidelines (Vercel)                         |
 
 To add a rule: create `rules/<name>.md` and add one row to the table above.
