@@ -133,6 +133,32 @@ describe('Fail cards needed', () => {
   });
 });
 
+describe('the result of one quest', () => {
+  test('is unknown until the last card is in', () => {
+    const state = GamePlay.startQuest({ state: atTeam(7), fails: 1 });
+    const [playerId] = QuestRules.getTeam({ state });
+    const partly = play({ state, playerId, card: QuestCards.SUCCESS });
+
+    expect(QuestRules.isFailed({ state: partly, questIndex: 0 })).toBeNull();
+    expect(QuestRules.isFailed({ state, questIndex: 4 })).toBeNull();
+  });
+
+  test.each([
+    [1, 0, false],
+    [4, 1, false],
+    [4, 2, true],
+    [1, 1, true],
+  ])('quest %i with %i Fail: failed %p', (quest, fails, isFailed) => {
+    const before = GamePlay.playQuests({
+      state: atTeam(7),
+      fails: [0, 0, 1].slice(0, quest - 1),
+    });
+    const state = GamePlay.playQuest({ state: before, fails });
+
+    expect(QuestRules.isFailed({ state, questIndex: quest - 1 })).toBe(isFailed);
+  });
+});
+
 describe('after a quest', () => {
   test('the next quest starts with the next leader and no rejection', () => {
     let state = atTeam(5);

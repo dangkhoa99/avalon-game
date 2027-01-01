@@ -80,20 +80,30 @@ export class QuestRules {
     return fails.length;
   }
 
+  /** `null` until the quest is resolved. */
+  static isFailed(opts: { state: TGameState; questIndex: number }): boolean | null {
+    const failCount = this.getFailCount(opts);
+
+    if (failCount === null) {
+      return null;
+    }
+
+    return failCount >= this.getPlayerCountRule(opts).failsNeeded[opts.questIndex];
+  }
+
   /** Resolved quests only. */
   static getScore(opts: { state: TGameState }): { succeeded: number; failed: number } {
-    const { failsNeeded } = this.getPlayerCountRule(opts);
     const score = { succeeded: 0, failed: 0 };
     const questIndexes = [...opts.state.quests.keys()];
 
     for (const questIndex of questIndexes) {
-      const failCount = this.getFailCount({ state: opts.state, questIndex });
+      const isFailed = this.isFailed({ state: opts.state, questIndex });
 
-      if (failCount === null) {
+      if (isFailed === null) {
         continue;
       }
 
-      if (failCount >= failsNeeded[questIndex]) {
+      if (isFailed) {
         score.failed += 1;
       } else {
         score.succeeded += 1;

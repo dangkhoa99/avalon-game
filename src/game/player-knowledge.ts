@@ -39,6 +39,24 @@ export class PlayerKnowledge {
     [Roles.MINION]: this.FELLOW_EVIL,
   };
 
+  /** The viewer's own card. */
+  static resolveOwn(opts: { players: readonly IPlayer[]; playerId: string }): {
+    role: TRole;
+    side: TSide;
+  } {
+    const player = opts.players.find((candidate) => {
+      return candidate.id === opts.playerId;
+    });
+
+    if (!player) {
+      throw ApplicationError.getError({
+        message: '[PlayerKnowledge.resolveOwn] unknown player | pass the id of a seated player',
+      });
+    }
+
+    return { role: player.role, side: RoleSides.BY_ROLE[player.role] };
+  }
+
   /** The side of the player the Lady looked at. Show it to the holder only. */
   static resolveLadySide(opts: { state: TGameState }): TSide {
     const { state } = opts;

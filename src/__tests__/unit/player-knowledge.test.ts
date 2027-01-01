@@ -1,4 +1,4 @@
-import { KnowledgeReasons, Roles } from '@/constants';
+import { KnowledgeReasons, Roles, Sides } from '@/constants';
 import { PlayerKnowledge, RoleDealer, Shuffle } from '@/game';
 import { describe, expect, test } from 'bun:test';
 import { GameBuilder } from '../helpers/game';
@@ -79,6 +79,21 @@ describe('what each role knows', () => {
     }
 
     expect(merlinFirst.size).toBe(2);
+  });
+});
+
+describe('what a player is', () => {
+  test.each([
+    ['p0', MERLIN, Sides.GOOD],
+    ['p6', OBERON, Sides.EVIL],
+  ])('%s is the %s', (playerId, role, side) => {
+    expect<unknown>(PlayerKnowledge.resolveOwn({ players, playerId })).toEqual({ role, side });
+  });
+
+  test('an unknown player is refused', () => {
+    expect(() => {
+      return PlayerKnowledge.resolveOwn({ players, playerId: 'nobody' });
+    }).toThrow('[PlayerKnowledge.resolveOwn]');
   });
 });
 

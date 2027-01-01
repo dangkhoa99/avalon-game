@@ -23,8 +23,11 @@ import { GameBuilder } from '../helpers/game';
 
 const GAMES = 1000;
 
-/** Well above 10 reveals, 5 quests of 5 proposals, votes and cards, the Lady and the Assassin. */
-const MAX_STEPS = 110;
+/**
+ * The longest game: 10 reveals; 5 quests, each with 5 proposals and 5 votes, up to 5 cards and
+ * one continue; the Lady 3 times, named then left; 1 assassination.
+ */
+const MAX_STEPS = 10 + 5 * (5 * 2 + 5 + 1) + 3 * 2 + 1;
 
 const pick = <Item>(items: readonly Item[], rng: () => number): Item => {
   return items[Math.floor(rng() * items.length)];
