@@ -109,12 +109,25 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | H4 | Rời ván, chơi tiếp, tạo ván mới khi có ván lưu | Chơi tiếp đúng chỗ; ván cũ chỉ mất sau khi xác nhận | đạt |
 | H5 | Chơi lại cùng nhóm | Giữ tên, chỗ ngồi, bộ vai; vai chia lại; không còn gì của ván trước | đạt |
 | H6 | Tắt mạng, mở lại bản build và chơi | Mở và chơi được | đạt |
-| H7 | 10 người, tên 14 ký tự, 320x568 và 390x844, chữ 130%, hai nền, hai ngôn ngữ | Không tràn, không mất nút, đổi ngôn ngữ giữa ván không hỏng gì | lỗi: máy nằm ngang 640x360, huy hiệu ghế hàng trên bị cắt vài px; dọc thì đạt. Đang sửa |
+| H7 | 10 người, tên 14 ký tự, 320x568 và 390x844, chữ 130%, hai nền, hai ngôn ngữ | Không tràn, không mất nút, đổi ngôn ngữ giữa ván không hỏng gì | đạt sau sửa: da81209 |
 | H8 | Bật giảm chuyển động, chơi một nhiệm vụ | Chơi được, không kẹt ở đếm phiếu, lật lá, ám sát | đạt |
 | H9 | Màn kết thúc của cả bốn cách | Đúng phe thắng, lý do, vai từng người, lá từng người ở mỗi NV, người bị Sát thủ chọn | đạt |
-| H10 | Lịch sử giữa ván | Đúng đội trưởng, đội, tỷ số, người từ chối của từng đội; NV mới nhất ở trên | lỗi: ván đã xong vẫn ghi "đang chơi"; đã sửa ở 9ec2481, chờ chạy lại |
+| H10 | Lịch sử giữa ván | Đúng đội trưởng, đội, tỷ số, người từ chối của từng đội; NV mới nhất ở trên | đạt sau sửa: 9ec2481 |
 | H11 | Trang Luật chơi | Bảng số người và nhãn "2x" đúng PLAN mục 1; nút lên đầu trang đúng DESIGN | đạt |
 
 ## Kết quả
 
-Chưa chạy lần nào.
+Ngày 2027-01-01, bản `a250f43`: **69/69 đạt**, không có chỗ lộ bí mật, không sai luật. Chơi bằng Chromium trên máy tính với thao tác chạm thật, hai người test độc lập với người viết code.
+
+Lỗi tìm ra khi chơi thử, đều đã sửa và chạy lại:
+
+| Lỗi | Sửa ở |
+| --- | --- |
+| Tab "Chỗ ngồi" tắt nút "Chọn vai" mà không nói vì sao | `ef3cabb` |
+| Lịch sử của ván đã xong vẫn ghi "đang chơi" | `9ec2481` |
+| Tiếng Anh ghi "1 Fail cards" | `2d9d51e` |
+| Trình đọc màn hình đọc tiếng Anh khi kéo đổi chỗ | `623ea58` |
+| Máy nằm ngang cắt mất mép huy hiệu của ghế hàng trên | `da81209` |
+| Vừa đổi nền mà chạm nút khác thì mất chạm | `a250f43` |
+
+Chưa kiểm tra: điện thoại thật, Safari, Firefox, trình đọc màn hình thật, gõ Telex hoặc VNI trên bàn phím điện thoại. Chuyển app và khóa máy một phần là giả lập. Một lần mất chạm "Chuyển cho" lúc đang viết code không lặp lại được sau khoảng 80 lần thử.
