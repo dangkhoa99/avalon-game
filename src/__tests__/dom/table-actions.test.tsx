@@ -3,7 +3,7 @@ import { type TGameState } from '@/game';
 import { useGameStore, useSetupStore } from '@/stores';
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test';
-import { openApp, resetApp } from '../helpers/app';
+import { openApp, resetApp, skipGuard } from '../helpers/app';
 import { GamePlay } from '../helpers/game-play';
 import { FINGER, getGame, openGame, press, readPage, SECRET_WORDS, wait } from '../helpers/play';
 import { States } from '../helpers/states';
@@ -267,6 +267,7 @@ describe('reload and back', () => {
     const result = await screen.findByRole('button', { name: 'Choose roles' });
     await user.click(result);
     const result2 = await screen.findByRole('button', { name: 'Deal roles' });
+    skipGuard();
     await user.click(result2);
     await screen.findByRole('heading', { name: /^Pass the phone to An/ });
 

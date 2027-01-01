@@ -83,7 +83,11 @@ export const End: React.FC<IProps> = ({ game, onHome, onHistory, onAgain }) => {
           </p>
         </>
       }
-      actions={<FreshButton onPress={playAgain}>{t('play.end.again')}</FreshButton>}
+      actions={
+        <FreshButton isGuarded onPress={playAgain}>
+          {t('play.end.again')}
+        </FreshButton>
+      }
     >
       <ul
         ref={scroller}

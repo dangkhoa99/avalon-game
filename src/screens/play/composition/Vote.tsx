@@ -120,6 +120,7 @@ export const Vote: React.FC<IProps> = ({ game, onRecount, onSubmitted }) => {
           </FreshButton>
 
           <FreshButton
+            isGuarded
             className="flex-1"
             onPress={() => {
               useGameStore.getState().dispatch({ action });

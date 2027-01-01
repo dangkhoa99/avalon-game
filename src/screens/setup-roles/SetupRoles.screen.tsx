@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 
-import { ActionButton } from '@/components/action-button';
+import { FreshButton } from '@/components/action-button';
 import { AppHeader } from '@/components/app-header';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { ScreenFrame } from '@/components/screen-frame';
@@ -50,9 +50,9 @@ export const SetupRolesScreen: React.FC = () => {
         <>
           <Notice playerCount={setup.playerCount} problem={setup.problem} advice={setup.advice} />
 
-          <ActionButton disabled={Boolean(setup.problem)} onClick={setup.requestDeal}>
+          <FreshButton isGuarded disabled={Boolean(setup.problem)} onPress={setup.requestDeal}>
             {t('setup.roles.start')}
-          </ActionButton>
+          </FreshButton>
         </>
       }
     >

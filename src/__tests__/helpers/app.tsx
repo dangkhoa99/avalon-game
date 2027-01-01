@@ -42,3 +42,16 @@ export const getName = (n: number) => {
 export const getButton = (name: string | RegExp) => {
   return screen.getByRole<HTMLButtonElement>('button', { name });
 };
+
+const realNow = performance.now.bind(performance);
+
+let skipped = 0;
+
+/** As if the screen had been up for a while: a button that just came in takes presses again. */
+export const skipGuard = () => {
+  skipped += 500;
+
+  performance.now = () => {
+    return realNow() + skipped;
+  };
+};
