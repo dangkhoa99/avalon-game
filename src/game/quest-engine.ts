@@ -1,4 +1,13 @@
-import { Phases, QuestLimits, Roles, Sides, type TQuestCard, WinReasons } from '@/constants';
+import {
+  LadySchedule,
+  Phases,
+  QuestLimits,
+  Roles,
+  Sides,
+  type TQuestCard,
+  WinReasons,
+} from '@/constants';
+import { AssassinationRules } from './assassination-rules';
 import { EngineRules } from './engine-rules';
 import { QuestRules } from './quest-rules';
 import { type TGameState, type TStateIn } from './types';
@@ -53,15 +62,13 @@ export class QuestEngine {
       return { ...base, phase: Phases.ASSASSINATION };
     }
 
-    return {
-      ...base,
-      phase: Phases.TEAM,
-      leaderIndex: (state.leaderIndex + 1) % state.players.length,
-      quests: [...state.quests, { proposals: [], cards: {} }],
-    };
+    if (state.lady && LadySchedule.QUEST_INDEXES.includes(QuestRules.getQuestIndex(opts))) {
+      return { ...base, phase: Phases.LADY };
+    }
+
+    return EngineRules.startNextQuest(opts);
   }
 
-  /** Any other player may be named: refusing an evil one would give Oberon away. */
   static assassinate(opts: {
     state: TStateIn<typeof Phases.ASSASSINATION>;
     playerId: string;
@@ -70,7 +77,7 @@ export class QuestEngine {
       return player.id === opts.playerId;
     });
 
-    if (!target || target.role === Roles.ASSASSIN) {
+    if (!target || !AssassinationRules.canName(opts)) {
       return EngineRules.refuse({ reason: 'name a seated player other than the Assassin' });
     }
 

@@ -9,7 +9,14 @@ import {
   type TRole,
   type TSide,
 } from '@/constants';
-import { GameCreator, GameEngine, QuestRules, type TGameAction, type TGameState } from '@/game';
+import {
+  GameCreator,
+  GameEngine,
+  LadyRules,
+  QuestRules,
+  type TGameAction,
+  type TGameState,
+} from '@/game';
 import { GameBuilder } from './game';
 
 /** Every call freezes the state first, so a reducer that mutates its input throws. */
@@ -32,11 +39,13 @@ export class GamePlay {
     count: number;
     seed?: number;
     optionalRoles?: readonly TOptionalRole[];
+    hasLady?: boolean;
   }): TGameState {
     return this.freeze(
       GameCreator.create({
         seats: GameBuilder.buildSeats({ count: opts.count }),
         optionalRoles: opts.optionalRoles ?? [],
+        hasLady: opts.hasLady,
         rng: GameBuilder.buildRng({ seed: opts.seed ?? 1 }),
       }),
     );
@@ -129,11 +138,31 @@ export class GamePlay {
     return state;
   }
 
+  static getNameable(opts: { state: TGameState }): string {
+    const target = opts.state.players.find((player) => {
+      return LadyRules.canName({ state: opts.state, playerId: player.id });
+    });
+
+    return target?.id ?? '';
+  }
+
+  /** Names the first player the Lady may look at, then moves on. */
+  static useLady(opts: { state: TGameState }): TGameState {
+    const action: TGameAction = { type: ActionTypes.USE_LADY, playerId: this.getNameable(opts) };
+    const result = this.reduce({ state: opts.state, action });
+
+    return this.reduce({ state: result, action: { type: ActionTypes.CONTINUE } });
+  }
+
   /** One entry per quest, from the team phase; stops wherever the last quest leads. */
   static playQuests(opts: { state: TGameState; fails: readonly number[] }): TGameState {
     let { state } = opts;
 
     for (const fails of opts.fails) {
+      if (state.phase === Phases.LADY) {
+        state = this.useLady({ state });
+      }
+
       if (state.phase !== Phases.TEAM) {
         throw ApplicationError.getError({
           message: `[GamePlay.playQuests] no team in ${state.phase}`,

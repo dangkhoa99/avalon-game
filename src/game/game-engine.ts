@@ -1,5 +1,6 @@
 import { ActionTypes, Phases } from '@/constants';
 import { EngineRules } from './engine-rules';
+import { LadyEngine } from './lady-engine';
 import { QuestEngine } from './quest-engine';
 import { TeamEngine } from './team-engine';
 import { type TGameAction, type TGameState } from './types';
@@ -39,11 +40,22 @@ export class GameEngine {
         return QuestEngine.playCard({ state, playerId: action.playerId, card: action.card });
       }
       case ActionTypes.CONTINUE: {
-        if (state.phase !== Phases.QUEST_RESULT) {
-          return EngineRules.refuse({ reason: 'no quest result to leave' });
+        if (state.phase === Phases.QUEST_RESULT) {
+          return QuestEngine.continueGame({ state });
         }
 
-        return QuestEngine.continueGame({ state });
+        if (state.phase === Phases.LADY_RESULT) {
+          return LadyEngine.continueGame({ state });
+        }
+
+        return EngineRules.refuse({ reason: 'no result to leave' });
+      }
+      case ActionTypes.USE_LADY: {
+        if (state.phase !== Phases.LADY) {
+          return EngineRules.refuse({ reason: 'not the turn of the Lady' });
+        }
+
+        return LadyEngine.nameTarget({ state, playerId: action.playerId });
       }
       case ActionTypes.ASSASSINATE: {
         if (state.phase !== Phases.ASSASSINATION) {

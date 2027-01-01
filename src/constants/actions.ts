@@ -6,6 +6,7 @@ export class ActionTypes extends ConstClass {
   static readonly SUBMIT_VOTES = 'SUBMIT_VOTES';
   static readonly PLAY_CARD = 'PLAY_CARD';
   static readonly CONTINUE = 'CONTINUE';
+  static readonly USE_LADY = 'USE_LADY';
   static readonly ASSASSINATE = 'ASSASSINATE';
 }
 

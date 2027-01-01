@@ -91,6 +91,11 @@ export class QuestCards extends ConstClass {
 
 export type TQuestCard = TConstValue<typeof QuestCards>;
 
+export class LadySchedule {
+  /** She comes after quests 2, 3 and 4, counted from 0 here. */
+  static readonly QUEST_INDEXES: readonly number[] = [1, 2, 3];
+}
+
 export class QuestLimits {
   /** This many quests of one kind decide which way the game goes. */
   static readonly QUESTS_TO_DECIDE = 3;

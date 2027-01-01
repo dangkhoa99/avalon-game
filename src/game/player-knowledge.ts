@@ -1,6 +1,14 @@
 import { ApplicationError } from '@/common';
-import { KnowledgeReasons, Roles, type TKnowledgeReason, type TRole } from '@/constants';
-import { type IKnownPlayer, type IPlayer } from './types';
+import {
+  KnowledgeReasons,
+  Phases,
+  Roles,
+  RoleSides,
+  type TKnowledgeReason,
+  type TRole,
+  type TSide,
+} from '@/constants';
+import { type IKnownPlayer, type IPlayer, type IPlayerReveal, type TGameState } from './types';
 
 interface ISight {
   reason: TKnowledgeReason;
@@ -30,6 +38,46 @@ export class PlayerKnowledge {
     [Roles.OBERON]: null,
     [Roles.MINION]: this.FELLOW_EVIL,
   };
+
+  /** The side of the player the Lady looked at. Show it to the holder only. */
+  static resolveLadySide(opts: { state: TGameState }): TSide {
+    const { state } = opts;
+    const target =
+      state.phase === Phases.LADY_RESULT
+        ? state.players.find((player) => {
+            return player.id === state.targetId;
+          })
+        : undefined;
+
+    if (!target) {
+      throw ApplicationError.getError({
+        message: '[PlayerKnowledge.resolveLadySide] no Lady result | call it in LADY_RESULT only',
+      });
+    }
+
+    return RoleSides.BY_ROLE[target.role];
+  }
+
+  /** Every role and card, once the game is over. */
+  static resolveEnd(opts: { state: TGameState }): IPlayerReveal[] {
+    const { state } = opts;
+
+    if (state.phase !== Phases.FINISHED) {
+      throw ApplicationError.getError({
+        message: '[PlayerKnowledge.resolveEnd] the game is not over | call it in FINISHED only',
+      });
+    }
+
+    return state.players.map((player) => {
+      return {
+        playerId: player.id,
+        role: player.role,
+        cards: state.quests.map((quest) => {
+          return quest.cards[player.id] ?? null;
+        }),
+      };
+    });
+  }
 
   /**
    * In seat order. Roles are dealt at random over the seats, so the order tells nothing

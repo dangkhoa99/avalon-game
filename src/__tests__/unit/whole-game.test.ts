@@ -3,14 +3,15 @@ import {
   ActionTypes,
   Phases,
   QuestCards,
-  Roles,
   type TQuestCard,
   type TWinReason,
   WinReasons,
 } from '@/constants';
 import {
+  AssassinationRules,
   GameCreator,
   GameEngine,
+  LadyRules,
   QuestRules,
   RoleSetup,
   Shuffle,
@@ -22,8 +23,8 @@ import { GameBuilder } from '../helpers/game';
 
 const GAMES = 1000;
 
-/** 10 reveals, then 5 quests of 5 proposals, 5 votes, 5 cards and a continue, then the Assassin. */
-const MAX_STEPS = 100;
+/** Well above 10 reveals, 5 quests of 5 proposals, votes and cards, the Lady and the Assassin. */
+const MAX_STEPS = 110;
 
 const pick = <Item>(items: readonly Item[], rng: () => number): Item => {
   return items[Math.floor(rng() * items.length)];
@@ -74,12 +75,22 @@ const getAction = (state: TGameState, rng: () => number): TGameAction => {
     case Phases.QUEST_RESULT: {
       return { type: ActionTypes.CONTINUE };
     }
-    case Phases.ASSASSINATION: {
-      const targets = state.players.filter((player) => {
-        return player.role !== Roles.ASSASSIN;
+    case Phases.LADY: {
+      const targets = getIds(state).filter((playerId) => {
+        return LadyRules.canName({ state, playerId });
       });
 
-      return { type: ActionTypes.ASSASSINATE, playerId: pick(targets, rng).id };
+      return { type: ActionTypes.USE_LADY, playerId: pick(targets, rng) };
+    }
+    case Phases.LADY_RESULT: {
+      return { type: ActionTypes.CONTINUE };
+    }
+    case Phases.ASSASSINATION: {
+      const targets = getIds(state).filter((playerId) => {
+        return AssassinationRules.canName({ state, playerId });
+      });
+
+      return { type: ActionTypes.ASSASSINATE, playerId: pick(targets, rng) };
     }
     default: {
       throw ApplicationError.getError({ message: '[whole-game] the game is over' });
@@ -87,11 +98,12 @@ const getAction = (state: TGameState, rng: () => number): TGameAction => {
   }
 };
 
-const playGame = (count: number, seed: number): TWinReason => {
-  const rng = GameBuilder.buildRng({ seed });
+const playGame = (opts: { count: number; seed: number; hasLady: boolean }) => {
+  const rng = GameBuilder.buildRng({ seed: opts.seed });
   let state = GameCreator.create({
-    seats: GameBuilder.buildSeats({ count }),
-    optionalRoles: RoleSetup.getDefaultRoles({ playerCount: count }),
+    seats: GameBuilder.buildSeats({ count: opts.count }),
+    optionalRoles: RoleSetup.getDefaultRoles({ playerCount: opts.count }),
+    hasLady: opts.hasLady,
     rng,
   });
 
@@ -103,23 +115,35 @@ const playGame = (count: number, seed: number): TWinReason => {
     throw ApplicationError.getError({ message: `still in ${state.phase}` });
   }
 
-  return state.reason;
+  return { reason: state.reason, ladyUses: state.lady?.uses.length ?? 0 };
 };
 
+const TABLES = [5, 6, 7, 8, 9, 10].flatMap((count): [number, boolean][] => {
+  return [
+    [count, false],
+    [count, true],
+  ];
+});
+
 describe('random games', () => {
-  test.each([5, 6, 7, 8, 9, 10])('%i players always reach one winner', (count) => {
+  test.each(TABLES)('%i players, Lady %p, always reach one winner', (count, hasLady) => {
     const reasons = new Set<TWinReason>();
+    let mostUses = 0;
 
     for (let seed = 1; seed <= GAMES; seed += 1) {
       try {
-        reasons.add(playGame(count, seed));
+        const game = playGame({ count, seed, hasLady });
+
+        reasons.add(game.reason);
+        mostUses = Math.max(mostUses, game.ladyUses);
       } catch (error) {
         throw ApplicationError.getError({
-          message: `[whole-game] ${count} players, seed ${seed}: ${String(error)}`,
+          message: `[whole-game] ${count} players, Lady ${hasLady}, seed ${seed}: ${String(error)}`,
         });
       }
     }
 
     expect([...reasons].sort()).toEqual(WinReasons.values().sort());
+    expect(mostUses).toBe(hasLady ? 3 : 0);
   });
 });

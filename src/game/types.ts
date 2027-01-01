@@ -38,6 +38,25 @@ export interface IQuestRecord {
   cards: Record<string, TQuestCard>;
 }
 
+export interface ILadyUse {
+  questIndex: number;
+  holderId: string;
+  targetId: string;
+}
+
+/** The history is public, so a use never records what the holder saw. */
+export interface ILady {
+  firstHolderId: string;
+  uses: ILadyUse[];
+}
+
+export interface IPlayerReveal {
+  playerId: string;
+  role: TRole;
+  /** One entry per quest, `null` when the player was not on it. */
+  cards: (TQuestCard | null)[];
+}
+
 /** Plain objects and arrays only: the state is saved as JSON. */
 export interface IGameBase {
   /** In seat order, clockwise. */
@@ -45,6 +64,8 @@ export interface IGameBase {
   leaderIndex: number;
   /** One entry per quest started; the last one is the current quest. */
   quests: IQuestRecord[];
+  /** `null` when the Lady of the Lake is not in play. */
+  lady: ILady | null;
 }
 
 export type TGameState = IGameBase &
@@ -54,6 +75,8 @@ export type TGameState = IGameBase &
     | { phase: typeof Phases.VOTE; team: string[] }
     | { phase: typeof Phases.QUEST }
     | { phase: typeof Phases.QUEST_RESULT }
+    | { phase: typeof Phases.LADY }
+    | { phase: typeof Phases.LADY_RESULT; targetId: string }
     | { phase: typeof Phases.ASSASSINATION }
     | {
         phase: typeof Phases.FINISHED;
@@ -76,4 +99,5 @@ export type TGameAction =
   | { type: typeof ActionTypes.SUBMIT_VOTES; votes: Readonly<Record<string, boolean>> }
   | { type: typeof ActionTypes.PLAY_CARD; playerId: string; card: TQuestCard }
   | { type: typeof ActionTypes.CONTINUE }
+  | { type: typeof ActionTypes.USE_LADY; playerId: string }
   | { type: typeof ActionTypes.ASSASSINATE; playerId: string };
