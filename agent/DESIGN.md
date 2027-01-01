@@ -92,7 +92,24 @@ Tương phản của các cặp đang dùng (chữ cần ít nhất 4,5):
 - Bậc 4 px. Lề màn 12 ngang, 8 trên, 12 dưới, cộng `env(safe-area-inset-*)`. Giữa các khối 8 (12 khi máy cao từ 760 px).
 - Bo góc: ghế 14, lá bài úp mở 12, lá chọn 20, bảng bí mật và hộp thoại 24, nút bo tròn hết.
 - Biểu tượng: `lucide-react`, nét 2, cỡ 24 trong nút 44 x 44, cỡ 13 trong huy hiệu ghế. Dùng: `X`, `History`, `ArrowLeft`, `Crown`, `ThumbsUp`, `ThumbsDown`, `Droplets`, `Check`, `Plus`, `GripVertical`, `ArrowUp`, `ArrowDown`, `Info`, `TriangleAlert`, `Sun`, `Moon`, `Shield` (Thiện), `Skull` (Ác).
-- Biểu tượng app đề xuất: [design/screens/icon.svg](design/screens/icon.svg), bàn tròn bảy chỗ, một chỗ sáng. Hình nằm trong vùng an toàn của icon maskable. Ngôi sao năm cánh ở giữa là năm nhiệm vụ.
+
+### Logo
+
+Chữ A là một cổng vòm xây bằng bảy phiến đá. Trong vòm là bàn tròn nhìn từ trên xuống, bảy chỗ ngồi, một chỗ sáng. Bàn rộng bằng lòng vòm nên làm nét ngang của chữ A. Xem đủ các cỡ ở [design/logo/index.html](design/logo/index.html).
+
+| File trong [design/logo/](design/logo/) | Dùng cho |
+| --- | --- |
+| `app-icon.svg` | Biểu tượng app từ 48 px: thành `public/icon.svg`, `bun run pwa:icons` tạo các file PNG từ đó. Nền kín khung, hình nằm trong vòng an toàn của icon maskable |
+| `app-icon-small.svg` | Từ 32 px trở xuống: thành `public/favicon.svg`. Bản vẽ riêng, ba phiến đá và một vòng tròn |
+| `symbol.svg`, `symbol-on-light.svg` | Chỉ hình, trên nền tối và nền sáng |
+| `horizontal.svg`, `stacked.svg`, và bản `-on-light` | Hình kèm chữ "Avalon", nằm ngang và xếp chồng. Chữ là nét vẽ, không cần font |
+| `symbol-one-color.svg`, `horizontal-one-color.svg`, `stacked-one-color.svg` | In một màu, dùng `currentColor` |
+
+- **Trong app** logo vẽ thẳng bằng SVG với biến màu, để đổi theo nền: đá và mặt bàn `--foreground`, ghế `--muted-foreground`, ghế sáng `--primary`. Là hình trang trí (`aria-hidden`), vì tên app đã là chữ ngay bên dưới.
+- **Khoảng trống** quanh logo ít nhất bằng bán kính mặt bàn, tức khoảng 1/7 chiều cao hình.
+- **Ở trang chủ** hình nằm trong khung vuông 180 px, co lại khi máy thấp, cách tên app 14 px.
+- **Nhỏ nhất:** hình đầy đủ cao 40 px, bản kèm chữ cao 32 px (nằm ngang) và 72 px (xếp chồng). Nhỏ hơn thì dùng `app-icon-small.svg`, tới 16 px.
+- **Không làm:** đổi màu ghế sáng theo phe, thay số phiến đá hay số ghế theo ván, xoay, kéo méo, thêm bóng hay viền, đặt trên ảnh, bịt kín lòng vòm (trông thành tên lửa), đổi bàn thành một chấm màu cam (giống logo khác).
 
 ### Khung màn hình
 
@@ -182,7 +199,7 @@ Ghế đứng yên suốt ván, không xoay theo đội trưởng, để ngườ
 
 ### Trang chủ
 
-Chưa có ván: một nút "Ván mới". Có ván lưu: "Chơi tiếp" là nút chính, kèm số người và nhiệm vụ; "Ván mới" và "Luật chơi" là hai nút phụ nằm cạnh nhau. Chưa có ván thì "Luật chơi" nằm dưới "Ván mới". Ván cũ chỉ mất khi bấm "Chia vai", và app hỏi trước. Ngôn ngữ và nền ở thanh trên. Đổi nền bằng hình tròn lan từ nút, xem mục 7.
+Logo ở giữa, tên app bằng chữ bên dưới. Chưa có ván: một nút "Ván mới". Có ván lưu: "Chơi tiếp" là nút chính, kèm số người và nhiệm vụ; "Ván mới" và "Luật chơi" là hai nút phụ nằm cạnh nhau. Chưa có ván thì "Luật chơi" nằm dưới "Ván mới". Ván cũ chỉ mất khi bấm "Chia vai", và app hỏi trước. Ngôn ngữ và nền ở thanh trên. Đổi nền bằng hình tròn lan từ nút, xem mục 7.
 
 ### Luật chơi
 
@@ -352,6 +369,7 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 
 | Khoảnh khắc | Chuyển động, theo thứ tự | Khi giảm chuyển động |
 | --- | --- | --- |
+| Mở app | Chỉ ở trang chủ, chạy một lần khi mở app, quay lại trang chủ thì không chạy lại. Bảy phiến đá rơi 36 đơn vị của hình và rõ dần, từ chân lên đỉnh: 260 ms `out`, mỗi tầng cách 120 ms. Từ 560 ms bảy ghế hiện theo vòng bàn: từ 0,4 lên 1, 220 ms `out`, cách 55 ms. Xong ở khoảng 1,1 giây. Nút bấm được ngay từ đầu | Cả hình rõ dần 150 ms |
 | Chuyền máy | Tên mới trượt lên 16 px và rõ dần, 320 ms `out`. Cùng lúc bàn xoay tiếp một ghế từ góc đang có, 480 ms `out`, và ghế vừa xong được tô, 240 ms `ease-out` | Tên rõ dần 150 ms, bàn tới góc mới ngay |
 | Đổi nền | View Transition API, 500 ms `in-out`. Sang tối: nền MỚI lớn dần từ tâm nút ra góc xa nhất (`clip-path: circle`). Sang sáng: nền CŨ nằm trên, thu nhỏ về tâm nút. Tắt mọi `transition` khác trong lúc chạy. Bấm lần nữa khi đang chạy: bỏ đoạn còn lại, chạy chiều mới; luôn theo lần bấm cuối | Đổi ngay. Trình duyệt không có API cũng vậy |
 | Nút lên đầu trang | Hiện và ẩn: rõ dần và trượt 8 px, 180 ms `ease-out` | Chỉ rõ dần |
