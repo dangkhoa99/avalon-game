@@ -43,9 +43,10 @@ export const Choice: React.FC<IProps> = ({ canPlay, onPlay }) => {
     },
   });
 
+  // On a wide big screen both parts are placed in the frame's grid: the words left, the cards right.
   return (
-    <>
-      <div className="grid flex-1 grid-cols-2 content-center gap-3">
+    <div className="hand flex min-h-0 flex-1 flex-col big:w-full big:max-w-105 big:self-center spread:contents">
+      <div className="grid flex-1 grid-cols-2 content-center gap-3 spread:col-start-2 spread:row-span-2 spread:row-start-1 spread:w-full spread:max-w-105 spread:self-center spread:justify-self-center">
         {cards.map((card) => {
           return (
             <button
@@ -53,7 +54,7 @@ export const Choice: React.FC<IProps> = ({ canPlay, onPlay }) => {
               type="button"
               aria-label={t(LABELS[card])}
               {...getHandlers(card)}
-              className="relative h-[min(220px,80cqh)] min-h-30 touch-none rounded-[20px] border-[1.5px] border-input bg-card text-[min(1.125rem,5.4cqw)] font-bold text-secret select-none [-webkit-touch-callout:none]"
+              className="relative h-[min(220px,80cqh)] min-h-30 touch-none rounded-[20px] border-[1.5px] border-input bg-card text-[length:min(1.125rem,5.4cqw)] font-bold text-secret select-none [-webkit-touch-callout:none]"
             >
               <svg
                 viewBox="-50 -50 100 100"
@@ -75,11 +76,13 @@ export const Choice: React.FC<IProps> = ({ canPlay, onPlay }) => {
         })}
       </div>
 
-      <HoldProgress isRunning={isHolding} />
+      <div className="flex flex-col spread:col-start-1 spread:row-start-2 spread:mt-9 spread:gap-2 spread:self-start">
+        <HoldProgress isRunning={isHolding} />
 
-      <output className="flex min-h-[3.7em] items-center justify-center text-center leading-tight">
-        {t(message)}
-      </output>
-    </>
+        <output className="flex min-h-[3.7em] items-center justify-center text-center leading-tight">
+          {t(message)}
+        </output>
+      </div>
+    </div>
   );
 };

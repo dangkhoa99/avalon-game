@@ -56,7 +56,13 @@ export const SetupRolesScreen: React.FC = () => {
         </>
       }
     >
-      <div ref={scroller} className={cn('min-h-0 flex-1 scroller', hasMore && 'fade-more')}>
+      <div
+        ref={scroller}
+        className={cn(
+          'min-h-0 flex-1 scroller big:w-full big:max-w-180 big:self-center',
+          hasMore && 'fade-more',
+        )}
+      >
         <RoleSwitches
           roles={setup.roles}
           hasLady={setup.hasLady}

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
+import { ScreenSize } from '@/helpers/screen-size';
 import { flushSync } from 'react-dom';
 
 /** A finger may drift this far off the button before the secret is covered. */
@@ -21,7 +22,19 @@ export const useHold = (opts: { secretId: string }) => {
   /** Set from the first release, for the empty panel that fades away. */
   const [hasCovered, setHasCovered] = useState(false);
 
-  const open = () => {
+  const stopWatching = useRef(() => {});
+
+  const hide = () => {
+    stopWatching.current();
+    flushSync(() => {
+      setHeldId('');
+      setHasCovered(true);
+    });
+  };
+
+  const open = (element: Element) => {
+    stopWatching.current();
+    stopWatching.current = ScreenSize.watch({ element, onChange: hide });
     setHeldId(opts.secretId);
     setLookedId(opts.secretId);
   };
@@ -29,10 +42,7 @@ export const useHold = (opts: { secretId: string }) => {
   // The secret leaves the DOM inside the event handler itself.
   const cover = () => {
     if (isHeld) {
-      flushSync(() => {
-        setHeldId('');
-        setHasCovered(true);
-      });
+      hide();
     }
   };
 
@@ -47,6 +57,7 @@ export const useHold = (opts: { secretId: string }) => {
     document.addEventListener('visibilitychange', handleLeave);
 
     return () => {
+      stopWatching.current();
       window.removeEventListener('blur', handleLeave);
       document.removeEventListener('visibilitychange', handleLeave);
     };
@@ -56,7 +67,7 @@ export const useHold = (opts: { secretId: string }) => {
     onPointerDown: (event: React.PointerEvent<HTMLButtonElement>) => {
       if (event.button === 0) {
         event.currentTarget.setPointerCapture?.(event.pointerId);
-        open();
+        open(event.currentTarget);
       }
     },
     onPointerMove: (event: React.PointerEvent<HTMLButtonElement>) => {
@@ -85,7 +96,7 @@ export const useHold = (opts: { secretId: string }) => {
         event.preventDefault();
 
         if (!event.repeat) {
-          open();
+          open(event.currentTarget);
         }
       }
     },

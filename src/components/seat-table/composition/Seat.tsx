@@ -33,7 +33,7 @@ export const Seat: React.FC<IProps> = (props) => {
       <span
         className={cn(
           SeatClasses.name(),
-          hasBadge && 'mt-2',
+          hasBadge && 'mt-2 big:mt-[calc(8px*var(--k))]',
           props.refusal && 'line-clamp-1 whitespace-nowrap',
         )}
         style={{
@@ -46,7 +46,9 @@ export const Seat: React.FC<IProps> = (props) => {
       </span>
 
       {props.refusal ? (
-        <small className="text-[min(0.75rem,4cqw)] font-medium">{props.refusal}</small>
+        <small className="text-[length:min(var(--text-xs),4cqw)] font-medium">
+          {props.refusal}
+        </small>
       ) : null}
 
       {isLeader ? (
@@ -89,6 +91,7 @@ export const Seat: React.FC<IProps> = (props) => {
       className={cn(
         SeatClasses.root({ ...props, isRefused: Boolean(props.refusal) }),
         'active:scale-97 motion-reduce:active:scale-100',
+        !props.refusal && 'hover:border-foreground',
       )}
     >
       {content}

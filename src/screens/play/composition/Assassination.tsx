@@ -53,7 +53,7 @@ export const Assassination: React.FC<IProps> = ({ game, menu, onStrike }) => {
         <RoundTable
           seatCount={game.players.length}
           turn={0}
-          className="absolute inset-0 m-auto size-full"
+          className="absolute inset-0 m-auto size-full big:max-h-205"
         />
       </ScreenFrame>
     );
@@ -166,7 +166,7 @@ export const Strike: React.FC<IStrikeProps> = ({ game, onDone }) => {
         count={game.players.length}
         center={
           isAnswered ? (
-            <strong className="animate-[digit_200ms_ease-out] font-heading text-[length:min(1.5rem,7cqw)] leading-tight font-extrabold">
+            <strong className="animate-[digit_200ms_ease-out] font-heading text-[length:min(var(--text-2xl),7cqw)] leading-tight font-extrabold">
               {t(isHit ? 'play.assassin.hit' : 'play.assassin.miss')}
             </strong>
           ) : null

@@ -12,9 +12,9 @@ export const Root: React.FC<{ count: number }> = ({ count }) => {
   return (
     <p
       className={cn(
-        'flex min-h-5 items-center justify-center gap-2 text-sm leading-tight text-muted-foreground lining-nums tabular-nums tall:text-base',
+        'flex min-h-5 items-center justify-center gap-2 text-sm leading-tight text-muted-foreground lining-nums tabular-nums tall:text-base big:text-base',
         isLastChance &&
-          'min-h-8 rounded-2xl bg-foreground px-2.5 text-[min(1rem,5.6cqi)] font-extrabold whitespace-nowrap text-background',
+          'min-h-8 rounded-2xl bg-foreground px-2.5 text-[length:min(var(--text-base),5.6cqi)] font-extrabold whitespace-nowrap text-background',
       )}
     >
       {isLastChance ? (
@@ -33,7 +33,7 @@ export const Root: React.FC<{ count: number }> = ({ count }) => {
             <i
               key={index}
               className={cn(
-                'size-2.75 rounded-full border-2 border-current',
+                'size-2.75 rounded-full border-2 border-current big:size-[calc(13px*var(--k))]',
                 index < count && 'bg-current',
               )}
             />

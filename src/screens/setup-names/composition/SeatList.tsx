@@ -53,7 +53,7 @@ const SeatRow: React.FC<IRowProps> = ({ seat, index, isLast, onStep }) => {
         transition: sortable.transition,
       }}
       className={cn(
-        'flex min-h-14 items-center border-t first:border-t-0',
+        'flex min-h-14 items-center border-t first:border-t-0 big:min-h-[calc(var(--line)+6px)]',
         sortable.isDragging && 'relative z-10 mx-0.5 rounded-xl bg-card ring-2 ring-primary',
       )}
     >
@@ -68,7 +68,7 @@ const SeatRow: React.FC<IRowProps> = ({ seat, index, isLast, onStep }) => {
         <GripVertical aria-hidden="true" className="text-muted-foreground" />
       </IconButton>
 
-      <span className="min-w-0 flex-1 truncate text-[min(1.125rem,6cqw)] font-bold">
+      <span className="min-w-0 flex-1 truncate text-[length:min(var(--text-lg),6cqw)] font-bold">
         {seat.name || index + 1}
       </span>
 

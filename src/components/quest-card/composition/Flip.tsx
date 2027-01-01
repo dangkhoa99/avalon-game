@@ -13,7 +13,7 @@ export const Flip: React.FC<{ isFail: boolean | null }> = ({ isFail }) => {
   const isUp = isFail !== null;
 
   return (
-    <li className="relative aspect-2/3 max-w-17 flex-[0_1_68px] [perspective:600px] tall:max-w-19 tall:basis-19">
+    <li className="relative aspect-2/3 max-w-17 flex-[0_1_68px] [perspective:600px] tall:max-w-19 tall:basis-19 big:max-w-[calc(76px*var(--k))] big:basis-[calc(76px*var(--k))]">
       <span
         aria-hidden="true"
         className={cn(

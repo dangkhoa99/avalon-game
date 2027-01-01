@@ -9,19 +9,54 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The screen frame is the container named `phone`: sizes follow it, not the window. */
+/* Hover is a hint for a mouse only: a finger would leave it stuck on. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+/*
+ * The screen frame is the container named `phone`: sizes follow it, not the window.
+ * `big` is a tablet or a computer: 700px wide and more than 520px high. `tall` and `short` are
+ * for phones only; a phone on its side is `wide`, which `big` never meets.
+ */
 @custom-variant tall {
-  @container phone (min-height: 760px) {
+  @container phone (min-height: 760px) and (width < 700px) {
     @slot;
   }
 }
 @custom-variant short {
-  @container phone (max-height: 600px) {
+  @container phone (max-height: 600px) and (width < 700px) {
     @slot;
   }
 }
 @custom-variant wide {
   @container phone (orientation: landscape) and (max-height: 520px) {
+    @slot;
+  }
+}
+@custom-variant big {
+  @container phone (width >= 700px) and (height > 520px) {
+    @slot;
+  }
+}
+/* A big screen wider than high: two columns. */
+@custom-variant spread {
+  @container phone (orientation: landscape) and (width >= 700px) and (height > 520px) {
+    @slot;
+  }
+}
+@custom-variant huge {
+  @container phone (orientation: portrait) and (width >= 900px) and (height >= 1200px) {
+    @slot;
+  }
+}
+/* The dialog is outside the frame, which fills the window anyway. */
+@custom-variant big-window {
+  @media (width >= 700px) and (height > 520px) {
     @slot;
   }
 }
@@ -51,9 +86,69 @@
   --color-side-good: var(--side-good);
   --color-side-evil: var(--side-evil);
   --radius-lg: 12px;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@theme {
   /* The number in the middle of the table on a tall phone. */
   --text-count: 2.75rem;
-  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * Big screens: `--k` makes the public text and the table bigger, `--floor` is the smallest public
+ * text. What the holder of the phone reads (`.hand`) sets both back.
+ */
+@container phone (width >= 700px) and (height > 520px) {
+  .screen,
+  .hand {
+    --text-xs: max(calc(0.75rem * var(--k)), var(--floor));
+    --text-sm: max(calc(0.875rem * var(--k)), var(--floor));
+    --text-base: calc(1rem * var(--k));
+    --text-lg: calc(1.125rem * var(--k));
+    --text-xl: calc(1.25rem * var(--k));
+    --text-2xl: calc(1.5rem * var(--k));
+    --text-3xl: calc(1.875rem * var(--k));
+    --text-count: calc(3rem * var(--k));
+    font-size: var(--text-base);
+  }
+
+  .screen {
+    --k: 1.15;
+    --floor: 1.125rem;
+  }
+
+  .hand {
+    --k: 1;
+    --floor: 0.875rem;
+  }
+}
+/* Later lines win. */
+@container phone (orientation: portrait) and (width >= 700px) and (height >= 820px) {
+  .screen {
+    --k: 1.35;
+  }
+}
+@container phone (orientation: portrait) and (width >= 900px) and (height >= 1200px) {
+  .screen {
+    --k: 1.6;
+    --floor: 1.25rem;
+  }
+}
+@container phone (orientation: landscape) and (width >= 1200px) and (height >= 700px) {
+  .screen {
+    --k: 1.35;
+  }
+}
+@container phone (orientation: landscape) and (width >= 1400px) and (height >= 860px) {
+  .screen {
+    --k: 1.6;
+    --floor: 1.25rem;
+  }
+}
+@container phone (orientation: landscape) and (width >= 1700px) and (height >= 1000px) {
+  .screen {
+    --k: 2;
+  }
 }
 
 :root {

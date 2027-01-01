@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const TWICE =
-  'inline-flex items-center rounded-lg bg-foreground px-0.75 text-xs leading-4 font-bold';
+  'inline-flex items-center rounded-lg bg-foreground px-0.75 text-xs leading-4 font-bold big:rounded-[1em] big:text-[length:max(12px*var(--k),15px)] big:leading-[1.3] big:[&>svg]:size-[0.75em]';
 
 const TwiceMark: React.FC<{ className?: string }> = ({ className }) => {
   return (
@@ -17,9 +17,9 @@ const TwiceMark: React.FC<{ className?: string }> = ({ className }) => {
   );
 };
 
-const CELL = 'border-t py-2 text-[min(1rem,5.6cqw)]';
+const CELL = 'border-t py-2 text-[length:min(var(--text-base),5.6cqw)]';
 
-const HEAD = 'py-2 text-[min(0.875rem,4.2cqw)] font-bold text-muted-foreground';
+const HEAD = 'py-2 text-[length:min(var(--text-sm),4.2cqw)] font-bold text-muted-foreground';
 
 export const TeamTable: React.FC = () => {
   const { t } = useTranslation();

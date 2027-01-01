@@ -29,7 +29,10 @@ export const NameRow: React.FC<IProps> = (props) => {
   const errorId = `${seat.id}-error`;
 
   return (
-    <div data-seat={seat.id} className="flex min-h-14 items-center pb-1.5">
+    <div
+      data-seat={seat.id}
+      className="flex min-h-14 items-center pb-1.5 big:min-h-[calc(var(--line)+6px)]"
+    >
       <span className="w-7 flex-none text-center font-extrabold text-muted-foreground lining-nums">
         {index + 1}
       </span>
@@ -37,7 +40,7 @@ export const NameRow: React.FC<IProps> = (props) => {
       {/* The name, number, counter and X share one line; the error has its own space below. */}
       <span
         className={cn(
-          'relative flex h-12.5 min-w-0 flex-1',
+          'relative flex h-12.5 min-w-0 flex-1 big:h-(--line)',
           'after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:bg-transparent',
           'focus-within:after:bg-ring',
           problem && 'after:bg-destructive',
@@ -56,7 +59,7 @@ export const NameRow: React.FC<IProps> = (props) => {
           aria-invalid={problem ? true : undefined}
           aria-describedby={errorId}
           className={cn(
-            'size-full min-w-0 bg-transparent px-2 text-[min(1.125rem,6cqw)] font-bold text-ellipsis outline-none focus-visible:outline-none',
+            'size-full min-w-0 bg-transparent px-2 text-[length:min(1.125rem,6cqw)] font-bold text-ellipsis outline-none focus-visible:outline-none big:text-[length:min(var(--text-lg),6cqw,var(--line)*0.48)]',
             'placeholder:font-normal placeholder:text-muted-foreground',
             hasCounter && 'pr-14',
           )}
@@ -75,7 +78,7 @@ export const NameRow: React.FC<IProps> = (props) => {
           <span
             aria-hidden="true"
             className={cn(
-              'pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-[min(0.875rem,5cqw)] font-medium text-muted-foreground lining-nums tabular-nums',
+              'pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-[length:min(var(--text-sm),5cqw)] font-medium text-muted-foreground lining-nums tabular-nums',
               problem && 'font-bold text-destructive',
             )}
           >
@@ -86,7 +89,7 @@ export const NameRow: React.FC<IProps> = (props) => {
         <span
           id={errorId}
           aria-live="polite"
-          className="pointer-events-none absolute -bottom-0.75 left-2 text-[min(0.875rem,5cqw)] leading-4 font-bold whitespace-nowrap text-destructive"
+          className="pointer-events-none absolute -bottom-0.75 left-2 text-[length:min(0.875rem,5cqw)] leading-4 font-bold whitespace-nowrap text-destructive big:text-[length:max(15px,var(--line)*0.28)] big:leading-[calc(var(--line)*0.32)]"
         >
           {problem ? t(NameForm.ERRORS[problem]) : null}
         </span>

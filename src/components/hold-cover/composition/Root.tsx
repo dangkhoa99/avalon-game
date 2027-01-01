@@ -30,6 +30,7 @@ export const Root: React.FC<IProps> = (props) => {
 
   return (
     <ScreenFrame
+      isCompact
       top={<CoverHeading name={props.name} />}
       actions={
         <div className="flex flex-col items-center gap-3 short:gap-2.25">
@@ -38,7 +39,8 @@ export const Root: React.FC<IProps> = (props) => {
             {...handlers}
             className={cn(
               'z-10 size-27 touch-none rounded-full bg-primary px-2 text-[length:min(1.125rem,21px)] leading-none font-extrabold whitespace-pre-line text-primary-foreground select-none [-webkit-touch-callout:none]',
-              'tall:size-31 tall:text-xl short:size-23',
+              'tall:size-31 tall:text-xl short:size-23 big:size-33 big:text-[length:22px]',
+              'hover:bg-[color-mix(in_srgb,var(--primary)_86%,var(--foreground))]',
               isHeld
                 ? 'ring-3 ring-primary ring-offset-4 ring-offset-background'
                 : 'ring-8 ring-background',
@@ -49,7 +51,7 @@ export const Root: React.FC<IProps> = (props) => {
 
           <FreshButton
             variant="outline"
-            className="min-h-11 px-5"
+            className="min-h-11 px-5 big:text-[length:min(var(--text-base),5.3cqi)] big:whitespace-nowrap"
             disabled={!hasLooked}
             onPress={props.onNext}
           >
@@ -65,7 +67,11 @@ export const Root: React.FC<IProps> = (props) => {
           isHeld ? 'scale-94 opacity-0 transition-none' : 'opacity-100',
         )}
       >
-        <RoundTable seatCount={props.seatCount} turn={props.turn} className="size-full" />
+        <RoundTable
+          seatCount={props.seatCount}
+          turn={props.turn}
+          className="size-full big:max-h-205"
+        />
       </div>
 
       {isShown ? (
@@ -73,7 +79,7 @@ export const Root: React.FC<IProps> = (props) => {
       ) : null}
 
       {!isHeld && hasCovered ? (
-        <div className="pointer-events-none absolute inset-0 m-auto max-h-95 animate-[fade-away_240ms_ease-out_forwards] rounded-3xl bg-card tall:max-h-120" />
+        <div className="pointer-events-none absolute inset-0 m-auto max-h-95 animate-[fade-away_240ms_ease-out_forwards] rounded-3xl bg-card tall:max-h-120 big:max-h-115 big:max-w-105" />
       ) : null}
     </ScreenFrame>
   );

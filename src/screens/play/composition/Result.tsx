@@ -107,7 +107,7 @@ export const Result: React.FC<IProps> = ({ game, onContinue }) => {
           {needed && needed > 1 ? t('play.result.twoNeeded') : null}
         </p>
 
-        <ul className="flex w-full justify-center gap-2">
+        <ul className="flex w-full justify-center gap-2 big:gap-[calc(8px*var(--k))]">
           {cards.map((isFail, index) => {
             return <QuestCardFace key={index} isFail={index < turned ? isFail : null} />;
           })}

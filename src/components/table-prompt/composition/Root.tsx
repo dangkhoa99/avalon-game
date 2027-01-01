@@ -18,6 +18,7 @@ export const Root: React.FC<IProps> = ({ seatCount, text, actionLabel, onAction 
 
   return (
     <ScreenFrame
+      isCompact
       top={
         <>
           <h1 className="mt-4 text-center font-heading text-3xl leading-tight font-bold text-balance">
@@ -29,7 +30,11 @@ export const Root: React.FC<IProps> = ({ seatCount, text, actionLabel, onAction 
       }
       actions={<FreshButton onPress={onAction}>{actionLabel}</FreshButton>}
     >
-      <RoundTable seatCount={seatCount} turn={0} className="absolute inset-0 m-auto size-full" />
+      <RoundTable
+        seatCount={seatCount}
+        turn={0}
+        className="absolute inset-0 m-auto size-full big:max-h-205"
+      />
     </ScreenFrame>
   );
 };

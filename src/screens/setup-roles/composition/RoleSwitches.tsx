@@ -22,7 +22,7 @@ const SwitchRow: React.FC<ISwitchProps> = ({ isOn, seal, title, about, onToggle 
         role="switch"
         aria-checked={isOn}
         onClick={onToggle}
-        className="flex min-h-14 w-full items-center gap-3 px-0.5 py-1 text-left -outline-offset-3"
+        className="flex min-h-14 w-full items-center gap-3 px-0.5 py-1 text-left -outline-offset-3 hover:bg-muted big:min-h-[calc(60px*var(--k))]"
       >
         {seal}
 
@@ -36,6 +36,7 @@ const SwitchRow: React.FC<ISwitchProps> = ({ isOn, seal, title, about, onToggle 
           aria-hidden="true"
           className={cn(
             'relative h-7.5 w-12.5 flex-none rounded-full border-2 transition-colors duration-150',
+            'big:ml-3 big:origin-right big:scale-[calc((1+var(--k))/2)]',
             isOn ? 'border-primary bg-primary' : 'border-input',
           )}
         >

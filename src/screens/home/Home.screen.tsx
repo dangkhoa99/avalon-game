@@ -45,6 +45,7 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <ScreenFrame
+      isCentered
       top={
         <header className="flex items-center justify-between gap-2">
           <LanguageSwitcher />

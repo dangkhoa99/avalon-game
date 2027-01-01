@@ -28,6 +28,7 @@ export const Quest: React.FC<{ game: TStateIn<typeof Phases.QUEST> }> = ({ game 
     return (
       <ScreenFrame
         key={`cover-${memberId}`}
+        isCompact
         top={
           <CoverHeading
             name={name}
@@ -40,7 +41,7 @@ export const Quest: React.FC<{ game: TStateIn<typeof Phases.QUEST> }> = ({ game 
         }
         actions={
           <FreshButton
-            className="mx-auto size-27 tall:size-31 short:size-23"
+            className="mx-auto size-27 tall:size-31 short:size-23 big:size-33 big:text-[length:22px]"
             onPress={() => {
               setOpenId(memberId);
             }}
@@ -53,7 +54,7 @@ export const Quest: React.FC<{ game: TStateIn<typeof Phases.QUEST> }> = ({ game 
           seatCount={team.length}
           turn={turn}
           from={Math.max(turn - 1, 0)}
-          className="absolute inset-0 m-auto size-full"
+          className="absolute inset-0 m-auto size-full big:max-h-205"
         />
       </ScreenFrame>
     );
@@ -66,6 +67,8 @@ export const Quest: React.FC<{ game: TStateIn<typeof Phases.QUEST> }> = ({ game 
   return (
     <ScreenFrame
       key={`pick-${memberId}`}
+      isCompact
+      isSplit
       top={
         <>
           <h1 className="mt-3 text-center font-heading text-2xl leading-tight font-bold">

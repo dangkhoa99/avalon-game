@@ -20,7 +20,7 @@ export const Summary: React.FC<IProps> = ({ playerCount, roles }) => {
   const places = { [Sides.GOOD]: rule?.good, [Sides.EVIL]: rule?.evil };
 
   return (
-    <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-2.5 gap-y-1 text-sm leading-tight">
+    <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-2.5 gap-y-1 text-sm leading-tight big:gap-x-3.5 big:gap-y-2 big:text-base">
       {Sides.values().map((side) => {
         const dealt = roles.filter((role) => {
           return RoleSides.BY_ROLE[role] === side;
@@ -28,7 +28,7 @@ export const Summary: React.FC<IProps> = ({ playerCount, roles }) => {
 
         return (
           <React.Fragment key={side}>
-            <dt className="flex h-6.5 items-center gap-2 text-base font-bold whitespace-nowrap lining-nums">
+            <dt className="flex h-6.5 items-center gap-2 text-base font-bold whitespace-nowrap lining-nums big:h-auto big:min-h-7.5 big:self-start">
               <SideSeal side={side} />
               {t(SideKeys.SHORT_NAME[side])} {places[side]}
             </dt>

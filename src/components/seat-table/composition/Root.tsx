@@ -3,7 +3,8 @@ import React from 'react';
 import { cn } from '@/helpers/class-name';
 import { SeatPlaces } from '../common/geometry';
 
-const WOOD = 'absolute inset-x-[16%] inset-y-5.5 rounded-full border-3 bg-card';
+const WOOD =
+  'absolute inset-x-[16%] inset-y-5.5 rounded-full border-3 bg-card big:inset-y-[calc(24px*var(--k))] big:border-4';
 
 interface IProps {
   count: number;
@@ -22,7 +23,7 @@ export const Root: React.FC<IProps> = ({ count, center, damage, isApproved, rend
   return (
     <div className="@container relative min-h-0 flex-1">
       {/* Beside the buttons the table starts at the screen edge: leave room for the top badges. */}
-      <div className="absolute inset-0 m-auto max-h-[min(112cqw,440px)] [container:ring/size] wide:top-2">
+      <div className="absolute inset-0 m-auto max-h-[min(112cqw,440px)] [container:ring/size] wide:top-2 big:top-[calc(10px*var(--k))] big:h-[calc(100%-10px*var(--k))] big:max-h-[min(100cqw,100cqh)] big:w-[min(100%,115cqh)]">
         {damage === 'broken' ? (
           <>
             <div
@@ -52,8 +53,11 @@ export const Root: React.FC<IProps> = ({ count, center, damage, isApproved, rend
         </output>
 
         <ul
-          style={{ '--seat': `clamp(44px, calc(100cqh / ${rows} - 12px), 60px)` }}
-          className="tall:[&>li]:[--seat-max:66px]"
+          style={{ '--rows': rows }}
+          className={cn(
+            '[--seat:clamp(44px,calc(100cqh/var(--rows)-12px),60px)]',
+            'big:[--seat:clamp(48px,calc(100cqh/var(--rows)-14px*var(--k)),calc(72px*var(--k)))]',
+          )}
         >
           {Array.from({ length: count }, (_, index) => {
             const place = SeatPlaces.getPlace({ index, count });

@@ -16,7 +16,8 @@ import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { TableView } from '../common/table';
 
-const CELL = 'relative grid size-5.5 place-items-center rounded-md text-sm font-bold lining-nums';
+const CELL =
+  'relative grid size-5.5 place-items-center rounded-md text-sm font-bold lining-nums big:size-[calc(22px*var(--k))] big:text-[length:var(--floor)]';
 
 interface IProps {
   game: TStateIn<typeof Phases.FINISHED>;
@@ -93,11 +94,17 @@ export const SideList: React.FC<IProps> = ({ game, reveals, side }) => {
                       ) : null}
 
                       {card === QuestCards.SUCCESS ? (
-                        <Check aria-hidden="true" className="size-3.5 stroke-4" />
+                        <Check
+                          aria-hidden="true"
+                          className="size-3.5 stroke-4 big:size-[calc(14px*var(--k))]"
+                        />
                       ) : null}
 
                       {card === QuestCards.FAIL ? (
-                        <X aria-hidden="true" className="size-3.5 stroke-4" />
+                        <X
+                          aria-hidden="true"
+                          className="size-3.5 stroke-4 big:size-[calc(14px*var(--k))]"
+                        />
                       ) : null}
 
                       <span className="sr-only">

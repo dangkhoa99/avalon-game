@@ -28,7 +28,7 @@ export const RulesScreen: React.FC = () => {
         tabIndex={0}
         aria-label={t('rules.title')}
         className={cn(
-          'min-h-0 flex-1 scroller pb-18 leading-snug -outline-offset-3',
+          'min-h-0 flex-1 scroller pb-18 leading-snug -outline-offset-3 big:w-full big:max-w-180 big:self-center',
           hasMore && 'fade-more',
         )}
       >
@@ -47,7 +47,7 @@ export const RulesScreen: React.FC = () => {
                 <li key={step} className="flex gap-3 py-1.5">
                   <i
                     aria-hidden="true"
-                    className="grid size-8 flex-none place-items-center rounded-full border-2 border-primary text-base font-extrabold not-italic lining-nums"
+                    className="grid size-8 flex-none place-items-center rounded-full border-2 border-primary text-base font-extrabold not-italic lining-nums big:size-[calc(28px*var(--k))] big:text-[length:var(--floor)]"
                   >
                     {index + 1}
                   </i>

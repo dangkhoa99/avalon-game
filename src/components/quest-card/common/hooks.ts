@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { type TQuestCard } from '@/constants';
+import { ScreenSize } from '@/helpers/screen-size';
 
 export class HoldTiming {
   static readonly COMMIT = { duration: 500 };
@@ -13,6 +14,7 @@ interface IHold {
   /** The pointer id or the key that started it; nothing else may end it. */
   by: number | string;
   timer: ReturnType<typeof setTimeout>;
+  stopWatching: () => void;
 }
 
 const isHoldKey = (key: string): boolean => {
@@ -36,6 +38,7 @@ export const useCardHold = (opts: {
   const end = () => {
     if (held.current) {
       clearTimeout(held.current.timer);
+      held.current.stopWatching();
       held.current = null;
       setIsHolding(false);
     }
@@ -52,7 +55,7 @@ export const useCardHold = (opts: {
     return held.current?.card === card && held.current.by === by;
   };
 
-  const start = (card: TQuestCard, by: number | string): boolean => {
+  const start = (card: TQuestCard, by: number | string, element: Element): boolean => {
     if (held.current) {
       return false;
     }
@@ -61,6 +64,7 @@ export const useCardHold = (opts: {
     held.current = {
       card,
       by,
+      stopWatching: ScreenSize.watch({ element, onChange: cancel }),
       timer: setTimeout(() => {
         end();
         latest.current.onPlay(card);
@@ -72,15 +76,19 @@ export const useCardHold = (opts: {
   };
 
   useEffect(() => {
-    const handleHidden = () => {
+    const handleLeave = () => {
       cancel();
     };
 
-    document.addEventListener('visibilitychange', handleHidden);
+    // Not every browser focuses a button the mouse presses, so the window is watched too.
+    window.addEventListener('blur', handleLeave);
+    document.addEventListener('visibilitychange', handleLeave);
 
     return () => {
-      document.removeEventListener('visibilitychange', handleHidden);
+      window.removeEventListener('blur', handleLeave);
+      document.removeEventListener('visibilitychange', handleLeave);
       clearTimeout(held.current?.timer);
+      held.current?.stopWatching();
       held.current = null;
     };
   }, []);
@@ -94,7 +102,7 @@ export const useCardHold = (opts: {
 
     return {
       onPointerDown: (event: React.PointerEvent<HTMLButtonElement>) => {
-        if (event.button === 0 && start(card, event.pointerId)) {
+        if (event.button === 0 && start(card, event.pointerId, event.currentTarget)) {
           event.currentTarget.setPointerCapture?.(event.pointerId);
         }
       },
@@ -122,7 +130,7 @@ export const useCardHold = (opts: {
           event.preventDefault();
 
           if (!event.repeat) {
-            start(card, event.key);
+            start(card, event.key, event.currentTarget);
           }
         }
       },

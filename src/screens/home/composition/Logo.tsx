@@ -21,7 +21,7 @@ export const Logo: React.FC = () => {
     <svg
       viewBox={LogoArt.VIEW_BOX}
       aria-hidden="true"
-      className="mb-3.5 aspect-square min-h-0 flex-[0_1_180px]"
+      className="mb-3.5 aspect-square min-h-0 flex-[0_1_180px] big:basis-[calc(180px*var(--k))] spread:h-[min(180px*var(--k),50cqh-136px)] spread:flex-none"
     >
       {LogoArt.STONES.map((stone) => {
         return (

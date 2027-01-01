@@ -111,7 +111,7 @@ export const LadyCover: React.FC<{
         const side = PlayerKnowledge.resolveLadySide({ state: game });
 
         return (
-          <div className="absolute inset-0 m-auto flex max-h-65 flex-col justify-center gap-2 rounded-3xl bg-card px-6 text-secret">
+          <div className="hand absolute inset-0 m-auto flex max-h-65 flex-col justify-center gap-2 rounded-3xl bg-card px-6 text-secret big:max-w-105">
             <p className="truncate font-heading text-2xl leading-tight font-bold">
               {TableView.getName({ state: game, playerId: game.targetId })}
             </p>

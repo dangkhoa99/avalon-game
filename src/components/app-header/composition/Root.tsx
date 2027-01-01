@@ -16,20 +16,20 @@ export const Root: React.FC<IProps> = ({ title, onBack, left, right }) => {
   const { t } = useTranslation();
 
   return (
-    <header className="flex min-h-11 items-center gap-1">
+    <header className="flex min-h-11 items-center gap-1 big:min-h-12">
       {onBack ? (
         <IconButton aria-label={t('common.back')} onClick={onBack}>
           <ArrowLeft aria-hidden="true" />
         </IconButton>
       ) : (
-        (left ?? <span className="size-11 flex-none" />)
+        (left ?? <span className="size-11 flex-none big:size-12" />)
       )}
 
-      <h1 className="min-w-0 flex-1 text-center font-heading text-[min(1.5rem,9.4cqi)] leading-tight font-bold text-balance tall:text-[min(1.75rem,9.4cqi)]">
+      <h1 className="min-w-0 flex-1 text-center font-heading text-[min(1.5rem,9.4cqi)] leading-tight font-bold text-balance tall:text-[min(1.75rem,9.4cqi)] big:text-[length:min(1.75rem*var(--k),9.4cqi)] big:leading-[1.3]">
         {title}
       </h1>
 
-      {right ?? <span className="size-11 flex-none" />}
+      {right ?? <span className="size-11 flex-none big:size-12" />}
     </header>
   );
 };

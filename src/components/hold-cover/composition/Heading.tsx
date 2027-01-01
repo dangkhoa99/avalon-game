@@ -12,11 +12,11 @@ export const CoverHeading: React.FC<{ name: string; note?: string }> = ({ name, 
 
   return (
     <>
-      <h1 className="text-center font-heading text-lg leading-tight font-medium text-muted-foreground">
+      <h1 className="text-center font-heading text-lg leading-tight font-medium text-muted-foreground big:text-2xl">
         {t('play.cover.passTo')}{' '}
         <b
           key={name}
-          className="block animate-[rise_320ms_ease-out] text-[length:min(3.75rem,calc(100cqi/(var(--length)*0.55)))] leading-[1.07] font-extrabold whitespace-nowrap text-foreground"
+          className="block animate-[rise_320ms_ease-out] text-[length:min(3.75rem,calc(100cqi/(var(--length)*0.55)))] leading-[1.07] font-extrabold whitespace-nowrap text-foreground big:text-[length:min(72px*var(--k),100cqi/(var(--length)*0.55))] big:leading-[calc(84px*var(--k))]"
           style={{ '--length': length }}
         >
           {name}
