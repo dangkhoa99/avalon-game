@@ -119,17 +119,17 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 
 | Mã | Kịch bản | Mong đợi | Trạng thái |
 | --- | --- | --- | --- |
-| I1 | Một ván trọn vẹn 10 người có Tiên nữ ở 1440x900, chỉ dùng chuột | Chơi được hết ván, giữ nút bằng chuột trái; hai cột như DESIGN, không tràn | chưa chạy |
-| I2 | Một ván trọn vẹn 5 người ở 1366x620, chỉ dùng bàn phím | Tab tới được mọi nút cần dùng, viền focus luôn thấy, giữ bằng Space và Enter, trang không tự cuộn | chưa chạy |
-| I3 | Một ván 7 người ở 768x1024, chỉ dùng chạm | Một cột, mọi thứ lớn hơn điện thoại, không tràn | chưa chạy |
-| I4 | Đang giữ xem vai, xem lại vai, xem phe thì đổi cỡ cửa sổ hoặc xoay máy | Che ngay, bí mật rời khỏi trang; vẫn giữ tay cũng không mở lại, phải nhấn lại | chưa chạy |
-| I5 | Đang giữ lá bài thì đổi cỡ cửa sổ | Hủy, chưa nộp lá nào; giữ lại thì nộp được đúng một lá | chưa chạy |
-| I6 | Đang giữ bằng chuột hoặc phím thì Tab đi, chuyển cửa sổ, kéo chuột ra ngoài, bấm chuột phải | Che ngay; chuột phải không mở được gì | chưa chạy |
-| I7 | Đổi cỡ cửa sổ giữa lúc gõ tên, chọn đội, đánh dấu phiếu, đọc lịch sử | Tên, đội, phiếu, chỗ cuộn còn nguyên | chưa chạy |
-| I8 | So màn xem vai của mọi vai ở 1440x900 và 768x1024 | Bảng tối đa 420x460, cùng chỗ, cùng cỡ, không màu phe | chưa chạy |
-| I9 | Mọi màn ở 768x1024, 1024x768, 1366x768, 1366x620, 1280x560, 1440x900, 1920x1080 và ở mép 699x900, 700x521, 1280x520; 10 người, tên 14 ký tự, hai nền, hai ngôn ngữ, chữ 130% | Không tràn, không cắt chữ, không mất nút; trang chủ xếp giữa ở màn ngang | chưa chạy |
-| I10 | Mọi màn ở 320x568, 390x844 và 640x360 | Giống bản `a250f43`, trừ ô tên có chữ gợi ý | chưa chạy |
-| I11 | Vào màn tên khi chưa có tên, khi đã có tên, rồi rời đi khi chưa gõ | Chưa có tên: ô đầu có focus; đã có: không; rời đi không báo "Chưa có tên" | chưa chạy |
+| I1 | Một ván trọn vẹn 10 người có Tiên nữ ở 1440x900, chỉ dùng chuột | Chơi được hết ván, giữ nút bằng chuột trái; hai cột như DESIGN, không tràn | đạt |
+| I2 | Một ván trọn vẹn 5 người ở 1366x620, chỉ dùng bàn phím | Tab tới được mọi nút cần dùng, viền focus luôn thấy, giữ bằng Space và Enter, trang không tự cuộn | đạt |
+| I3 | Một ván 7 người ở 768x1024, chỉ dùng chạm | Một cột, mọi thứ lớn hơn điện thoại, không tràn | đạt |
+| I4 | Đang giữ xem vai, xem lại vai, xem phe thì đổi cỡ cửa sổ hoặc xoay máy | Che ngay, bí mật rời khỏi trang; vẫn giữ tay cũng không mở lại, phải nhấn lại | đạt |
+| I5 | Đang giữ lá bài thì đổi cỡ cửa sổ | Hủy, chưa nộp lá nào; giữ lại thì nộp được đúng một lá | đạt |
+| I6 | Đang giữ bằng chuột hoặc phím thì Tab đi, chuyển cửa sổ, kéo chuột ra ngoài, bấm thêm chuột phải | Che ngay, lá đang giữ thì hủy; chuột phải không mở được gì | đang sửa |
+| I7 | Đổi cỡ cửa sổ giữa lúc gõ tên, chọn đội, đánh dấu phiếu, đọc lịch sử | Tên, đội, phiếu, chỗ cuộn còn nguyên | đạt |
+| I8 | So màn xem vai của mọi vai ở 1440x900 và 768x1024 | Bảng tối đa 420x460, cùng chỗ, cùng cỡ, không màu phe | đạt |
+| I9 | Mọi màn ở 768x1024, 1024x768, 1366x768, 1366x620, 1280x560, 1440x900, 1920x1080 và ở mép 699x900, 700x521, 1280x520; 10 người, tên 14 ký tự, hai nền, hai ngôn ngữ, chữ 130% | Không tràn, không cắt chữ, không mất nút; trang chủ xếp giữa ở màn ngang | đang sửa |
+| I10 | Mọi màn ở 320x568, 390x844 và 640x360 | Giống bản `a250f43`, trừ ô tên có chữ gợi ý | đạt |
+| I11 | Vào màn tên khi chưa có tên, khi đã có tên, rồi rời đi khi chưa gõ | Chưa có tên: ô đầu có focus; đã có: không; rời đi không báo "Chưa có tên" | đạt |
 
 ## Kết quả
 

@@ -157,7 +157,7 @@ Một luật cho mọi màn: `@container phone (width >= 700px) and (height > 52
 - **Rê chuột** chỉ trong `@media (hover: hover) and (pointer: fine)`, đổi ngay, không chuyển động: nút chính và nút giữ pha 14% `--foreground`; nút viền và ghế đổi viền sang `--foreground`; nút biểu tượng có nền tròn `--card`; hàng công tắc có nền `--muted`. Không thông tin nào chỉ hiện khi rê chuột. Hai lá bài nhiệm vụ không đổi gì, để không làm nổi lá nào.
 - **Focus** bằng bàn phím: viền 3 px `--ring`, cách 2 px. Ô tên dùng gạch dưới.
 - **Giữ bằng chuột:** chỉ nút trái. **Giữ bằng Space hoặc Enter:** chặn hành động mặc định ở mọi `keydown`, kể cả `repeat`, để trang không cuộn; chỉ lần không `repeat` mới mở.
-- **Che ngay** khi: thả, trượt khỏi nút, Tab đi chỗ khác, cửa sổ mất focus (`blur` của `window`, vì có trình duyệt không focus nút khi bấm chuột), trang bị ẩn, khung đổi cỡ.
+- **Che ngay** khi: thả, trượt khỏi nút, bấm Tab, bấm thêm một nút chuột khác, cửa sổ mất focus (`blur` của `window`, vì có trình duyệt không focus nút khi bấm chuột), trang bị ẩn, khung đổi cỡ. Dù đang giữ bằng chuột, ngón tay hay phím cũng vậy, và phải nhấn lại từ đầu mới mở. Với lá bài nhiệm vụ, cùng các việc đó hủy lần giữ, chưa nộp gì; bảng đầy đủ ở mục 5, Nộp lá.
 
 ## 3. Thành phần
 
@@ -331,7 +331,7 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - Lời từ chối cùng cỡ, màu và chỗ với mọi dòng nhắc khác. Từ chối hay không chỉ biết sau đủ 500 ms, như một lần nộp thật.
 - **Ngón tay còn đè khi lá đã nộp không được bấm vào màn kế:** màn che mới chỉ nhận một lần nhấn bắt đầu sau khi màn hiện ra (nhấn và thả trên chính nút đó). Bàn phím: bỏ qua `keydown` có `repeat`, và không đặt focus vào nút "Mở lá bài" khi vừa sang màn.
 - Bàn phím: giữ Space hoặc Enter.
-- **Chỉ sự kiện của chính lần giữ đang chạy mới được hủy nó.** Một lần giữ gồm lá và ngón tay (`pointerId`) hoặc phím đã bắt đầu. Chỉ nhận một lần giữ một lúc. Cần test bằng thao tác thật:
+- **Chỉ sự kiện của chính lần giữ đang chạy mới được hủy nó**, trừ Tab, nút chuột khác và các sự kiện của cả trang trong bảng. Một lần giữ gồm lá và ngón tay (`pointerId`) hoặc phím đã bắt đầu. Chỉ nhận một lần giữ một lúc. Cần test bằng thao tác thật:
 
 | Sự kiện | Kết quả |
 | --- | --- |
@@ -339,8 +339,10 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 | `keyup` của đúng phím, trên đúng lá | Hủy |
 | `blur` của lá đang giữ bằng phím | Hủy |
 | `blur` của lá đang giữ bằng ngón tay hoặc chuột | Chỉ hủy khi cả cửa sổ mất focus (`document.hasFocus()` là `false`). Ngón tay thứ hai chạm lá kia cũng gây `blur`, không được hủy |
-| Mọi sự kiện trên của lá kia, ngón tay khác hoặc phím khác | Không đổi gì |
-| `visibilitychange` | Luôn hủy |
+| Tab hoặc Shift+Tab, dù đang giữ bằng chuột, ngón tay hay phím | Hủy. Nghe `keydown` ở `document`, vì lá đang giữ có thể không có focus |
+| Bấm thêm một nút chuột khác nút trái, ở bất kỳ đâu | Hủy. Nghe `mousedown` ở `document`: khi một nút đang đè, nút thứ hai không tạo `pointerdown` |
+| `blur` của `window`, `visibilitychange`, khung đổi cỡ | Luôn hủy |
+| `pointerup`, `pointermove`, `keyup`, `blur`... của lá kia, ngón tay khác hoặc phím khác (trừ Tab) | Không đổi gì |
 | Vừa bị từ chối hoặc thả sớm ở một lá, rồi giữ đủ lá kia | Nộp được. Lá cũ nhận `blur` ngay sau khi lá mới bắt đầu, không được hủy lá mới |
 | Tab sang lá kia rồi giữ Space | Nộp được |
 

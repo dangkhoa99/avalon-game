@@ -3985,6 +3985,23 @@
           }
         }).observe(el);
       };
+      // Tab, or any other mouse button, ends a hold however it was started. On the document: the held button may not have the focus.
+      const onLetGo = (f) => {
+        document.addEventListener(
+          'keydown',
+          (e) => {
+            if (e.key === 'Tab') f();
+          },
+          true,
+        );
+        document.addEventListener(
+          'mousedown',
+          (e) => {
+            if (e.button) f();
+          },
+          true,
+        );
+      };
       const holdLive = (secret) => (el) => {
         const h = el.querySelector('.hold'),
           st = el.querySelector('.stage'),
@@ -4072,6 +4089,7 @@
         // The whole window too: a button pressed by mouse does not have focus in every browser. And a new size moves the button away from the hand.
         addEventListener('blur', () => set(false));
         onResize(el, () => set(false));
+        onLetGo(() => set(false));
       };
       // Focus moves only for a real press (isTrusted): a demo playing in one frame must never take it from another.
       // Passing on changes the name and the buttons in place; the table stays and turns one seat.
@@ -5069,6 +5087,7 @@
         document.addEventListener('visibilitychange', cancel);
         addEventListener('blur', cancel);
         onResize(el, cancel);
+        onLetGo(cancel);
       };
       screen(
         'quest',
