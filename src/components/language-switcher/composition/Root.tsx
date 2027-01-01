@@ -1,42 +1,28 @@
 import React from 'react';
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { Segmented } from '@/components/segmented';
 import { Languages, LanguageSettings } from '@/constants';
 import { useTranslation } from 'react-i18next';
 
 export const Root: React.FC = () => {
   const { t, i18n } = useTranslation();
 
+  const languages = Languages.values();
   const current = i18n.resolvedLanguage;
   const language = Languages.isValid(current) ? current : LanguageSettings.DEFAULT;
 
-  const handleChange = (next: string | null) => {
-    if (Languages.isValid(next)) {
-      i18n.changeLanguage(next).catch(reportError);
-    }
+  const handleChange = (index: number) => {
+    i18n.changeLanguage(languages[index]).catch(reportError);
   };
 
   return (
-    <Select items={LanguageSettings.LABELS} value={language} onValueChange={handleChange}>
-      <SelectTrigger aria-label={t('language.label')}>
-        <SelectValue translate="no" />
-      </SelectTrigger>
-
-      <SelectContent>
-        {Languages.values().map((value) => {
-          return (
-            <SelectItem key={value} value={value} translate="no">
-              {LanguageSettings.LABELS[value]}
-            </SelectItem>
-          );
-        })}
-      </SelectContent>
-    </Select>
+    <Segmented
+      label={t('language.label')}
+      items={languages.map((value) => {
+        return { label: LanguageSettings.LABELS[value], name: LanguageSettings.LABELS[value] };
+      })}
+      value={languages.indexOf(language)}
+      onChange={handleChange}
+    />
   );
 };

@@ -10,7 +10,8 @@
         "@dnd-kit/modifiers": "^9.0.0",
         "@dnd-kit/sortable": "^10.0.0",
         "@dnd-kit/utilities": "^3.2.2",
-        "@fontsource-variable/geist": "^6.0.2",
+        "@fontsource-variable/alegreya": "^6.0.2",
+        "@fontsource/alegreya-sans": "^6.0.2",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
         "i18next": "^27.2.17",
@@ -268,7 +269,9 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.13", "", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
 
-    "@fontsource-variable/geist": ["@fontsource-variable/geist@6.0.2", "", {}, "sha512-3yIXCMJPy8zaLUpfw8CryHR5iM+QsVJ56BkYwpU603p3d/9m8IigayEo14uWswYzgs13+pZ3Z22BHyWCj/AdXA=="],
+    "@fontsource-variable/alegreya": ["@fontsource-variable/alegreya@6.0.2", "", {}, "sha512-T8DrBQF4Jbq/xAlFafZKIMUZksQdw3C1hPXyoywVVZhQI19UEI9GGxZCkVuBIL/7P8dlAVMxWfdQ245R+EQ/uw=="],
+
+    "@fontsource/alegreya-sans": ["@fontsource/alegreya-sans@6.0.2", "", {}, "sha512-SyUKcLGB7xQSEvB6SwToAGcVvTfSXo4KoZvUraBn6TyGE6OJRLotlLdyC9Lz1r3uDSdxRY1TrXo1NBQYg1KIeg=="],
 
     "@happy-dom/global-registrator": ["@happy-dom/global-registrator@21.0.4", "", { "dependencies": { "@types/node": ">=20.0.0", "happy-dom": "^21.0.4" } }, "sha512-Bbr0hW9hhDhBf3Jp0EyDlkCbFgbr0z2jd3BMKYOYW+fOkPM4Nx195GMXyCtRCGEgoNn6i09FabXrSkNFm2ONzg=="],
 

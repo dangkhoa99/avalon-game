@@ -1,0 +1,30 @@
+import { cn } from '@/helpers/class-name';
+import { ButtonLooks, type TButtonLook } from './types';
+
+export class ActionButtonClasses {
+  static root(opts: { variant?: TButtonLook; className?: string }): string {
+    return cn(
+      'h-auto min-h-13 rounded-full px-4 py-1 short:min-h-12',
+      'text-center text-lg leading-tight font-extrabold whitespace-normal',
+      'transition-[transform,background-color,color,border-color] duration-150',
+      'active:scale-97 motion-reduce:active:scale-100',
+      'focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-ring',
+      'disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100',
+      opts.variant === ButtonLooks.OUTLINE &&
+        'border-input bg-transparent text-base font-bold dark:bg-transparent',
+      opts.variant === ButtonLooks.DESTRUCTIVE &&
+        'bg-destructive text-destructive-foreground hover:bg-destructive/90 dark:bg-destructive',
+      opts.className,
+    );
+  }
+
+  static icon(): string {
+    return cn(
+      'size-11 flex-none rounded-full border-0 bg-transparent dark:bg-transparent',
+      'transition-[transform,background-color,color] active:scale-97',
+      'focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-ring',
+      'disabled:text-border disabled:opacity-100',
+      "[&_svg:not([class*='size-'])]:size-6",
+    );
+  }
+}
