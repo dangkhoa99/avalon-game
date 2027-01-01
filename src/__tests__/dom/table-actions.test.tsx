@@ -57,7 +57,8 @@ describe('history', () => {
 
     const page = readPage();
     expect(page).toContain('Quest 1, succeeded, 0 Fail cards');
-    expect(page).toContain('Quest 2, failed, 1 Fail cards');
+    expect(page).toContain('Quest 2, failed, 1 Fail card');
+    expect(page).not.toContain('1 Fail cards');
     expect(page).toContain('Quest 3, in progress');
     expect(page).toContain(`Team 1, led by ${name(rejected.leaderId)}`);
     expect(page).toContain(`Team: ${rejected.team.map(name).join(', ')}`);

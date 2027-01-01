@@ -25,7 +25,7 @@ export const Quest: React.FC<{ game: TGameState; questIndex: number }> = ({ game
   let result = game.phase === Phases.FINISHED ? '' : t('play.history.now');
 
   if (isFailed !== null) {
-    result = t(isFailed ? 'play.history.fail' : 'play.history.success', { fails });
+    result = t(isFailed ? 'play.history.fail' : 'play.history.success', { count: fails });
   }
 
   return (
