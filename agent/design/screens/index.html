@@ -2291,6 +2291,361 @@
         flex-basis: 180px;
         margin-bottom: 14px;
       }
+
+      .field input::placeholder {
+        color: var(--muted-foreground);
+        font-weight: 400;
+        opacity: 1;
+      }
+      /* ---- big screens: at least 700 px wide and more than 520 px high. Phones never match: on its side a phone is 520 or less. ----
+   One number, --k, makes the public text and the table bigger, and --floor is the smallest public text. Anything secret sets both back. */
+      @container phone (width>=700px) and (height>520px) {
+        .screen,
+        .slab,
+        .pick,
+        .pick ~ .acts {
+          --xs: calc(max(12px*var(--k),var(--floor))*var(--ts));
+          --sm: calc(max(14px*var(--k),var(--floor))*var(--ts));
+          --base: calc(16px*var(--ts)*var(--k));
+          --lg: calc(18px*var(--ts)*var(--k));
+          --xl: calc(20px*var(--ts)*var(--k));
+          --x2: calc(24px*var(--ts)*var(--k));
+          --x3: calc(30px*var(--ts)*var(--k));
+        }
+        .screen {
+          --k: 1.15;
+          --floor: 18px;
+          font-size: var(--base);
+          height: 100%;
+          margin-block: 0;
+          max-width: 680px;
+          padding: 20px 24px 24px;
+          gap: 16px;
+        }
+        .slab,
+        .pick,
+        .pick ~ .acts {
+          --k: 1;
+          --floor: 14px;
+          font-size: var(--base);
+        }
+        .top {
+          gap: calc(10px * var(--k));
+        }
+        .screen:not(.cover) {
+          gap: 16px;
+        }
+        .bar {
+          min-height: 48px;
+        }
+        .icon-btn {
+          width: 48px;
+          height: 48px;
+        }
+        .icon-btn svg {
+          width: 28px;
+          height: 28px;
+        }
+        .bar h1 {
+          font-size: min(calc(28px * var(--ts) * var(--k)), 9.4cqi);
+          line-height: 1.3;
+        }
+        .lead {
+          font-size: min(var(--lg), 6.2cqi);
+        }
+        .lead b {
+          font-size: min(var(--xl), 6.8cqi);
+        }
+        .rej {
+          font-size: var(--base);
+        }
+        .pips i {
+          width: calc(13px * var(--k));
+          height: calc(13px * var(--k));
+        }
+        .track .mark {
+          width: calc(44px * var(--k));
+          height: calc(44px * var(--k));
+          font-size: calc(20px * var(--k));
+        }
+        .track .mark svg {
+          width: calc(22px * var(--k));
+          height: calc(22px * var(--k));
+        }
+        .btn {
+          min-height: min(calc(52px * var(--k)), 84px);
+          border-radius: 42px;
+        }
+        .ring {
+          width: min(100%, 115cqh);
+          max-height: min(100cqw, 100cqh);
+          top: calc(10px * var(--k));
+          height: calc(100% - 10px * var(--k));
+        }
+        .ring > .wood {
+          inset: calc(24px * var(--k)) 16%;
+          border-width: 4px;
+        }
+        .ring > ul {
+          --seat: clamp(48px,calc(100cqh/var(--rows) - 14px*var(--k)),calc(72px*var(--k)));
+        }
+        .seat {
+          border-radius: calc(14px * var(--k));
+          border-width: 2px;
+        }
+        .ring > .center {
+          font-size: var(--base);
+        }
+        .center strong {
+          font-size: calc(48px * var(--ts) * var(--k));
+        }
+        .badge {
+          width: calc(22px * var(--k));
+          height: calc(22px * var(--k));
+          top: calc(-12px * var(--k));
+        }
+        .badge svg {
+          width: calc(14px * var(--k));
+          height: calc(14px * var(--k));
+        }
+        .seat .under {
+          margin-top: calc(8px * var(--k));
+        }
+        .slab {
+          width: min(100%, 420px);
+          max-height: 460px;
+          padding-block: 12px;
+          --row: min(var(--xl),6.4cqw);
+        }
+        .slab .role {
+          font-size: var(--x2);
+        }
+        .slab .what {
+          font-size: calc(16px * var(--ts));
+        }
+        .slab li {
+          flex-basis: 42px;
+        }
+        .pick {
+          max-width: 420px;
+          width: 100%;
+          justify-self: center;
+        }
+        .hold {
+          width: 132px;
+          height: 132px;
+          font-size: 22px;
+        }
+        .cover-acts .outline {
+          font-size: min(var(--base), 5.3cqi);
+        }
+        .cover h1 {
+          height: auto;
+          font-size: var(--x2);
+        }
+        .cover h1 b {
+          font-size: min(calc(72px * var(--k)), calc(100cqi / (var(--len) * 0.55)));
+          line-height: calc(84px * var(--k));
+        }
+        .rows,
+        .rules,
+        .hist,
+        .ends {
+          width: 100%;
+          max-width: 720px;
+          justify-self: center;
+        }
+        .switch-row {
+          min-height: calc(60px * var(--k));
+        }
+        .two b {
+          font-size: max(12px * var(--k), 15px);
+          line-height: 1.3;
+          border-radius: 1em;
+          right: calc(-7px * var(--k));
+        }
+        .switch {
+          scale: calc((1 + var(--k)) / 2);
+          transform-origin: right;
+          margin-left: 12px;
+        }
+        .sum {
+          font-size: var(--base);
+          gap: 8px 14px;
+        }
+        .sum-name {
+          height: auto;
+          min-height: 30px;
+          align-self: start;
+        }
+        .rows {
+          --line: max(50px,42px*var(--k));
+        }
+        .row {
+          min-height: calc(var(--line) + 6px);
+        }
+        .field {
+          height: var(--line);
+        }
+        .field input,
+        .who {
+          font-size: min(var(--lg), 6cqw, calc(var(--line) * 0.48));
+        }
+        .field .err {
+          font-size: max(15px, calc(var(--line) * 0.28));
+          line-height: calc(var(--line) * 0.32);
+        }
+        .cells i {
+          width: calc(22px * var(--k));
+          height: calc(22px * var(--k));
+          font-size: var(--floor);
+        }
+        .cells svg {
+          width: calc(14px * var(--k));
+          height: calc(14px * var(--k));
+        }
+        .deal {
+          gap: calc(8px * var(--k));
+        }
+        .deal li {
+          flex-basis: calc(76px * var(--k));
+        }
+        .emblem {
+          flex-basis: calc(180px * var(--k));
+        }
+        .twice b,
+        .key {
+          font-size: max(12px * var(--k), 15px);
+          line-height: 1.3;
+          border-radius: 1em;
+        }
+        .twice svg,
+        .key svg {
+          width: 0.75em;
+          height: 0.75em;
+        }
+        .steps i {
+          font-size: var(--floor);
+          width: calc(28px * var(--k));
+          height: calc(28px * var(--k));
+        }
+        .overlay {
+          --k: 1;
+          --floor: 14px;
+        }
+        .dialog {
+          max-width: 520px;
+          padding: 28px 24px 24px;
+          font-size: 20px;
+        }
+        .dialog h2 {
+          font-size: 32px;
+        }
+      }
+      @container phone (orientation:portrait) and (width>=700px) and (height>=820px) {
+        .screen {
+          --k: 1.35;
+        }
+      }
+      @container phone (orientation:portrait) and (width>=900px) and (height>=1200px) {
+        .screen {
+          --k: 1.6;
+          --floor: 20px;
+          max-width: 840px;
+        }
+      }
+      /* wider than high: two columns. The same split as a phone on its side, with more room. */
+      @container phone (orientation:landscape) and (width>=700px) and (height>520px) {
+        .screen {
+          max-width: 1680px;
+          grid-template: auto minmax(0, 1fr) auto/minmax(300px, 5fr) minmax(0, 8fr);
+          gap: 0 clamp(24px, 4cqw, 64px) !important;
+          padding: 24px clamp(24px, 3cqw, 56px) 28px;
+        }
+        .screen > .top {
+          grid-area: 1/1;
+        }
+        .screen > .acts,
+        .screen > .cover-acts {
+          grid-area: 3/1;
+        }
+        .screen > .body,
+        .screen > .to-top {
+          grid-area: 1/2/4/3;
+        }
+        /* secret screens stay compact in the middle: the panel is next to the hand that holds */
+        .cover,
+        .screen:has(> .pick) {
+          max-width: 1080px;
+          grid-template-rows: 1fr 1.2fr;
+        }
+        :is(.cover, .screen:has(> .pick)) > .top {
+          align-self: end;
+        }
+        :is(.cover, .screen:has(> .pick)) > :is(.cover-acts, .acts) {
+          grid-area: 2/1;
+          align-self: start;
+          margin-top: 36px;
+        }
+        :is(.cover, .screen:has(> .pick)) > .body {
+          grid-area: 1/2/3/3;
+        }
+        .cover .disc,
+        .prompt .disc,
+        .kill .disc {
+          bottom: auto;
+          top: 50%;
+          height: min(100%, 100cqw, 820px);
+          translate: -50% -50%;
+        }
+        .top {
+          gap: calc(16px * var(--k));
+        }
+      }
+      @container phone (orientation:landscape) and (width>=700px) and (height>520px) {
+        .screen {
+          --k: 1.15;
+        }
+      }
+      @container phone (orientation:landscape) and (width>=1200px) and (height>=700px) {
+        .screen {
+          --k: 1.35;
+        }
+      }
+      @container phone (orientation:landscape) and (width>=1400px) and (height>=860px) {
+        .screen {
+          --k: 1.6;
+          --floor: 20px;
+        }
+      }
+      @container phone (orientation:landscape) and (width>=1700px) and (height>=1000px) {
+        .screen {
+          --k: 2;
+        }
+      }
+      /* mouse only, and only a hint: nothing appears on hover. Quest cards have none, so the pointer does not point out a card. */
+      @media (hover: hover) and (pointer: fine) {
+        .phone :is(button, [role='switch'], a):not(:disabled, [aria-disabled='true']) {
+          cursor: pointer;
+        }
+        .phone :is(.btn.primary, .hold):hover:not(:disabled, .down) {
+          background: color-mix(in srgb, var(--primary) 86%, var(--foreground));
+        }
+        .phone :is(.btn.outline, button.seat):hover:not(:disabled, [aria-disabled='true']) {
+          border-color: var(--foreground);
+        }
+        .phone .icon-btn:hover:not(:disabled) {
+          background: var(--card);
+          border-radius: 50%;
+        }
+        .phone button.switch-row:hover {
+          background: var(--muted);
+        }
+      }
+      /* the page only: drag the corner of a frame to resize it without redrawing */
+      .phone {
+        resize: both;
+      }
     </style>
   </head>
   <body>
@@ -2311,7 +2666,15 @@
           <option value="360x640">360 x 640</option>
           <option value="320x568">320 x 568</option>
           <option value="640x360">Ngang 640 x 360</option>
-          <option value="768x1024">Tablet 768 x 1024</option>
+          <option value="768x1024">Tablet dọc 768 x 1024</option>
+          <option value="1024x768">Tablet ngang 1024 x 768</option>
+          <option value="1366x768">Laptop 1366 x 768</option>
+          <option value="1366x620">Laptop, trong trình duyệt 1366 x 620</option>
+          <option value="1440x900">Laptop 1440 x 900</option>
+          <option value="1920x1080">Màn lớn 1920 x 1080</option>
+          <option value="1024x1366">Tablet lớn 1024 x 1366</option>
+          <option value="800x600">Cửa sổ 800 x 600</option>
+          <option value="1280x560">Cửa sổ 1280 x 560</option>
         </select></label
       ><label
         >Ngôn ngữ
@@ -2460,6 +2823,7 @@
         ['setup.names.modeSeats', 'Chỗ ngồi', 'Seats'],
         ['setup.names.mode', 'Việc đang làm', 'What to change'],
         ['setup.names.input', 'Tên người số {{n}}', 'Name of player {{n}}'],
+        ['setup.names.placeholder', 'Nhập tên', 'Enter name'],
         ['setup.names.remove', 'Xóa {{name}}', 'Remove {{name}}'],
         ['setup.names.add', 'Thêm', 'Add'],
         ['setup.names.drag', 'Kéo {{name}} đến chỗ khác', 'Drag {{name}} to another seat'],
@@ -3582,6 +3946,21 @@
       // The table is never redrawn here: it is hidden while the panel is open and comes back at the angle it had.
       const OPEN_MS = 180,
         COVER_MS = 240;
+      // The size is read at once, not at the first frame, so a change before that frame counts too.
+      const onResize = (el, f) => {
+        const now = () => {
+          const r = el.getBoundingClientRect();
+          return Math.round(r.width) + 'x' + Math.round(r.height);
+        };
+        let size = now();
+        new ResizeObserver(() => {
+          const n = now();
+          if (n !== size) {
+            size = n;
+            f();
+          }
+        }).observe(el);
+      };
       const holdLive = (secret) => (el) => {
         const h = el.querySelector('.hold'),
           st = el.querySelector('.stage'),
@@ -3658,14 +4037,17 @@
           if (e.target === h) set(false);
         });
         h.onkeydown = (e) => {
-          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+          if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
-            set(true);
+            if (!e.repeat) set(true);
           }
         };
         h.onkeyup = () => set(false);
         h.oncontextmenu = (e) => e.preventDefault();
         document.addEventListener('visibilitychange', () => set(false));
+        // The whole window too: a button pressed by mouse does not have focus in every browser. And a new size moves the button away from the hand.
+        addEventListener('blur', () => set(false));
+        onResize(el, () => set(false));
       };
       // Focus moves only for a real press (isTrusted): a demo playing in one frame must never take it from another.
       // Passing on changes the name and the buttons in place; the table stays and turns one seat.
@@ -3886,7 +4268,7 @@
           name = esc(p.name || i + 1);
         return s.mode
           ? `<li class="row" data-key="${p.key}"><button type="button" class="icon-btn grip" aria-label="${t('setup.names.drag', { name: spoken(p.name, i) })}">${icon('grip-vertical')}</button><span class="who">${name}</span><button type="button" class="icon-btn up" aria-label="${t('setup.names.up', { name: spoken(p.name, i) })}"${i ? '' : ' disabled'}>${icon('arrow-up')}</button><button type="button" class="icon-btn down" aria-label="${t('setup.names.down', { name: spoken(p.name, i) })}"${i < s.list.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}</button></li>`
-          : `<li class="row" data-key="${p.key}"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}${s.focus === i ? ' focus' : ''}"><input name="player-${i}" value="${esc(p.name)}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}><span class="counter" aria-hidden="true">${fieldNote(p.name)}</span><span class="err">${e ? t(e) : ''}</span></span><button type="button" class="icon-btn remove" aria-label="${t('setup.names.remove', { name: spoken(p.name, i) })}" tabindex="-1"${s.list.length === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
+          : `<li class="row" data-key="${p.key}"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}${s.focus === i ? ' focus' : ''}"><input name="player-${i}" value="${esc(p.name)}" placeholder="${t('setup.names.placeholder')}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}><span class="counter" aria-hidden="true">${fieldNote(p.name)}</span><span class="err">${e ? t(e) : ''}</span></span><button type="button" class="icon-btn remove" aria-label="${t('setup.names.remove', { name: spoken(p.name, i) })}" tabindex="-1"${s.list.length === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
       };
       const nameList = (s) => s.list.map((_, i) => nameRow(s, i)).join('');
       // A name that was never checked can be any length: on screen only the NAME is cut, in labels it is shortened.
@@ -3976,10 +4358,13 @@
         ol.addEventListener('focusout', (e) => {
           if (e.target.matches('input')) {
             const i = indexOf(e.target);
-            if (s.list[i]) {
-              s.list[i].touched = true;
-              marks();
-            }
+            const p = s.list[i];
+            if (!p) return;
+            const own = p.key === s.first && !p.name;
+            s.first = null;
+            if (own) return;
+            p.touched = true;
+            marks();
           }
         });
         ol.onclick = (e) => {
@@ -4119,8 +4504,8 @@
           ...o,
           list: names(n).map((name, i) => ({
             key: String(i),
-            name: o.with?.[i] ?? name,
-            touched: true,
+            name: o.blank ? '' : (o.with?.[i] ?? name),
+            touched: !o.blank,
           })),
         });
       const nameScreen = (id, title, make) =>
@@ -4128,6 +4513,12 @@
       nameScreen('names', 'Tên, đủ 10 người: chỗ nút thêm để trống (bấm thử)', players(10));
       nameScreen('names-9', 'Tên, 9 người: có nút thêm', players(9));
       nameScreen('names-5', 'Tên, 5 người: không xóa thêm được', players(5));
+      // The app puts the focus in the first name here, once per entry. This page only draws it: a frame never takes the focus.
+      nameScreen(
+        'names-empty',
+        'Mới vào, chưa có tên nào: ô đầu đang chờ gõ',
+        players(5, { blank: true, focus: 0, first: '0' }),
+      );
       nameScreen('names-focus', 'Đang gõ: chỉ có gạch dưới', players(7, { focus: 1 }));
       nameScreen(
         'names-errors',
@@ -4652,6 +5043,8 @@
           c.oncontextmenu = (e) => e.preventDefault();
         });
         document.addEventListener('visibilitychange', cancel);
+        addEventListener('blur', cancel);
+        onResize(el, cancel);
       };
       screen(
         'quest',

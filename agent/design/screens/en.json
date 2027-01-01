@@ -65,6 +65,7 @@
   "setup.names.modeSeats": "Seats",
   "setup.names.mode": "What to change",
   "setup.names.input": "Name of player {{n}}",
+  "setup.names.placeholder": "Enter name",
   "setup.names.remove": "Remove {{name}}",
   "setup.names.add": "Add",
   "setup.names.drag": "Drag {{name}} to another seat",

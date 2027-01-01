@@ -117,12 +117,47 @@ Mỗi màn là lưới ba phần: `top`, `body`, `acts`.
 
 | Máy | Cách xếp |
 | --- | --- |
-| Dọc | Ba phần chồng nhau, `body` lấy hết chỗ còn lại. Rộng tối đa 480, cao tối đa 900, nằm giữa màn (tablet) |
-| Ngang, cao dưới 520 px | `top` và `acts` ở cột trái, `body` ở cột phải |
-| Cao dưới 600 px | Nút giữ 92 px, nút chính 48 px |
-| Cao từ 760 px | Chữ, ghế, ô nhiệm vụ và lá bài lớn hơn |
+| Điện thoại dọc | Ba phần chồng nhau, `body` lấy hết chỗ còn lại. Rộng tối đa 480, cao tối đa 900, nằm giữa |
+| Điện thoại ngang: ngang, cao tới 520 px (`wide`) | `top` và `acts` ở cột trái, `body` ở cột phải |
+| Màn lớn: rộng từ 700 px **và** cao trên 520 px | Xem mục dưới |
+| Điện thoại, cao tới 600 px | Nút giữ 92 px, nút chính 48 px |
+| Điện thoại, cao từ 760 px | Chữ, ghế, ô nhiệm vụ và lá bài lớn hơn |
 
 Dùng container query theo khung màn, không theo cửa sổ.
+
+### Màn lớn (máy tính bảng, máy tính)
+
+Một luật cho mọi màn: `@container phone (width >= 700px) and (height > 520px)`. Nó không bao giờ trùng với `wide`, và không để hở khoảng nào: khung ngang cao 521 px đã là màn lớn. Khung hẹp hơn 700 px mà cao trên 520 px dùng cột điện thoại.
+
+| Hình khung | Cách xếp |
+| --- | --- |
+| Cao hơn rộng (hoặc vuông) | Thứ tự như điện thoại, một cột rộng tối đa 680 px (840 px từ cỡ 900 x 1200) |
+| Rộng hơn cao | Hai cột `minmax(300px, 5fr)` và `8fr`, rộng tối đa 1680 px. Trái: `top` ở trên, `acts` ở đáy, khoảng giữa để trống. Phải: `body` cao hết khung |
+
+- Không kéo dãn hàng hay nút để lấp chỗ trống. Danh sách và luật chơi rộng tối đa 720 px, nằm giữa cột.
+- **Một hệ số `--k`** nhân cho chữ chung, ghế, ô nhiệm vụ, lá kết quả, logo trang chủ. Nút chính cao 52 x `--k`, tối đa 84. Dòng sau thắng dòng trước:
+
+| Khung, từ cỡ | `--k` | Chữ chung nhỏ nhất |
+| --- | --- | --- |
+| Màn lớn bất kỳ | 1,15 | 18 px |
+| Dọc, 700 x 820 | 1,35 | 18 px |
+| Dọc, 900 x 1200 | 1,6 | 20 px |
+| Ngang, 1200 x 700 | 1,35 | 18 px |
+| Ngang, 1400 x 860 | 1,6 | 20 px |
+| Ngang, 1700 x 1000 | 2 | 20 px |
+
+- **Chữ cho cả bàn** dùng `--k`: tiêu đề, NV và ô nhiệm vụ, đội trưởng, số lần bác bỏ, tên ghế, số ở giữa bàn, kết quả, bảng cuối ván, lịch sử, luật chơi, chọn vai. Chữ nhỏ nhất tính ở cỡ chữ 100%, tăng theo cỡ chữ của người dùng. Ngoại lệ: dấu "2x", chữ lỗi dưới tên từ 15 px, và nút chuyển máy dưới nút giữ từ 18 px. Chưa thử đọc ở khoảng cách nào trên máy thật.
+- **Chữ cho người đang cầm máy** giữ cỡ điện thoại (`--k: 1`): bảng bí mật, hai lá bài và lời nhắc bên cạnh, nút giữ, hộp hỏi lại.
+- **Bí mật không phóng to.** Bảng tối đa 420 x 460, dòng mô tả dưới tên vai 16 px, cùng chỗ và cùng cỡ cho mọi vai và mọi độ dài tên. Hai lá bài nằm trong 420 px. Khung ngang: cả màn che và màn chọn lá rộng tối đa 1080 px, nằm giữa, nên bảng ở ngay cạnh nút giữ.
+
+**Đổi cỡ cửa sổ, xoay máy giữa ván:** chỉ CSS đổi, không dựng lại màn, nên đội đang chọn, tên đang gõ và chỗ cuộn còn nguyên. Đang giữ để xem bí mật thì **che ngay** và phải nhấn lại từ đầu, vì nút đã rời khỏi tay. Đang giữ lá bài thì hủy, chưa nộp gì. Dùng `ResizeObserver` trên khung màn, đọc cỡ ban đầu ngay khi gắn. Luật này cho cả điện thoại.
+
+### Chuột và bàn phím
+
+- **Rê chuột** chỉ trong `@media (hover: hover) and (pointer: fine)`, đổi ngay, không chuyển động: nút chính và nút giữ pha 14% `--foreground`; nút viền và ghế đổi viền sang `--foreground`; nút biểu tượng có nền tròn `--card`; hàng công tắc có nền `--muted`. Không thông tin nào chỉ hiện khi rê chuột. Hai lá bài nhiệm vụ không đổi gì, để không làm nổi lá nào.
+- **Focus** bằng bàn phím: viền 3 px `--ring`, cách 2 px. Ô tên dùng gạch dưới.
+- **Giữ bằng chuột:** chỉ nút trái. **Giữ bằng Space hoặc Enter:** chặn hành động mặc định ở mọi `keydown`, kể cả `repeat`, để trang không cuộn; chỉ lần không `repeat` mới mở.
+- **Che ngay** khi: thả, trượt khỏi nút, Tab đi chỗ khác, cửa sổ mất focus (`blur` của `window`, vì có trình duyệt không focus nút khi bấm chuột), trang bị ẩn, khung đổi cỡ.
 
 ## 3. Thành phần
 
@@ -220,6 +255,8 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - Xóa không hỏi. Phần trái đổi thành một liên kết "Hoàn tác xóa Thảo" cho tới lần sửa kế tiếp, nút thêm vẫn ở chỗ cũ.
 - **Thêm bằng chạm:** hàng mới hiện ra, danh sách cuộn tới, hàng sáng lên 700 ms. Không ô tên nào đang gõ thì **không** đặt focus, để bàn phím điện thoại không bật lên che nút. Đang gõ ở một ô thì ô mới nhận focus, bàn phím giữ nguyên. Nút không lấy focus khi chạm (`preventDefault` ở `mousedown`).
 - **Thêm bằng bàn phím** (Enter hoặc Space, `event.detail === 0`): focus vào ô mới. Hoàn tác cũng theo quy tắc này. Thứ tự Tab: các tên, hoàn tác nếu có, thêm, "Chọn vai".
+- **Vào màn khi mọi tên đều trống:** ô đầu nhận focus, một lần mỗi lần vào, cả trên điện thoại. Đã có tên nào thì không đặt focus. Rời ô đầu đó mà chưa gõ gì thì không báo "Chưa có tên".
+- Ô trống có chữ gợi ý "Nhập tên" ("Enter name"): nét thường 400, `--muted-foreground`, để không lẫn với tên thật (nét 700). `aria-label` của ô vẫn là "Tên người số 1".
 - Hàng mới chưa chạm tới thì chưa báo "Chưa có tên".
 - **Bàn phím:** Tab và Enter đi từ tên này sang tên kế. Nút x có `tabindex="-1"`. Muốn xóa người không cần chuột: Backspace hoặc Delete khi ô đang trống. Giữ phím để xóa chữ (`repeat`) không xóa người, và bỏ qua khi `isComposing`. Xóa xong focus sang tên trước (Backspace) hoặc tên kế (Delete). Enter ở tên cuối tới "Thêm người", hoặc nút chính khi đủ 10. Còn 5 người thì không xóa được.
 - **Tên chưa kiểm tra có thể dài bất kỳ.** Mọi chỗ in nó (hàng, tab Chỗ ngồi, dòng hoàn tác) chỉ cắt TÊN bằng dấu ba chấm trên một dòng: tên `min-width: 0`, phần chữ còn lại và nút `flex: none`. Nút luôn hiện đủ. Trong `aria-label`, tên dài quá 14 ký tự được cắt còn 14 kèm "…".
@@ -471,6 +508,7 @@ Khóa và nội dung để chép vào `src/i18n/locales/`. Hai file JSON phẳng
 | `setup.names.modeSeats` | Chỗ ngồi | Seats |
 | `setup.names.mode` | Việc đang làm | What to change |
 | `setup.names.input` | Tên người số {{n}} | Name of player {{n}} |
+| `setup.names.placeholder` | Nhập tên | Enter name |
 | `setup.names.remove` | Xóa {{name}} | Remove {{name}} |
 | `setup.names.add` | Thêm | Add |
 | `setup.names.drag` | Kéo {{name}} đến chỗ khác | Drag {{name}} to another seat |
