@@ -21,7 +21,8 @@ export const Root: React.FC<IProps> = ({ count, center, damage, isApproved, rend
 
   return (
     <div className="@container relative min-h-0 flex-1">
-      <div className="absolute inset-0 m-auto max-h-[min(112cqw,440px)] [container:ring/size]">
+      {/* Beside the buttons the table starts at the screen edge: leave room for the top badges. */}
+      <div className="absolute inset-0 m-auto max-h-[min(112cqw,440px)] [container:ring/size] wide:top-2">
         {damage === 'broken' ? (
           <>
             <div
