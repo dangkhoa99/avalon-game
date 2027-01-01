@@ -13,6 +13,8 @@ Adapted from the BANA git workflow. The same format applies to both, in English:
 | `description`   | Imperative (`add`, not `added`), starts in lower case, no final period              |
 | Breaking change | `!` before `:`, or `BREAKING CHANGE:` in the body                                   |
 
+The git hook `.githooks/commit-msg` refuses a message that breaks the format, uses an unknown scope or carries a signature. `bun install` turns it on. Never bypass it with `--no-verify`. PR titles are not checked by the hook.
+
 ## Scopes
 
 | Scope                                        | Covers                                                                |
@@ -28,7 +30,7 @@ Adapted from the BANA git workflow. The same format applies to both, in English:
 | `deps`                                       | Dependency updates only                                               |
 | `repo`                                       | Configs, scripts, test setup, `README.md`                             |
 
-A new page adds its scope to this table in the same commit.
+A new page adds its scope to this table in the same commit; the hook reads the list from here.
 
 ## Description and body
 
