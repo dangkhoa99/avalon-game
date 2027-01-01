@@ -67,9 +67,9 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 
 | Mã | Kịch bản | Mong đợi | Trạng thái |
 | --- | --- | --- | --- |
-| E1 | Người giữ đầu tiên, gồm trường hợp đội trưởng đầu tiên là người đầu danh sách | Người ngồi bên phải đội trưởng đầu tiên, tức là người ngay trước trong thứ tự ngồi; đội trưởng ở đầu danh sách thì người giữ ở cuối | chưa chạy |
+| E1 | Người giữ đầu tiên, gồm trường hợp đội trưởng đầu tiên là người đầu danh sách | Người ngồi bên phải đội trưởng đầu tiên, tức là người ngay trước trong thứ tự ngồi; đội trưởng ở đầu danh sách thì người giữ ở cuối | đạt |
 | E2 | Sau NV 1, 2, 3, 4 | Không tới sau NV 1, có tới sau NV 2, 3, 4 | đạt |
-| E3 | Ván kết thúc hoặc tới ám sát sau NV 3 hoặc 4 | Không tới Tiên nữ nữa | chưa chạy |
+| E3 | Ván kết thúc hoặc tới ám sát sau NV 3 hoặc 4 | Không tới Tiên nữ nữa | đạt |
 | E4 | Chọn chính mình, chọn người đã từng giữ | Đều bị từ chối, có nói lý do | đạt |
 | E5 | Xem một người phe Thiện, một người phe Ác, và Mordred | Chỉ thấy phe, không thấy vai. Mordred là phe Ác | đạt |
 | E6 | Sau khi xem | Người bị xem giữ tiếp; lịch sử ghi ai xem ai, không ghi kết quả | đạt |
@@ -81,7 +81,7 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | --- | --- | --- | --- |
 | F1 | Chỉ đúng Merlin | Phe Ác thắng | đạt |
 | F2 | Chỉ Percival hoặc Người hầu | Phe Thiện thắng | đạt |
-| F3 | Chỉ một đồng bọn | App vẫn nhận, tính là đoán sai, phe Thiện thắng (khác sách, xem PLAN mục 1). App không tự lộ người đó là phe Ác trước khi chốt | chưa chạy |
+| F3 | Chỉ một đồng bọn | App vẫn nhận, tính là đoán sai, phe Thiện thắng (khác sách, xem PLAN mục 1). App không tự lộ người đó là phe Ác trước khi chốt | đạt |
 | F4 | Sát thủ chỉ chính mình | Bị từ chối | đạt |
 
 ## G. Không lộ bí mật
@@ -105,14 +105,14 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | --- | --- | --- | --- |
 | H1 | Tên trống, trùng khác hoa thường, 14 và 15 ký tự | 14 ký tự hợp lệ; 15 ký tự, trống, trùng đều bị chặn, lỗi nói đúng lý do | đạt |
 | H2 | Thêm tới 10, xóa về 5, hoàn tác | Không vượt giới hạn, hoàn tác đúng người đúng chỗ | đạt |
-| H3 | Đổi chỗ ngồi rồi chia vai | Ghế quanh bàn, đội trưởng kế tiếp và người giữ Tiên nữ đầu tiên theo thứ tự mới | chưa chạy |
-| H4 | Rời ván, chơi tiếp, tạo ván mới khi có ván lưu | Chơi tiếp đúng chỗ; ván cũ chỉ mất sau khi xác nhận | chưa chạy |
-| H5 | Chơi lại cùng nhóm | Giữ tên, chỗ ngồi, bộ vai; vai chia lại; không còn gì của ván trước | chưa chạy |
-| H6 | Tắt mạng, mở lại bản build và chơi | Mở và chơi được | chưa chạy |
-| H7 | 10 người, tên 14 ký tự, 320x568 và 390x844, chữ 130%, hai nền, hai ngôn ngữ | Không tràn, không mất nút, đổi ngôn ngữ giữa ván không hỏng gì | chưa chạy |
-| H8 | Bật giảm chuyển động, chơi một nhiệm vụ | Chơi được, không kẹt ở đếm phiếu, lật lá, ám sát | chưa chạy |
-| H9 | Màn kết thúc của cả bốn cách | Đúng phe thắng, lý do, vai từng người, lá từng người ở mỗi NV, người bị Sát thủ chọn | chưa chạy |
-| H10 | Lịch sử giữa ván | Đúng đội trưởng, đội, tỷ số, người từ chối của từng đội; NV mới nhất ở trên | chưa chạy |
+| H3 | Đổi chỗ ngồi rồi chia vai | Ghế quanh bàn, đội trưởng kế tiếp và người giữ Tiên nữ đầu tiên theo thứ tự mới | đạt |
+| H4 | Rời ván, chơi tiếp, tạo ván mới khi có ván lưu | Chơi tiếp đúng chỗ; ván cũ chỉ mất sau khi xác nhận | đạt |
+| H5 | Chơi lại cùng nhóm | Giữ tên, chỗ ngồi, bộ vai; vai chia lại; không còn gì của ván trước | đạt |
+| H6 | Tắt mạng, mở lại bản build và chơi | Mở và chơi được | đạt |
+| H7 | 10 người, tên 14 ký tự, 320x568 và 390x844, chữ 130%, hai nền, hai ngôn ngữ | Không tràn, không mất nút, đổi ngôn ngữ giữa ván không hỏng gì | lỗi: máy nằm ngang 640x360, huy hiệu ghế hàng trên bị cắt vài px; dọc thì đạt. Đang sửa |
+| H8 | Bật giảm chuyển động, chơi một nhiệm vụ | Chơi được, không kẹt ở đếm phiếu, lật lá, ám sát | đạt |
+| H9 | Màn kết thúc của cả bốn cách | Đúng phe thắng, lý do, vai từng người, lá từng người ở mỗi NV, người bị Sát thủ chọn | đạt |
+| H10 | Lịch sử giữa ván | Đúng đội trưởng, đội, tỷ số, người từ chối của từng đội; NV mới nhất ở trên | lỗi: ván đã xong vẫn ghi "đang chơi"; đã sửa ở 9ec2481, chờ chạy lại |
 | H11 | Trang Luật chơi | Bảng số người và nhãn "2x" đúng PLAN mục 1; nút lên đầu trang đúng DESIGN | đạt |
 
 ## Kết quả
