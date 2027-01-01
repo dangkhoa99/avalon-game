@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 /** Milliseconds. */
-class PressWait {
+export class PressWait {
   /** As long as a screen takes to come in. */
   static readonly SETTLE = 240;
 
@@ -9,24 +9,34 @@ class PressWait {
   static readonly GUARD = 500;
 }
 
-/**
- * For a button that appears where a finger may already be, or where a double tap lands: it only
- * takes a press that starts on it once the screen has settled. A held key does not repeat onto it.
- * `isGuarded` is for a press that loses a step: it waits longer, and a key has to wait too.
- */
-export const useFreshPress = (opts: { onPress: () => void; isGuarded?: boolean }) => {
+/** Says whether the component has been up for `milliseconds`. */
+export const useSettled = (opts: { milliseconds: number }): (() => boolean) => {
   const shownAt = useRef(Number.POSITIVE_INFINITY);
-  /** Whether the press under way began late enough; `null` without a press. */
-  const isArmed = useRef<boolean | null>(null);
-  const wait = opts.isGuarded ? PressWait.GUARD : PressWait.SETTLE;
-
-  const isSettled = () => {
-    return performance.now() - shownAt.current >= wait;
-  };
+  const { milliseconds } = opts;
 
   useEffect(() => {
     shownAt.current = performance.now();
+  }, []);
 
+  return useCallback(() => {
+    return performance.now() - shownAt.current >= milliseconds;
+  }, [milliseconds]);
+};
+
+/**
+ * For a button that appears where a finger may already be, or where a double tap lands: a press
+ * that begins too soon after the button showed up does nothing, by pointer or by key. A held key
+ * does not repeat onto it.
+ *
+ * `isQuick` is for a button players press often and whose early press loses nothing: it only
+ * waits for the screen to settle, and takes a key at once.
+ */
+export const useFreshPress = (opts: { onPress: () => void; isQuick?: boolean }) => {
+  /** Whether the press under way began late enough; `null` without a press. */
+  const isArmed = useRef<boolean | null>(null);
+  const isSettled = useSettled({ milliseconds: opts.isQuick ? PressWait.SETTLE : PressWait.GUARD });
+
+  useEffect(() => {
     return () => {
       isArmed.current = null;
     };
@@ -43,7 +53,7 @@ export const useFreshPress = (opts: { onPress: () => void; isGuarded?: boolean }
         return;
       }
 
-      if (opts.isGuarded) {
+      if (!opts.isQuick) {
         isArmed.current = isSettled();
       }
     },
@@ -52,7 +62,7 @@ export const useFreshPress = (opts: { onPress: () => void; isGuarded?: boolean }
       const isFromPointer = event.detail !== 0;
       const isTaken = isFromPointer
         ? isArmed.current === true
-        : !opts.isGuarded || (isArmed.current ?? isSettled());
+        : opts.isQuick === true || (isArmed.current ?? isSettled());
 
       isArmed.current = null;
 

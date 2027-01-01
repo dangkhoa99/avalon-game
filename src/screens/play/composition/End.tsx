@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 
-import { FreshButton, IconButton } from '@/components/action-button';
+import { FreshButton, FreshIconButton } from '@/components/action-button';
 import { ScreenFrame } from '@/components/screen-frame';
 import {
   OptionalRoles,
@@ -58,15 +58,15 @@ export const End: React.FC<IProps> = ({ game, onHome, onHistory, onAgain }) => {
       top={
         <>
           <header className="flex items-center justify-between">
-            <IconButton aria-label={t('play.end.home')} onClick={onHome}>
+            <FreshIconButton aria-label={t('play.end.home')} onPress={onHome}>
               <X aria-hidden="true" />
-            </IconButton>
+            </FreshIconButton>
 
             <WinArt reveals={reveals} winner={winner} />
 
-            <IconButton aria-label={t('play.actions.history')} onClick={onHistory}>
+            <FreshIconButton aria-label={t('play.actions.history')} onPress={onHistory}>
               <History aria-hidden="true" />
-            </IconButton>
+            </FreshIconButton>
           </header>
 
           <h1
@@ -83,11 +83,7 @@ export const End: React.FC<IProps> = ({ game, onHome, onHistory, onAgain }) => {
           </p>
         </>
       }
-      actions={
-        <FreshButton isGuarded onPress={playAgain}>
-          {t('play.end.again')}
-        </FreshButton>
-      }
+      actions={<FreshButton onPress={playAgain}>{t('play.end.again')}</FreshButton>}
     >
       <ul
         ref={scroller}

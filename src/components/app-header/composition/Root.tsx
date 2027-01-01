@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { IconButton } from '@/components/action-button';
+import { FreshIconButton } from '@/components/action-button';
 import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -18,9 +18,9 @@ export const Root: React.FC<IProps> = ({ title, onBack, left, right }) => {
   return (
     <header className="flex min-h-11 items-center gap-1 big:min-h-12">
       {onBack ? (
-        <IconButton aria-label={t('common.back')} onClick={onBack}>
+        <FreshIconButton aria-label={t('common.back')} onPress={onBack}>
           <ArrowLeft aria-hidden="true" />
-        </IconButton>
+        </FreshIconButton>
       ) : (
         (left ?? <span className="size-11 flex-none big:size-12" />)
       )}

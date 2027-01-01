@@ -2,7 +2,7 @@ import { Phases, Sides } from '@/constants';
 import { LadyRules } from '@/game';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test';
-import { resetApp } from '../helpers/app';
+import { resetApp, skipGuard } from '../helpers/app';
 import { GamePlay } from '../helpers/game-play';
 import { FINGER, getGame, openGame, press, readPage, SECRET_WORDS, wait } from '../helpers/play';
 import { States } from '../helpers/states';
@@ -82,6 +82,7 @@ describe('lady of the lake', () => {
     press('See the side');
     expect(getGame().phase).toBe(Phases.LADY);
     const dialog = screen.getByRole('alertdialog');
+    skipGuard();
     fireEvent.click(within(dialog).getByRole('button', { name: 'See the side' }));
 
     expect(getGame().phase).toBe(Phases.LADY_RESULT);

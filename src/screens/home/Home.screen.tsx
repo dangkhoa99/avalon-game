@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ActionButton } from '@/components/action-button';
+import { FreshButton } from '@/components/action-button';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { ScreenFrame } from '@/components/screen-frame';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -21,10 +21,10 @@ export const HomeScreen: React.FC = () => {
   const saved = game && game.phase !== Phases.FINISHED ? game : null;
 
   const newGame = (
-    <ActionButton
+    <FreshButton
       variant={saved ? 'outline' : 'default'}
       className={saved ? 'min-w-0 flex-1 px-2' : undefined}
-      onClick={() => {
+      onPress={() => {
         // The names are on screen, and the first one focused, before the tap is over: iOS opens
         // the keyboard for no later focus.
         flushSync(() => {
@@ -33,19 +33,19 @@ export const HomeScreen: React.FC = () => {
       }}
     >
       {t('home.newGame')}
-    </ActionButton>
+    </FreshButton>
   );
 
   const rules = (
-    <ActionButton
+    <FreshButton
       variant="outline"
       className={saved ? 'min-w-0 flex-1 px-2' : undefined}
-      onClick={() => {
+      onPress={() => {
         go({ to: AppRoutes.RULES });
       }}
     >
       {t('home.rules')}
-    </ActionButton>
+    </FreshButton>
   );
 
   return (
@@ -61,8 +61,8 @@ export const HomeScreen: React.FC = () => {
       actions={
         saved ? (
           <>
-            <ActionButton
-              onClick={() => {
+            <FreshButton
+              onPress={() => {
                 go({ to: AppRoutes.PLAY });
               }}
             >
@@ -73,7 +73,7 @@ export const HomeScreen: React.FC = () => {
                   {t('home.saved', { count: saved.players.length, quest: saved.quests.length })}
                 </small>
               </span>
-            </ActionButton>
+            </FreshButton>
 
             <div className="flex gap-2">
               {newGame}

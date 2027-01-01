@@ -5,11 +5,11 @@ import { Root } from './Root';
 
 type TProps = Omit<React.ComponentProps<typeof Root>, 'onClick'> & {
   onPress: () => void;
-  isGuarded?: boolean;
+  isQuick?: boolean;
 };
 
-export const Fresh: React.FC<TProps> = ({ onPress, isGuarded, ...props }) => {
-  const press = useFreshPress({ onPress, isGuarded });
+export const Fresh: React.FC<TProps> = ({ onPress, isQuick, ...props }) => {
+  const press = useFreshPress({ onPress, isQuick });
 
   return <Root {...props} {...press} />;
 };

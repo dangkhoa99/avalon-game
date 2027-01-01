@@ -50,7 +50,7 @@ export const SetupRolesScreen: React.FC = () => {
         <>
           <Notice playerCount={setup.playerCount} problem={setup.problem} advice={setup.advice} />
 
-          <FreshButton isGuarded disabled={Boolean(setup.problem)} onPress={setup.requestDeal}>
+          <FreshButton disabled={Boolean(setup.problem)} onPress={setup.requestDeal}>
             {t('setup.roles.start')}
           </FreshButton>
         </>

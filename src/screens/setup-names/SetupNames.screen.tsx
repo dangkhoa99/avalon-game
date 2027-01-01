@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { ActionButton } from '@/components/action-button';
+import { FreshButton } from '@/components/action-button';
 import { AppHeader } from '@/components/app-header';
 import { ScreenFrame } from '@/components/screen-frame';
 import { Segmented } from '@/components/segmented';
@@ -60,15 +60,15 @@ export const SetupNamesScreen: React.FC = () => {
             onUndo={list.undo}
           />
 
-          <ActionButton
+          <FreshButton
             ref={list.mainButton}
             disabled={!list.isReady}
-            onClick={() => {
+            onPress={() => {
               go({ to: AppRoutes.ROLES });
             }}
           >
             {t('setup.names.next')}
-          </ActionButton>
+          </FreshButton>
         </>
       }
     >

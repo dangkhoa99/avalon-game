@@ -50,6 +50,7 @@ export const Root: React.FC<IProps> = (props) => {
           </button>
 
           <FreshButton
+            isQuick
             variant="outline"
             className="min-h-11 px-5 big:min-h-11 big:text-[length:min(var(--text-base),5.3cqi)] big:whitespace-nowrap"
             disabled={!hasLooked}

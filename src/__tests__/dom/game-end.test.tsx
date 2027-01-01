@@ -2,7 +2,7 @@ import { OptionalRoles, Phases, RoleKeys, Roles, Sides } from '@/constants';
 import { i18n } from '@/i18n';
 import { fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, jest, test } from 'bun:test';
-import { resetApp } from '../helpers/app';
+import { resetApp, skipGuard } from '../helpers/app';
 import { GamePlay } from '../helpers/game-play';
 import { getGame, openGame, press, readPage, wait } from '../helpers/play';
 import { States } from '../helpers/states';
@@ -40,6 +40,7 @@ const nameAs = (playerId: string) => {
   fireEvent.click(seat(getName(playerId)));
   press('Name');
   const dialog = screen.getByRole('alertdialog');
+  skipGuard();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Name this player' }));
   wait(500);
 };

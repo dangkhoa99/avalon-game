@@ -8,6 +8,7 @@ beforeEach(resetApp);
 const enterRoles = async () => {
   seatNames({ count: 5 });
   openApp({ path: '/setup' });
+  skipGuard();
   getButton('Choose roles').click();
 
   return waitFor(() => {
