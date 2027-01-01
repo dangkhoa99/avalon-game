@@ -21,7 +21,8 @@
 /*
  * The screen frame is the container named `phone`: sizes follow it, not the window.
  * `big` is a tablet or a computer: 700px wide and more than 520px high. `tall` and `short` are
- * for phones only; a phone on its side is `wide`, which `big` never meets.
+ * for phones only; a phone on its side is `wide`, which `big` never meets. `wide` needs a width
+ * no upright phone has: the keyboard leaves an upright one wider than high.
  */
 @custom-variant tall {
   @container phone (min-height: 760px) and (width < 700px) {
@@ -34,7 +35,13 @@
   }
 }
 @custom-variant wide {
-  @container phone (orientation: landscape) and (max-height: 520px) {
+  @container phone (orientation: landscape) and (max-height: 520px) and (width >= 560px) {
+    @slot;
+  }
+}
+/* An upright phone with its keyboard open: wider than high, yet far too narrow to be `wide`. */
+@custom-variant low {
+  @container phone (max-height: 460px) and (width < 560px) {
     @slot;
   }
 }
