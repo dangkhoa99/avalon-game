@@ -2,7 +2,7 @@ import { type TGameState } from '@/game';
 import { useGameStore } from '@/stores';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { jest } from 'bun:test';
-import { openApp } from './app';
+import { openApp, skipGuard } from './app';
 
 export const openGame = (opts: { state: TGameState }) => {
   useGameStore.setState({ game: opts.state });
@@ -20,6 +20,7 @@ export const getGame = (): TGameState => {
 };
 
 export const press = (name: string | RegExp) => {
+  skipGuard();
   fireEvent.click(screen.getByRole('button', { name }));
 };
 

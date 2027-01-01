@@ -1,6 +1,8 @@
-import { PlayerCountRules, type TOptionalRole } from '@/constants';
+import { LocalStorageKeys, type TOptionalRole } from '@/constants';
 import { type ISeat, NameRules, RoleSetup } from '@/game';
-import { create } from 'zustand';
+import { create, type StateCreator } from 'zustand';
+import { persist } from 'zustand/middleware';
+import { type IStoredDraft, SeatLimits, SetupStorage } from './setup.storage';
 
 export interface IDraftSeat extends ISeat {
   /** An empty name is only reported once the field was left. */
@@ -30,13 +32,7 @@ interface ISetupStore extends ISetupDraft {
   reset: () => void;
 }
 
-export class SeatLimits {
-  private static readonly COUNTS = Object.keys(PlayerCountRules.BY_PLAYER_COUNT).map(Number);
-
-  static readonly MIN = Math.min(...this.COUNTS);
-
-  static readonly MAX = Math.max(...this.COUNTS);
-}
+export { SeatLimits };
 
 let serial = 0;
 
@@ -59,7 +55,7 @@ export const selectRoles = (state: ISetupStore): readonly TOptionalRole[] => {
   return state.customRoles ?? RoleSetup.getDefaultRoles({ playerCount: state.seats.length });
 };
 
-export const useSetupStore = create<ISetupStore>()((set, get) => {
+const createStore: StateCreator<ISetupStore> = (set, get) => {
   const updateSeat = (opts: { id: string; change: Partial<IDraftSeat> }) => {
     const seats = get().seats.map((seat) => {
       return seat.id === opts.id ? { ...seat, ...opts.change } : seat;
@@ -156,4 +152,34 @@ export const useSetupStore = create<ISetupStore>()((set, get) => {
       set(createDraft());
     },
   };
-});
+};
+
+export const useSetupStore = create<ISetupStore>()(
+  persist(createStore, {
+    name: LocalStorageKeys.SETUP,
+    storage: SetupStorage.JSON,
+    partialize: (state): IStoredDraft => {
+      return {
+        names: state.seats.map((seat) => {
+          return seat.name;
+        }),
+        customRoles: state.customRoles,
+        hasLady: state.hasLady,
+      };
+    },
+    // Only names are stored: each seat gets a new id, so ids cannot collide after a reload.
+    merge: (persisted, current) => {
+      const draft = SetupStorage.read(persisted);
+
+      if (!draft) {
+        return current;
+      }
+
+      const seats = draft.names.map((name) => {
+        return { ...createSeat(), name };
+      });
+
+      return { ...current, seats, customRoles: draft.customRoles, hasLady: draft.hasLady };
+    },
+  }),
+);

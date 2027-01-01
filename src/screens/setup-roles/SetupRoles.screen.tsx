@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 
-import { ActionButton } from '@/components/action-button';
+import { FreshButton } from '@/components/action-button';
 import { AppHeader } from '@/components/app-header';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { ScreenFrame } from '@/components/screen-frame';
@@ -25,7 +25,7 @@ export const SetupRolesScreen: React.FC = () => {
   const hasMore = useMoreBelow({ target: scroller });
   const { toggleRole, toggleLady } = useSetupStore.getState();
 
-  // Opened directly, or after a reload: the names come first.
+  // Reached without names that can be dealt to: the names come first.
   if (!NameCheck.isReady({ names: setup.names })) {
     return <Navigate to={AppRoutes.SETUP} replace />;
   }
@@ -50,9 +50,9 @@ export const SetupRolesScreen: React.FC = () => {
         <>
           <Notice playerCount={setup.playerCount} problem={setup.problem} advice={setup.advice} />
 
-          <ActionButton disabled={Boolean(setup.problem)} onClick={setup.requestDeal}>
+          <FreshButton disabled={Boolean(setup.problem)} onPress={setup.requestDeal}>
             {t('setup.roles.start')}
-          </ActionButton>
+          </FreshButton>
         </>
       }
     >

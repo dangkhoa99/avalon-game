@@ -2,7 +2,7 @@ import { Phases, Roles } from '@/constants';
 import { useGameStore, useSetupStore } from '@/stores';
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'bun:test';
-import { getButton, NAMES, openApp, resetApp, seatNames } from '../helpers/app';
+import { getButton, NAMES, openApp, resetApp, seatNames, skipGuard } from '../helpers/app';
 
 beforeEach(resetApp);
 
@@ -121,6 +121,7 @@ describe('roles', () => {
     const { user } = openApp({ path: '/setup/roles' });
     await user.click(getSwitch(/^Lady of the Lake/));
 
+    skipGuard();
     await user.click(getButton('Deal roles'));
 
     const cover = await screen.findByRole('heading', { name: /^Pass the phone to An/ });
@@ -158,13 +159,16 @@ describe('roles', () => {
     const saved = useGameStore.getState().game;
     const { user } = openApp({ path: '/setup/roles' });
 
+    skipGuard();
     await user.click(getButton('Deal roles'));
     expect(screen.getByRole('alertdialog')).toBeDefined();
     await user.click(getButton('Not now'));
     expect(useGameStore.getState().game).toBe(saved);
 
+    skipGuard();
     await user.click(getButton('Deal roles'));
     const result2 = await screen.findByRole('button', { name: 'Start a new one' });
+    skipGuard();
     await user.click(result2);
 
     expect(useGameStore.getState().game).not.toBe(saved);

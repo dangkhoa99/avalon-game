@@ -12,9 +12,35 @@ export const resetApp = async () => {
   window.history.replaceState(null, '', '/');
 };
 
+const realNow = performance.now.bind(performance);
+
+let skipped = 0;
+
+/** As if the screen had been up for a while: a button that just came in takes presses again. */
+export const skipTime = (milliseconds: number) => {
+  skipped += milliseconds;
+
+  performance.now = () => {
+    return realNow() + skipped;
+  };
+};
+
+export const skipGuard = () => {
+  skipTime(500);
+};
+
 export const openApp = (opts: { path: string }) => {
   window.history.replaceState(null, '', opts.path);
-  const user = userEvent.setup();
+  const person = userEvent.setup();
+  // A person reads a screen before pressing on it; the guard has tests of its own.
+  const user: typeof person = {
+    ...person,
+    click: (element) => {
+      skipGuard();
+
+      return person.click(element);
+    },
+  };
   render(<App />);
 
   return { user };

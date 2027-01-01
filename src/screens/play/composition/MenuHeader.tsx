@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { IconButton } from '@/components/action-button';
+import { FreshIconButton } from '@/components/action-button';
 import { AppHeader } from '@/components/app-header';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { History, X } from 'lucide-react';
@@ -17,19 +17,19 @@ export const MenuHeader: React.FC<{ title: string; menu: IMenu }> = ({ title, me
       <AppHeader
         title={title}
         left={
-          <IconButton
+          <FreshIconButton
             aria-label={t('play.actions.leave')}
-            onClick={() => {
+            onPress={() => {
               setIsAsking(true);
             }}
           >
             <X aria-hidden="true" />
-          </IconButton>
+          </FreshIconButton>
         }
         right={
-          <IconButton aria-label={t('play.actions.history')} onClick={menu.onHistory}>
+          <FreshIconButton aria-label={t('play.actions.history')} onPress={menu.onHistory}>
             <History aria-hidden="true" />
-          </IconButton>
+          </FreshIconButton>
         }
       />
 

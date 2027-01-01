@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import { ActionButton } from '@/components/action-button';
+import { FreshButton } from '@/components/action-button';
 import { Seat, SeatTable } from '@/components/seat-table';
 import { type TGameState } from '@/game';
 import { useTranslation } from 'react-i18next';
@@ -52,9 +52,9 @@ export const Countdown: React.FC<IProps> = ({ game, team, onStop, onDone }) => {
       title={t('play.vote.countdown')}
       lead={{ label: t('play.team.leader'), name: TableView.getLeaderName({ state: game }) }}
       actions={
-        <ActionButton variant="outline" className="flex-1" onClick={onStop}>
+        <FreshButton variant="outline" className="flex-1" onPress={onStop}>
           {t('play.vote.stop')}
-        </ActionButton>
+        </FreshButton>
       }
     >
       <SeatTable

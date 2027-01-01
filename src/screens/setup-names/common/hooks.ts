@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 
+import { PressWait, useSettled } from '@/components/action-button';
 import { NameRules } from '@/game';
 import { NameCheck } from '@/helpers/name-check';
 import { SeatLimits, useSetupStore } from '@/stores';
@@ -107,7 +108,16 @@ export const useNameList = () => {
     }
   };
 
+  // A double Enter on "New game" would send its second one here.
+  const isSettled = useSettled({ milliseconds: PressWait.GUARD });
+
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>, opts: { index: number }) => {
+    if (event.key === 'Enter' && !isSettled()) {
+      event.preventDefault();
+
+      return;
+    }
+
     if (event.nativeEvent.isComposing) {
       return;
     }

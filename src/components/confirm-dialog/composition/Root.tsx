@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
-import { ActionButton } from '@/components/action-button';
+import { FreshButton } from '@/components/action-button';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 
 interface IProps {
@@ -16,6 +16,21 @@ interface IProps {
 
 export const Root: React.FC<IProps> = (props) => {
   const cancel = useRef<HTMLButtonElement>(null);
+  // The dialog stays on screen while it closes: a second press must not confirm again.
+  const isConfirmed = useRef(false);
+
+  useEffect(() => {
+    if (props.isOpen) {
+      isConfirmed.current = false;
+    }
+  }, [props.isOpen]);
+
+  const handleConfirm = () => {
+    if (!isConfirmed.current) {
+      isConfirmed.current = true;
+      props.onConfirm();
+    }
+  };
 
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
@@ -41,22 +56,22 @@ export const Root: React.FC<IProps> = (props) => {
           </AlertDialog.Description>
 
           <div className="flex gap-2">
-            <ActionButton
+            <FreshButton
               ref={cancel}
               variant="outline"
               className="min-w-0 flex-1 px-2"
-              onClick={props.onCancel}
+              onPress={props.onCancel}
             >
               {props.cancelLabel}
-            </ActionButton>
+            </FreshButton>
 
-            <ActionButton
+            <FreshButton
               variant={props.isDestructive ? 'destructive' : 'default'}
               className="min-w-0 flex-1 px-2"
-              onClick={props.onConfirm}
+              onPress={handleConfirm}
             >
               {props.confirmLabel}
-            </ActionButton>
+            </FreshButton>
           </div>
         </AlertDialog.Popup>
       </AlertDialog.Portal>

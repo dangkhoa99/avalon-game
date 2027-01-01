@@ -41,6 +41,7 @@ export const Quest: React.FC<{ game: TStateIn<typeof Phases.QUEST> }> = ({ game 
         }
         actions={
           <FreshButton
+            isQuick
             className="mx-auto size-27 tall:size-31 short:size-23 big:size-33 big:text-[length:22px]"
             onPress={() => {
               setOpenId(memberId);

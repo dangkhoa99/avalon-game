@@ -121,7 +121,7 @@ Mỗi màn là lưới ba phần: `top`, `body`, `acts`.
 | Điện thoại ngang (`wide`): ngang, cao tới 520 px **và** rộng từ 560 px | `top` và `acts` ở cột trái, `body` ở cột phải |
 | Điện thoại dọc đang mở bàn phím (`low`): cao tới 460 px và hẹp hơn 560 px | Vẫn một cột như điện thoại dọc. Màn Người chơi bớt vài thứ, xem mục 5 |
 | Màn lớn: rộng từ 700 px **và** cao trên 520 px | Xem mục dưới |
-| Điện thoại, cao tới 600 px | Nút giữ 92 px, nút chính 48 px |
+| Điện thoại, cao tới 600 px (kể cả điện thoại ngang rộng từ 700 px, cao tới 520 px) | Nút giữ 92 px, nút chính 48 px |
 | Điện thoại, cao từ 760 px | Chữ, ghế, ô nhiệm vụ và lá bài lớn hơn |
 
 Dùng container query theo khung màn, không theo cửa sổ.
@@ -195,6 +195,11 @@ Quy tắc riêng:
 
 - Tên trong ghế và màn che tính cỡ theo **độ dài dòng dài nhất**, không theo nấc. Ghế: `min(20px, (cao ghế - 8px) / 2.25, (rộng ghế - 9px) / (số ký tự x 0.53))`, tên được tách hai dòng ở dấu cách; ghế có huy hiệu thì trừ 12px thay cho 8px. Màn che: `min(60px, rộng / (số ký tự x 0.55))`.
 - Viền focus 3 px `--ring`, cách 2 px. Riêng ô nhập tên dùng gạch dưới, xem mục 5.
+- **Chạm hai lần không được bỏ qua một bước.** Mọi nút rời màn hoặc mở hộp thoại đều bỏ qua lần nhấn bắt đầu khi nút hiện ra chưa đủ 500 ms, kể cả nút quay lại, nút x, Lịch sử và các nút trong hộp thoại. Nút đổi ngôn ngữ ở trang chủ và phím Enter trong ô tên cũng theo 500 ms này.
+  - Tính lúc nhấn xuống, không tính lúc thả: nhấn sớm rồi thả muộn vẫn bị bỏ qua. Áp dụng cho chạm, chuột, Enter và Space; phím đang giữ (`repeat`) không bấm nút. Nút không đổi hình, không trông như đang tắt.
+  - **Ngoại lệ, 240 ms:** nút chuyển dưới nút giữ ("Chuyển cho", "Tiếp tục", "Trao Tiên nữ") và "Mở lá bài". Chúng được bấm rất nhiều lần, và bấm sớm không mất gì. 240 ms chỉ tính cho chạm và chuột; phím nhận ngay, trừ `repeat`.
+  - Nút xác nhận của hộp thoại chỉ chạy một lần, dù bấm thêm lúc hộp thoại đang đóng.
+  - **Không áp dụng** cho nút giữ, hai lá bài để nộp, và những gì chỉ đổi trong màn của nó: ghế, công tắc, tab, "Thêm", hoàn tác, đổi nền. Chấp nhận: vừa đóng hộp thoại, lần chạm thứ hai có thể bật tắt thứ đang thấy ở bên dưới.
 
 ### Kéo viên chọn
 
@@ -267,10 +272,12 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - **Thêm bằng chạm:** hàng mới hiện ra, danh sách cuộn tới, hàng sáng lên 700 ms. Không ô tên nào đang gõ thì **không** đặt focus, để bàn phím điện thoại không bật lên che nút. Đang gõ ở một ô thì ô mới nhận focus, bàn phím giữ nguyên. Nút không lấy focus khi chạm (`preventDefault` ở `mousedown`).
 - **Thêm bằng bàn phím** (Enter hoặc Space, `event.detail === 0`): focus vào ô mới. Hoàn tác cũng theo quy tắc này. Thứ tự Tab: các tên, hoàn tác nếu có, thêm, "Chọn vai".
 - **Vào màn khi mọi tên đều trống:** ô đầu nhận focus, một lần mỗi lần vào, cả trên điện thoại. Đã có tên nào thì không đặt focus. Rời ô đầu đó mà chưa gõ gì thì không báo "Chưa có tên".
+- **"Ván mới" mở màn này và đặt focus vào ô đầu ngay trong cùng lần chạm** (`flushSync`), vì iOS chỉ bật bàn phím khi focus nằm trong lần chạm. Mở thẳng hoặc tải lại `/setup` thì không có lần chạm nào, nên trên iOS bàn phím không tự bật: người chơi chạm vào ô.
+- **Giữ lại khi rời màn, tải lại hay mở lại app:** tên, thứ tự ghế và số người. Chia vai xong, vào lại vẫn thấy các tên đó. Hoàn tác xóa thì mất khi tải lại.
 - **Bàn phím đang mở trên điện thoại dọc (`low`):** ẩn dòng "Theo chiều kim đồng hồ quanh bàn" và bỏ phần mờ dần ở mép dưới danh sách, để nhường chỗ cho các tên.
 - **Hàng của tên đang gõ luôn nằm trong danh sách:** khi ô nhận focus và khi cửa sổ đổi cỡ (bàn phím mở sau focus), danh sách cuộn vừa đủ để thấy hàng đó. Chỉ cuộn danh sách, không dùng `scrollIntoView`, vì nó cuộn cả màn đang trượt vào.
 - Ô trống có chữ gợi ý "Nhập tên" ("Enter name"): nét thường 400, `--muted-foreground`, để không lẫn với tên thật (nét 700). `aria-label` của ô vẫn là "Tên người số 1".
-- Hàng mới chưa chạm tới thì chưa báo "Chưa có tên".
+- Hàng mới chưa chạm tới thì chưa báo "Chưa có tên". Mỗi lần vào màn hoặc tải lại cũng tính lại từ đầu: ô trống chỉ báo khi bị bỏ trống trong lần vào này. Tên trùng và tên quá dài thì vẫn báo ngay.
 - **Bàn phím:** Tab và Enter đi từ tên này sang tên kế. Nút x có `tabindex="-1"`. Muốn xóa người không cần chuột: Backspace hoặc Delete khi ô đang trống. Giữ phím để xóa chữ (`repeat`) không xóa người, và bỏ qua khi `isComposing`. Xóa xong focus sang tên trước (Backspace) hoặc tên kế (Delete). Enter ở tên cuối tới "Thêm người", hoặc nút chính khi đủ 10. Còn 5 người thì không xóa được.
 - **Tên chưa kiểm tra có thể dài bất kỳ.** Mọi chỗ in nó (hàng, tab Chỗ ngồi, dòng hoàn tác) chỉ cắt TÊN bằng dấu ba chấm trên một dòng: tên `min-width: 0`, phần chữ còn lại và nút `flex: none`. Nút luôn hiện đủ. Trong `aria-label`, tên dài quá 14 ký tự được cắt còn 14 kèm "…".
 - **Tên tối đa 14 ký tự, tính cả dấu cách**, đếm theo `NameLimits` (chữ người dùng nhìn thấy) sau khi chuẩn hóa NFC và bỏ dấu cách hai đầu. Từ 12 ký tự hiện bộ đếm "12/14". Quá 14: viền và chữ lỗi, nút chính tắt. Không dùng `maxLength`, không cắt chữ, không sửa giá trị khi đang gõ (`isComposing`), để Telex và VNI không bị phá.
@@ -283,6 +290,7 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - "Gợi ý" và "Cơ bản" là hai bộ có sẵn. Chỉnh tay công tắc thì không bộ nào sáng. Hai dòng tóm tắt luôn nói đúng bộ sẽ chia, mỗi dòng gồm dấu phe, "Thiện 6" đậm, rồi các vai. Các vai của hai dòng bắt đầu cùng một chỗ vì chung một lưới. Ở danh sách, dấu phe là một cột bên trái tên, dòng nhỏ mở đầu bằng tên phe: "Ác. Giống Merlin trong mắt Percival". Tiên nữ hồ không thuộc phe nào: cột dấu để trống, chữ vẫn thẳng hàng.
 - Khi bấm công tắc, chỉ tên được thêm, bớt hoặc đổi số mới chuyển động. Dấu phe, tên phe và các tên còn lại giữ nguyên phần tử, không bao giờ mờ đi. Bấm Tiên nữ hồ không đổi gì ở tóm tắt.
 - Đổi số người thì nạp lại bộ gợi ý, trừ khi người chơi đã chỉnh tay.
+- Tải lại, mở lại app hay chia vai xong rồi vào lại: các vai đã chọn và Tiên nữ hồ vẫn như cũ.
 - Chỗ nhắc cố định hai dòng. **Lời nhắc** (`SetupAdvices`): chữ nhạt, biểu tượng `Info`, nút vẫn bấm được. **Lỗi** (`SetupProblems`): chữ đậm màu `--destructive`, biểu tượng `TriangleAlert`, nút tắt. Có cả hai thì hiện lỗi.
 
 ### Xem vai và xem lại vai
@@ -334,7 +342,7 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 | Đã nộp | Màn che của người kế, hoặc "Đặt máy giữa bàn" nếu là người cuối |
 
 - Lời từ chối cùng cỡ, màu và chỗ với mọi dòng nhắc khác. Từ chối hay không chỉ biết sau đủ 500 ms, như một lần nộp thật.
-- **Ngón tay còn đè khi lá đã nộp không được bấm vào màn kế:** màn che mới chỉ nhận một lần nhấn bắt đầu sau khi màn hiện ra (nhấn và thả trên chính nút đó). Bàn phím: bỏ qua `keydown` có `repeat`, và không đặt focus vào nút "Mở lá bài" khi vừa sang màn.
+- **Ngón tay còn đè khi lá đã nộp không được bấm vào màn kế:** màn che mới chỉ nhận một lần nhấn bắt đầu trên chính nút đó, theo luật chạm hai lần ở mục 3. Không đặt focus vào nút "Mở lá bài" khi vừa sang màn.
 - Bàn phím: giữ Space hoặc Enter.
 - **Chỉ sự kiện của chính lần giữ đang chạy mới được hủy nó**, trừ Tab, nút chuột khác và các sự kiện của cả trang trong bảng. Một lần giữ gồm lá và ngón tay (`pointerId`) hoặc phím đã bắt đầu. Chỉ nhận một lần giữ một lúc. Cần test bằng thao tác thật:
 
@@ -391,6 +399,10 @@ Mở từ màn chọn đội và các màn công khai, sang màn và quay lại 
 
 ### Mở lại sau khi tải lại trang
 
+Đang tạo ván, ở màn Người chơi hay Chọn vai: giữ tên, thứ tự ghế, số người, các vai đã chọn và Tiên nữ hồ. Không giữ hoàn tác xóa. Chỉ lưu bộ vai sẽ chia, không lưu ai giữ vai nào.
+
+Đang chơi:
+
 | Pha | Mở ở đâu |
 | --- | --- |
 | `REVEAL`, `QUEST` | Màn che của người kế tiếp chưa xong |
@@ -421,7 +433,7 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 
 | Khoảnh khắc | Chuyển động, theo thứ tự | Khi giảm chuyển động |
 | --- | --- | --- |
-| Mở app | Chỉ ở trang chủ, chạy một lần khi mở app, quay lại trang chủ thì không chạy lại. Bảy phiến đá rơi 36 đơn vị của hình và rõ dần, từ chân lên đỉnh: 260 ms `out`, mỗi tầng cách 120 ms. Từ 560 ms bảy ghế hiện theo vòng bàn: từ 0,4 lên 1, 220 ms `out`, cách 55 ms. Xong ở khoảng 1,1 giây. Nút bấm được ngay từ đầu | Cả hình rõ dần 150 ms |
+| Mở app | Chỉ ở trang chủ, chạy một lần khi mở app, quay lại trang chủ thì không chạy lại. Bảy phiến đá rơi 36 đơn vị của hình và rõ dần, từ chân lên đỉnh: 260 ms `out`, mỗi tầng cách 120 ms. Từ 560 ms bảy ghế hiện theo vòng bàn: từ 0,4 lên 1, 220 ms `out`, cách 55 ms. Xong ở khoảng 1,1 giây. Nút không chờ logo xếp xong, chỉ theo luật 500 ms ở mục 3 | Cả hình rõ dần 150 ms |
 | Chuyền máy | Tên mới trượt lên 16 px và rõ dần, 320 ms `out`. Cùng lúc bàn xoay tiếp một ghế từ góc đang có, 480 ms `out`, và ghế vừa xong được tô, 240 ms `ease-out` | Tên rõ dần 150 ms, bàn tới góc mới ngay |
 | Đổi nền | View Transition API, 500 ms `in-out`. Sang tối: nền MỚI lớn dần từ tâm nút ra góc xa nhất (`clip-path: circle`). Sang sáng: nền CŨ nằm trên, thu nhỏ về tâm nút. Tắt mọi `transition` khác trong lúc chạy. Bấm lần nữa khi đang chạy: bỏ đoạn còn lại, chạy chiều mới; luôn theo lần bấm cuối | Đổi ngay. Trình duyệt không có API cũng vậy |
 | Nút lên đầu trang | Hiện và ẩn: rõ dần và trượt 8 px, 180 ms `ease-out` | Chỉ rõ dần |
@@ -449,7 +461,7 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 | Lời nhắc ở chọn vai | Rõ dần 160 ms khi chữ đổi | 150 ms |
 | Công tắc, nút | Núm trượt 160 ms `ease-out`. Nhấn nút thì thu còn 0,97 trong 120 ms. Nút bật hay tắt thì đổi màu 160 ms | Chỉ đổi màu |
 
-Chuyển động không chặn thao tác: trạng thái đổi ngay khi bấm, hình chạy theo sau. Ngoại lệ là ba lúc hồi hộp (đếm phiếu, lật lá, ám sát): nút chính chờ tới khi chạy xong, còn "Dừng, sửa đội", "Sửa phiếu" và rời màn vẫn bấm được.
+Chuyển động không chặn thao tác: trạng thái đổi ngay khi bấm, hình chạy theo sau. Ngoại lệ là ba lúc hồi hộp (đếm phiếu, lật lá, ám sát): nút chính chờ tới khi chạy xong, còn "Dừng, sửa đội", "Sửa phiếu" và rời màn vẫn bấm được. Luật chạm hai lần ở mục 3 là chuyện khác: nó tính từ lúc nút hiện ra, không theo chuyển động.
 
 ## 8. Chữ trên màn hình
 
