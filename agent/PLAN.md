@@ -132,7 +132,7 @@ stateDiagram-v2
 
 ## 4. Kế hoạch triển khai
 
-Mọi phase viết test trước, theo [rules/testing.md](rules/testing.md): luật chơi ở `src/__tests__/unit/`, màn hình ở `src/__tests__/dom/`. Dự án không dùng CI: `bun run check` trên máy phải xanh trước mỗi commit.
+Mọi phase viết test trước, theo [rules/testing.md](rules/testing.md): luật chơi ở `src/__tests__/unit/`, màn hình ở `src/__tests__/dom/`. Dự án không dùng CI: `bun run verify` trên máy phải xanh trước mỗi commit.
 
 | Phase | Nội dung                                                                                                          | Kiểm chứng                                                                                                                                                   |
 | ----- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |

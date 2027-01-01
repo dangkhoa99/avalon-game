@@ -18,5 +18,5 @@ Needs Bun 1.5 or newer.
 | `bun run lint` / `lint:fix` | Lint with `bun lint` (`.configs/linters/`)          |
 | `bun run fmt` / `fmt:check` | Format with `bun fmt` (`.configs/formatters/`)      |
 | `bun run test`              | Run all tests (`test:unit`, then `test:dom`)        |
-| `bun run check`             | Format, lint, types, tests and build; run it before a commit |
+| `bun run verify`            | Format, lint, types, tests and build; run it before a commit |
 | `bun run pwa:icons`         | Regenerate PNG icons from `public/icon.svg`         |

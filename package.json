@@ -21,7 +21,7 @@
     "test": "bun run test:unit && bun run test:dom",
     "test:unit": "bun test --isolate=modules --parallel=4 --path-ignore-patterns 'src/__tests__/dom/**'",
     "test:dom": "bun test --isolate=modules --parallel=4 --preload ./src/__tests__/helpers/register-dom.ts --preload ./src/__tests__/helpers/setup-dom.ts --path-ignore-patterns 'src/__tests__/unit/**'",
-    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run build",
+    "verify": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run build",
     "prepare": "git config core.hooksPath .githooks || true",
     "pwa:icons": "pwa-assets-generator"
   },

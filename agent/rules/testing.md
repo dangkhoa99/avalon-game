@@ -18,7 +18,7 @@ Name files after the behavior: `quest-result.test.ts`, `role-reveal.test.tsx`. I
 | `bun run test:unit <filter>` | Unit tests whose path has the filter   |
 | `bun run test:dom <filter>`  | DOM tests whose path has the filter    |
 
-Always use the scripts: plain `bun test` skips the DOM preload. There is no CI: `bun run check` (format, lint, types, tests, build) must pass before a commit.
+Always use the scripts: plain `bun test` skips the DOM preload. There is no CI: `bun run verify` (format, lint, types, tests, build) must pass before a commit.
 
 ## Work order
 
