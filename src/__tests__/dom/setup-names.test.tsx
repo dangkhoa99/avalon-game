@@ -146,6 +146,17 @@ describe('names', () => {
     expect(document.activeElement).toBe(getName(2));
   });
 
+  test('Backspace in an empty name removes nobody at five players', async () => {
+    seatNames({ count: 5 });
+    const { user } = openApp({ path: '/setup' });
+
+    await user.clear(getName(3));
+    await user.keyboard('{Backspace}');
+
+    expect(getNameValues()).toEqual(['An', 'Bình', '', 'Dũng', 'Em']);
+    expect(document.activeElement).toBe(getName(3));
+  });
+
   test('the arrows of the seat mode change the order around the table', async () => {
     seatNames({ count: 5 });
     const { user } = openApp({ path: '/setup' });

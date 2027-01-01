@@ -186,7 +186,7 @@ export const usePill = (opts: { value: number; onChange: (index: number) => void
       spans,
       at,
       grab,
-      lag: Math.sign(lag) * Math.sqrt(Math.abs(lag)),
+      lag,
       want: 0,
     };
     x.stop();

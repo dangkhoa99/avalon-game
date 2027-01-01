@@ -8,6 +8,9 @@ export class Languages extends ConstClass {
 export type TLanguage = TConstValue<typeof Languages>;
 
 export class LanguageSettings {
+  /** The order of the switch. */
+  static readonly ORDER: readonly TLanguage[] = [Languages.VI, Languages.EN];
+
   static readonly DEFAULT: TLanguage = Languages.EN;
 
   static readonly LABELS: Record<TLanguage, string> = {

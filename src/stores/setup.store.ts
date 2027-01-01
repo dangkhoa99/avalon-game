@@ -1,4 +1,4 @@
-import { type TOptionalRole } from '@/constants';
+import { PlayerCountRules, type TOptionalRole } from '@/constants';
 import { type ISeat, RoleSetup } from '@/game';
 import { create } from 'zustand';
 
@@ -29,8 +29,11 @@ interface ISetupStore extends ISetupDraft {
 }
 
 export class SeatLimits {
-  static readonly MIN = 5;
-  static readonly MAX = 10;
+  private static readonly COUNTS = Object.keys(PlayerCountRules.BY_PLAYER_COUNT).map(Number);
+
+  static readonly MIN = Math.min(...this.COUNTS);
+
+  static readonly MAX = Math.max(...this.COUNTS);
 }
 
 let serial = 0;

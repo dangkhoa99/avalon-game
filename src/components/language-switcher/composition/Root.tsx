@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 export const Root: React.FC = () => {
   const { t, i18n } = useTranslation();
 
-  const languages = Languages.values();
+  const languages = LanguageSettings.ORDER;
   const current = i18n.resolvedLanguage;
   const language = Languages.isValid(current) ? current : LanguageSettings.DEFAULT;
 
