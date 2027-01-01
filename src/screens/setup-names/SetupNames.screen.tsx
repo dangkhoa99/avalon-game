@@ -72,7 +72,12 @@ export const SetupNamesScreen: React.FC = () => {
     >
       <div
         ref={list.scroller}
-        className={cn('relative min-h-0 flex-1 scroller', hasMore && 'fade-more')}
+        className={cn(
+          // 5px of room each side, so the focus outline of the end buttons is not cut.
+          'relative -mx-1.25 min-h-0 flex-1 scroller px-1.25',
+          'big:w-[calc(100%+10px)] big:max-w-182.5 big:self-center big:[--line:max(50px,42px*var(--k))]',
+          hasMore && 'fade-more',
+        )}
       >
         <motion.div
           key={mode}
