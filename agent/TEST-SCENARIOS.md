@@ -1,6 +1,6 @@
 # Kịch bản chơi thử
 
-Chơi trên app thật bằng trình duyệt, cỡ điện thoại, bằng thao tác chạm và giữ thật. Kết quả mong đợi lấy từ luật ở [PLAN.md](PLAN.md) mục 1, không lấy từ code. Cách hiển thị lấy từ [DESIGN.md](DESIGN.md).
+Chơi trên app thật bằng trình duyệt, bằng thao tác chạm và giữ thật, ở cỡ điện thoại; nhóm I ở cỡ máy tính bảng và máy tính, thêm chuột và bàn phím. Kết quả mong đợi lấy từ luật ở [PLAN.md](PLAN.md) mục 1, không lấy từ code. Cách hiển thị lấy từ [DESIGN.md](DESIGN.md).
 
 **Trạng thái:** `chưa chạy`, `đạt`, `lỗi: <mô tả>`, `đạt sau sửa: <commit>`. Sửa code xong thì chạy lại kịch bản bị lỗi và các kịch bản cùng nhóm.
 
@@ -124,16 +124,16 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | I3 | Một ván 7 người ở 768x1024, chỉ dùng chạm | Một cột, mọi thứ lớn hơn điện thoại, không tràn | đạt |
 | I4 | Đang giữ xem vai, xem lại vai, xem phe thì đổi cỡ cửa sổ hoặc xoay máy | Che ngay, bí mật rời khỏi trang; vẫn giữ tay cũng không mở lại, phải nhấn lại | đạt |
 | I5 | Đang giữ lá bài thì đổi cỡ cửa sổ | Hủy, chưa nộp lá nào; giữ lại thì nộp được đúng một lá | đạt |
-| I6 | Đang giữ bằng chuột hoặc phím thì Tab đi, chuyển cửa sổ, kéo chuột ra ngoài, bấm thêm chuột phải | Che ngay, lá đang giữ thì hủy; chuột phải không mở được gì | đang sửa |
+| I6 | Đang giữ bằng chuột hoặc phím thì Tab đi, chuyển cửa sổ, kéo chuột ra ngoài, bấm thêm chuột phải | Che ngay, lá đang giữ thì hủy; chuột phải không mở được gì | đạt |
 | I7 | Đổi cỡ cửa sổ giữa lúc gõ tên, chọn đội, đánh dấu phiếu, đọc lịch sử | Tên, đội, phiếu, chỗ cuộn còn nguyên | đạt |
 | I8 | So màn xem vai của mọi vai ở 1440x900 và 768x1024 | Bảng tối đa 420x460, cùng chỗ, cùng cỡ, không màu phe | đạt |
-| I9 | Mọi màn ở 768x1024, 1024x768, 1366x768, 1366x620, 1280x560, 1440x900, 1920x1080 và ở mép 699x900, 700x521, 1280x520; 10 người, tên 14 ký tự, hai nền, hai ngôn ngữ, chữ 130% | Không tràn, không cắt chữ, không mất nút; trang chủ xếp giữa ở màn ngang | đang sửa |
+| I9 | Mọi màn ở 768x1024, 1024x768, 1366x768, 1366x620, 1280x560, 1440x900, 1920x1080 và ở mép 699x900, 700x521, 1280x520; 10 người, tên 14 ký tự, hai nền, hai ngôn ngữ, chữ 130% | Không tràn, không cắt chữ, không mất nút; trang chủ xếp giữa ở màn ngang | đạt |
 | I10 | Mọi màn ở 320x568, 390x844 và 640x360 | Giống bản `a250f43`, trừ ô tên có chữ gợi ý | đạt |
 | I11 | Vào màn tên khi chưa có tên, khi đã có tên, rồi rời đi khi chưa gõ | Chưa có tên: ô đầu có focus; đã có: không; rời đi không báo "Chưa có tên" | đạt |
 
 ## Kết quả
 
-Ngày 2027-01-01, bản `a250f43`: **69/69 đạt**, không có chỗ lộ bí mật, không sai luật. Chơi bằng Chromium trên máy tính với thao tác chạm thật, hai người test độc lập với người viết code.
+Ngày 2027-01-01: **80/80 đạt**, không có chỗ lộ bí mật, không sai luật. Nhóm A đến H (69 kịch bản) chơi đủ ở bản `a250f43`; nhóm I (11 kịch bản) chơi trong lúc làm màn lớn. Ở bản cuối `c4762c5` chơi lại I4, I5, I6, I9, I10, G1, G5, G8, một ván 10 người bằng chạm, một ván 5 người bằng chuột và phần mất mạng. Chơi bằng Chromium trên máy tính với thao tác chạm thật, hai người test độc lập với người viết code.
 
 Lỗi tìm ra khi chơi thử, đều đã sửa và chạy lại:
 
@@ -145,5 +145,9 @@ Lỗi tìm ra khi chơi thử, đều đã sửa và chạy lại:
 | Trình đọc màn hình đọc tiếng Anh khi kéo đổi chỗ | `623ea58` |
 | Máy nằm ngang cắt mất mép huy hiệu của ghế hàng trên | `da81209` |
 | Vừa đổi nền mà chạm nút khác thì mất chạm | `a250f43` |
+| Màn lớn: nút "Chuyển cho" cao gần gấp đôi bản vẽ | `1b02d2f` |
+| Dùng bàn phím không thấy đang đứng ở nút nào | `673275e` |
+| Đang giữ bằng chuột mà Tab hoặc bấm nút chuột khác thì chưa che, chưa hủy | `627fa23` |
+| Màn lớn: dải cảnh báo, tên, số ghế và dòng gợi ý bị cắt hoặc bị che | `c4762c5` |
 
 Chưa kiểm tra: điện thoại thật, Safari, Firefox, trình đọc màn hình thật, gõ Telex hoặc VNI trên bàn phím điện thoại. Chuyển app và khóa máy một phần là giả lập. Một lần mất chạm "Chuyển cho" lúc đang viết code không lặp lại được sau khoảng 80 lần thử.
