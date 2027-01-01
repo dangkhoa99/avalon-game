@@ -1,23 +1,14 @@
 import { useEffect } from 'react';
 
-import { BACKGROUND_VAR, DARK_CLASS, THEME, THEME_COLOR_META } from '@/const/theme';
-import { useSettingsStore } from '@/store/settingsStore';
+import { ThemePaint } from '@/helpers/theme-paint';
+import { useSettingsStore } from '@/stores';
 
-/** Applies the chosen theme to <html> and keeps the browser's theme-color meta in sync. */
-export const useTheme = () => {
-  const theme = useSettingsStore((s) => s.theme);
+export const useTheme = (): void => {
+  const theme = useSettingsStore((state) => {
+    return state.theme;
+  });
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle(DARK_CLASS, theme === THEME.DARK);
-
-    const background = getComputedStyle(root).getPropertyValue(BACKGROUND_VAR).trim();
-    const meta = document.querySelector(THEME_COLOR_META);
-
-    if (meta && background) {
-      meta.setAttribute('content', background);
-    }
-
-    return () => {};
+    ThemePaint.apply({ theme });
   }, [theme]);
 };

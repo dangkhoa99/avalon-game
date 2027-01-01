@@ -15,14 +15,14 @@ export default defineConfig({
       manifest: {
         name: 'Avalon',
         short_name: 'Avalon',
-        description: 'A social deduction party game for 5–10 players.',
+        description: 'A social deduction party game for 5-10 players.',
         lang: 'en',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#0a0a0a',
-        background_color: '#0a0a0a',
+        theme_color: '#10201c',
+        background_color: '#10201c',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

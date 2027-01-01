@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>B. Khắc gỗ</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700&family=Grenze:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        color-scheme: dark;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html[data-theme='light'] {
+        color-scheme: light;
+      }
+      body {
+        background: var(--page);
+        color: var(--page-text);
+        font: 16px/1.4 var(--font-body);
+      }
+      ul,
+      ol {
+        list-style: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:disabled {
+        cursor: default;
+      }
+      svg {
+        display: block;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: center;
+        padding: 16px 24px;
+      }
+      .bar h1 {
+        font: 700 22px/1.3 var(--font-display);
+        margin-right: auto;
+      }
+      .bar fieldset {
+        border: 0;
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+      .bar legend {
+        float: left;
+        margin-right: 8px;
+      }
+      .bar label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 8px;
+      }
+      .bar input {
+        accent-color: currentColor;
+        width: 18px;
+        height: 18px;
+      }
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px 28px;
+        padding: 8px 24px 40px;
+      }
+      .gallery h2 {
+        font: 600 15px/1.4 var(--font-body);
+        margin-bottom: 8px;
+      }
+      .phone {
+        position: relative;
+        width: var(--w, 390px);
+        height: var(--h, 844px);
+        max-width: 100vw;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        isolation: isolate;
+      }
+      .hold {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+      }
+      .phone :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .track {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .track li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+        line-height: 1.2;
+        color: var(--muted);
+      }
+      .track li.now {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .track .mark {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .track svg {
+        width: 22px;
+        height: 22px;
+      }
+      .rej {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      .pips {
+        display: flex;
+        gap: 6px;
+      }
+      .pips i {
+        width: 12px;
+        height: 12px;
+        border: 2px solid currentColor;
+      }
+      .pips i.on {
+        background: currentColor;
+      }
+      .status {
+        font-variant-numeric: tabular-nums;
+      }
+      .acts {
+        display: flex;
+        gap: 10px;
+      }
+      .long {
+        overflow-wrap: break-word;
+      }
+      body.embed .phone {
+        max-width: none;
+      }
+      @media (max-width: 480px) {
+        body:not(.embed) .phone {
+          width: 100vw;
+          height: 100svh;
+          min-height: 640px;
+        }
+        .gallery {
+          padding-inline: 0;
+        }
+        .gallery h2 {
+          padding-inline: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* direction */
+      :root {
+        --font-display: 'Grenze Gotisch',serif;
+        --font-body: 'Grenze',serif;
+        --page: #150a10;
+        --page-text: #f0dcd6;
+        --bg: #24121b;
+        --text: #f6e3da;
+        --muted: #c9aaa6;
+        --line: #7b5560;
+        --secret: #dcc0b9;
+        --focus: #ffd9a0;
+        --off: #3a2230;
+      }
+      [data-theme='light'] {
+        --page: #dcc0c2;
+        --page-text: #2b0f1b;
+        --bg: #edd8d6;
+        --text: #2b0f1b;
+        --muted: #6b4450;
+        --line: #a67c84;
+        --secret: #54303d;
+        --focus: #0b3d91;
+        --off: #dbbfc0;
+      }
+      .phone {
+        font-size: 19px;
+        line-height: 1.25;
+      }
+      .cover h1 {
+        padding: 10px 16px 0;
+        height: 104px;
+        font: 500 21px/24px var(--font-body);
+        color: var(--muted);
+        flex: none;
+      }
+      .cover h1 b {
+        display: block;
+        font: 700 76px/66px var(--font-display);
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .cover h1 b.long {
+        font-size: 34px;
+      }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        border-block: 3px solid var(--text);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .stage > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .secret {
+        padding: 8px 16px;
+        margin-block: auto;
+      }
+      .role {
+        font: 600 26px/30px var(--font-display);
+        color: var(--secret);
+      }
+      .secret-text {
+        font-size: 18px;
+        line-height: 21px;
+        height: 42px;
+        color: var(--secret);
+      }
+      .secret li {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        font-size: 18px;
+        line-height: 27px;
+        height: 28px;
+        color: var(--secret);
+      }
+      .secret li span {
+        width: 62px;
+      }
+      .secret ul {
+        margin-top: 6px;
+      }
+      .coverbar {
+        display: flex;
+        height: 96px;
+        flex: none;
+      }
+      .hold {
+        flex: 1;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 25px;
+        font-weight: 700;
+      }
+      .hold.down {
+        box-shadow:
+          inset 0 0 0 6px var(--bg),
+          inset 0 0 0 8px var(--text);
+      }
+      .pass {
+        width: 124px;
+        font-weight: 600;
+        padding: 0 12px;
+        text-align: left;
+      }
+      .pass:disabled {
+        color: var(--muted);
+      }
+      .team .track {
+        border-bottom: 3px solid var(--text);
+        flex: none;
+      }
+      .track li {
+        flex-direction: column-reverse;
+        padding: 7px 0;
+        gap: 0;
+        font-size: 15px;
+        border-right: 1px solid var(--line);
+      }
+      .track li:last-child {
+        border: 0;
+      }
+      .track .mark {
+        height: 32px;
+        font-size: 25px;
+      }
+      .track .ok {
+        background: var(--text);
+        color: var(--bg);
+      }
+      .track .bad {
+        color: var(--text);
+        background: repeating-linear-gradient(135deg, var(--off) 0 4px, transparent 4px 8px);
+      }
+      .track .now {
+        box-shadow: inset 0 -7px var(--text);
+      }
+      .head {
+        padding: 8px 16px 8px;
+        flex: none;
+      }
+      .team h1 {
+        font: 700 32px/36px var(--font-display);
+      }
+      .lead {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+      }
+      .rej {
+        gap: 6px;
+      }
+      .pips {
+        gap: 3px;
+      }
+      .pips i {
+        width: 7px;
+        height: 16px;
+      }
+      .players {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-auto-rows: 1fr;
+        border-top: 3px solid var(--text);
+      }
+      .players li {
+        border-bottom: 1px solid var(--line);
+        display: flex;
+      }
+      .player {
+        flex: 1;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px;
+        font-size: 23px;
+        font-weight: 600;
+        text-align: left;
+      }
+      .player i {
+        width: 20px;
+        height: 20px;
+        border: 2px solid currentColor;
+        flex: none;
+      }
+      .player[aria-pressed='true'] {
+        background: var(--text);
+        color: var(--bg);
+      }
+      .player i svg {
+        width: 16px;
+        height: 16px;
+        opacity: 0;
+      }
+      .player[aria-pressed='true'] i svg {
+        opacity: 1;
+      }
+      .player:focus-visible {
+        outline-offset: -5px;
+      }
+      .status {
+        padding: 4px 16px;
+        height: 30px;
+        flex: none;
+        color: var(--muted);
+        line-height: 22px;
+      }
+      .acts {
+        gap: 0;
+        height: 64px;
+        flex: none;
+        border-top: 3px solid var(--text);
+      }
+      .second {
+        width: 124px;
+        font-weight: 600;
+      }
+      .main {
+        flex: 1;
+        background: var(--text);
+        color: var(--bg);
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .main:disabled {
+        background: var(--off);
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <h1>B. Khắc gỗ</h1>
+      <fieldset>
+        <legend>Nền</legend>
+        <label><input type="radio" name="theme" value="dark" checked />Tối</label
+        ><label><input type="radio" name="theme" value="light" />Sáng</label>
+      </fieldset>
+      <fieldset>
+        <legend>Cỡ máy</legend>
+        <label><input type="radio" name="size" value="844" checked />390 x 844</label
+        ><label><input type="radio" name="size" value="640" />360 x 640</label>
+      </fieldset>
+    </header>
+    <main class="gallery"></main>
+    <script>
+      const castle = () => {
+        const rays = Array.from({ length: 36 }, (_, i) => {
+          const a = (i * Math.PI) / 18;
+          const r = i % 2 ? 92 : 120;
+          return `<path d="M${260 + Math.cos(a) * 52} ${92 + Math.sin(a) * 52}L${260 + Math.cos(a) * r} ${92 + Math.sin(a) * r}"/>`;
+        }).join('');
+        const water = Array.from(
+          { length: 13 },
+          (_, i) =>
+            `<path d="M${-20 + (i % 3) * 14} ${262 + i * 13}${Array.from({ length: 12 }, () => 'q9-7 18 0t18 0').join('')}" stroke-width="${2 + i * 0.3}"/>`,
+        ).join('');
+        const tower = (x, y, w) =>
+          `<path d="M${x} 262V${y}h${w / 5}v9h${w / 5}v-9h${w / 5}v9h${w / 5}v-9h${w / 5}V262z" fill="var(--text)"/>${Array.from({ length: Math.floor((250 - y) / 9) }, (_, i) => `<path d="M${x + w * 0.58} ${y + 18 + i * 9}h${w * 0.34}" stroke="var(--bg)" stroke-width="2.5"/>`).join('')}<path d="M${x + w * 0.22} ${y + 46}v-12q${w * 0.1}-12 ${w * 0.2} 0v12z" fill="var(--bg)"/>`;
+        return `<svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="var(--text)" stroke-width="3" fill="none"><circle cx="260" cy="92" r="42" fill="var(--text)"/>${rays}${water}</g>${tower(70, 150, 44)}${tower(112, 92, 58)}${tower(168, 170, 76)}${tower(240, 138, 42)}<path d="M141 92V44M141 46l34 9-34 10z" stroke="var(--text)" stroke-width="4" fill="var(--text)"/><path d="M20 264q40-26 70-18t60-6 70 4 60-2 64 22z" fill="var(--text)"/><path d="M48 258l16-7M80 259l20-9M116 259l22-10M156 259l22-10M198 259l20-9M238 259l18-8M276 259l16-7" stroke="var(--bg)" stroke-width="2.5"/></svg>`;
+      };
+      const D = {
+        cover: (name, next) =>
+          `<h1>Đưa máy cho <b class="${name.length > 10 ? 'long' : ''}">${name}</b></h1><div class="stage"></div><div class="coverbar"><button type="button" class="pass" disabled>Chuyển cho ${next}</button><button type="button" class="hold"><span></span></button></div>`,
+        closed: castle,
+        secret: (r, name) =>
+          `<div class="secret"><p class="role">${r.name}</p><p class="secret-text">${r.text}</p><ul>${TEN.filter(
+            (n) => n !== name,
+          )
+            .map((n) => `<li>${n}<span>${r.lines.includes(n) ? 'phe Ác' : 'chưa rõ'}</span></li>`)
+            .join('')}</ul></div>`,
+        count: (n) => `Đã chọn ${n}/3`,
+        team: () =>
+          `${track()}<div class="head"><h1>Chọn 3 người đi nhiệm vụ 3</h1><div class="lead"><p>Đội trưởng: Hạnh</p>${rejected()}</div></div><ul class="players">${SEVEN.map((n) => playerButton(n, `<i>${CHECK}</i>${n}`)).join('')}</ul><p class="status" role="status"></p>${actions()}`,
+      };
+
+      const TEN = [
+        'An',
+        'Bình',
+        'Nguyễn Hoàng Bảo Trâm',
+        'Dũng',
+        'Hạnh',
+        'Minh',
+        'Linh',
+        'Phúc',
+        'Quân',
+        'Thảo',
+      ];
+      const SEVEN = ['An', 'Bình', 'Nguyễn Hoàng Bảo Trâm', 'Dũng', 'Hạnh', 'Linh', 'Phúc'];
+      const TEAM_SIZE = 3;
+      const ROLES = {
+        merlin: {
+          name: 'Merlin',
+          text: 'Phe Thiện. Giữ kín, vì phe Ác đang tìm bạn.',
+          head: 'Bạn thấy 4 người phe Ác',
+          lines: ['Bình', 'Nguyễn Hoàng Bảo Trâm', 'Minh', 'Quân'],
+        },
+        servant: {
+          name: 'Người hầu',
+          text: 'Phe Thiện. Lắng nghe, rồi tự tìm ra phe Ác.',
+          head: 'Bạn không thấy ai cả',
+          lines: [
+            'Nghe từng người nói',
+            'Nhớ ai từ chối đội nào',
+            'Để ý người đổi ý',
+            'Tin ít người thôi',
+          ],
+        },
+      };
+      const CHECK =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4"/></svg>';
+      const CROSS =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="4"/></svg>';
+      const track = () =>
+        `<ol class="track" aria-label="Các nhiệm vụ">${[
+          [2, 'ok', 'thành công'],
+          [3, 'bad', 'thất bại'],
+          [3, 'now', 'đang chọn đội'],
+          [4, 'next', 'chưa tới'],
+          [4, 'next', 'chưa tới'],
+        ]
+          .map(
+            ([size, state, label], i) =>
+              `<li class="${state}"><span class="mark">${state === 'ok' ? CHECK : state === 'bad' ? CROSS : size}</span><span>NV ${i + 1}</span><span class="sr">${size} người, ${label}</span></li>`,
+          )
+          .join('')}</ol>`;
+      const rejected = () =>
+        `<p class="rej">Bị bác bỏ 2/5 <span class="pips" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < 2 ? 'on' : ''}"></i>`).join('')}</span></p>`;
+      const playerButton = (name, inner, style = '') =>
+        `<li${style ? ` style="${style}"` : ''}><button type="button" class="player" aria-pressed="false" data-name="${name}">${inner}</button></li>`;
+      const actions = () =>
+        `<div class="acts"><button type="button" class="second">Xem lại vai</button><button type="button" class="main" disabled></button></div>`;
+
+      const mountCover = (phone, { name, next, role, live }) => {
+        phone.innerHTML = D.cover(name, next);
+        const stage = phone.querySelector('.stage'),
+          hold = phone.querySelector('.hold'),
+          pass = phone.querySelector('.pass');
+        const show = (on) => {
+          stage.innerHTML = on ? D.secret(ROLES[role], name) : D.closed(name);
+          hold.classList.toggle('down', on);
+          hold.querySelector('span').textContent = on ? 'Thả ra để che' : 'Giữ để xem vai';
+          if (on) pass.disabled = false;
+        };
+        show(!live);
+        if (!live) return;
+        const off = () => {
+          if (hold.classList.contains('down')) show(false);
+        };
+        hold.addEventListener('pointerdown', (e) => {
+          if (e.button) return;
+          hold.setPointerCapture(e.pointerId);
+          show(true);
+        });
+        for (const t of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
+          hold.addEventListener(t, off);
+        hold.addEventListener('keydown', (e) => {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            if (!e.repeat) show(true);
+          }
+        });
+        hold.addEventListener('keyup', off);
+        hold.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('visibilitychange', off);
+      };
+      const mountTeam = (phone, initial) => {
+        phone.innerHTML = D.team();
+        const picked = new Set(initial),
+          buttons = [...phone.querySelectorAll('.player')];
+        const main = phone.querySelector('.main'),
+          status = phone.querySelector('.status');
+        const draw = (isFull) => {
+          for (const b of buttons) b.setAttribute('aria-pressed', picked.has(b.dataset.name));
+          const left = TEAM_SIZE - picked.size;
+          main.disabled = left > 0;
+          main.textContent = left > 0 ? `Chọn thêm ${left} người` : 'Bỏ phiếu';
+          status.innerHTML = isFull
+            ? '<span>Đủ rồi, bỏ bớt một người trước</span>'
+            : D.count(picked.size);
+        };
+        for (const b of buttons)
+          b.addEventListener('click', () => {
+            const n = b.dataset.name;
+            if (picked.delete(n)) return draw(false);
+            if (picked.size === TEAM_SIZE) return draw(true);
+            picked.add(n);
+            draw(false);
+          });
+        draw(false);
+      };
+      const SCREENS = {
+        cover: [
+          '1. Màn che (giữ nút để thử)',
+          (p) => mountCover(p, { name: 'An', next: 'Bình', role: 'merlin', live: true }),
+        ],
+        merlin: [
+          '2a. Đang giữ: Merlin',
+          (p) => mountCover(p, { name: 'An', next: 'Bình', role: 'merlin' }),
+        ],
+        servant: [
+          '2b. Đang giữ: Người hầu',
+          (p) => mountCover(p, { name: 'An', next: 'Bình', role: 'servant' }),
+        ],
+        team: [
+          '3a. Chọn đội, còn thiếu (chạm thử)',
+          (p) => mountTeam(p, ['Hạnh', 'Nguyễn Hoàng Bảo Trâm']),
+        ],
+        ready: [
+          '3b. Chọn đội, đã đủ',
+          (p) => mountTeam(p, ['Hạnh', 'Nguyễn Hoàng Bảo Trâm', 'Bình']),
+        ],
+        long: [
+          '1b. Màn che, tên dài',
+          (p) =>
+            mountCover(p, {
+              name: 'Nguyễn Hoàng Bảo Trâm',
+              next: 'Dũng',
+              role: 'servant',
+              live: true,
+            }),
+        ],
+      };
+      const root = document.documentElement;
+      const setSize = (h) => {
+        root.style.setProperty('--h', h + 'px');
+        root.style.setProperty('--w', (h === '640' ? 360 : 390) + 'px');
+      };
+      const phoneFor = (key) => {
+        const el = document.createElement('section');
+        el.className = 'phone ' + (key === 'team' || key === 'ready' ? 'team' : 'cover');
+        el.dataset.screen = key;
+        el.setAttribute('aria-label', SCREENS[key][0]);
+        SCREENS[key][1](el);
+        return el;
+      };
+      const applyHash = () => {
+        const q = new URLSearchParams(location.hash.slice(1));
+        root.dataset.theme = q.get('theme') ?? 'dark';
+        setSize(q.get('h') ?? '844');
+        if (!q.has('screen')) return false;
+        document.body.className = 'embed';
+        document.body.replaceChildren(phoneFor(q.get('screen')));
+        return true;
+      };
+      if (!applyHash()) {
+        const gallery = document.querySelector('.gallery');
+        for (const key of Object.keys(SCREENS)) {
+          const box = document.createElement('div'),
+            h = document.createElement('h2');
+          h.textContent = SCREENS[key][0];
+          box.append(h, phoneFor(key));
+          gallery.append(box);
+        }
+        document.querySelector('.bar').addEventListener('change', (e) => {
+          if (e.target.name === 'theme') root.dataset.theme = e.target.value;
+          else setSize(e.target.value);
+        });
+      }
+      addEventListener('hashchange', applyHash);
+    </script>
+  </body>
+</html>

@@ -21,7 +21,8 @@
     "test": "bun run test:unit && bun run test:dom",
     "test:unit": "bun test --isolate=modules --parallel=4 --path-ignore-patterns 'src/__tests__/dom/**'",
     "test:dom": "bun test --isolate=modules --parallel=4 --preload ./src/__tests__/helpers/register-dom.ts --preload ./src/__tests__/helpers/setup-dom.ts --path-ignore-patterns 'src/__tests__/unit/**'",
-    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run build",
+    "verify": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run build",
+    "prepare": "git config core.hooksPath .githooks || true",
     "pwa:icons": "pwa-assets-generator"
   },
   "dependencies": {
@@ -30,7 +31,8 @@
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource-variable/alegreya": "^6.0.2",
+    "@fontsource/alegreya-sans": "^6.0.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "i18next": "^27.2.17",
@@ -55,6 +57,7 @@
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@venizia/dev-configs": "0.5.2-1",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",

@@ -39,4 +39,4 @@
 
 ## Check
 
-Searching `src/**/*.tsx` for `\[#` and `oklch(` must return nothing.
+`bun run lint` refuses palette colors (`bg-red-500`), color literals and `text-[13px]` outside `src/components/ui/`.

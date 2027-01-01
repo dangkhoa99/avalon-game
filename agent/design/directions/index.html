@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avalon: ba hướng hình ảnh</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #17181a;
+        --text: #ececea;
+        --muted: #b4b5b2;
+        --line: #55575a;
+      }
+      [data-theme='light'] {
+        color-scheme: light;
+        --page: #f2f2f0;
+        --text: #1b1c1e;
+        --muted: #55575a;
+        --line: #a5a7a9;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: var(--page);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        padding: 20px 24px 48px;
+      }
+      h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      form {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: var(--page);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 28px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+      }
+      legend {
+        float: left;
+        padding: 10px 8px 0 0;
+        color: var(--muted);
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 8px;
+      }
+      main {
+        display: flex;
+        gap: 32px;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 12px;
+      }
+      article {
+        flex: none;
+        width: 390px;
+      }
+      header {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      header svg {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        flex: none;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.3;
+      }
+      a {
+        color: inherit;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        width: 390px;
+        height: 844px;
+      }
+      body.small iframe {
+        width: 360px;
+        height: 640px;
+      }
+      dl {
+        margin-top: 14px;
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 8px;
+      }
+      dd {
+        margin: 0;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Avalon: ba hướng hình ảnh</h1>
+    <form>
+      <fieldset>
+        <legend>Màn hình</legend>
+        <label><input type="radio" name="screen" value="cover" checked />Màn che</label
+        ><label><input type="radio" name="screen" value="merlin" />Merlin</label
+        ><label><input type="radio" name="screen" value="servant" />Người hầu</label
+        ><label><input type="radio" name="screen" value="team" />Chọn đội</label
+        ><label><input type="radio" name="screen" value="ready" />Đã đủ đội</label
+        ><label><input type="radio" name="screen" value="long" />Tên dài</label>
+      </fieldset>
+      <fieldset>
+        <legend>Nền</legend>
+        <label><input type="radio" name="theme" value="dark" checked />Tối</label
+        ><label><input type="radio" name="theme" value="light" />Sáng</label>
+      </fieldset>
+      <fieldset>
+        <legend>Cỡ máy</legend>
+        <label><input type="radio" name="h" value="844" checked />390 x 844</label
+        ><label><input type="radio" name="h" value="640" />360 x 640</label>
+      </fieldset>
+    </form>
+    <main>
+      <article>
+        <header>
+          <svg viewBox="0 0 56 56" role="img" aria-label="Biểu tượng đề xuất: bàn tròn">
+            <path fill="#10201c" d="M0 0h56v56H0z" />
+            <circle cx="28" cy="28" r="17" fill="#1d3b33" stroke="#6c9284" stroke-width="2" />
+            <g fill="#a3b9ae">
+              <circle cx="44" cy="23" r="4" />
+              <circle cx="38" cy="14" r="4" transform="translate(0 28)" />
+              <circle cx="18" cy="42" r="4" />
+              <circle cx="12" cy="23" r="4" />
+            </g>
+            <circle cx="28" cy="11" r="6" fill="#eda066" />
+          </svg>
+          <h2>A. Bàn tròn<br /><a href="a-round-table.html">Mở riêng</a></h2>
+        </header>
+        <iframe data-src="a-round-table.html" title="Hướng A, Bàn tròn"></iframe>
+        <dl>
+          <dt>Ý tưởng</dt>
+          <dd>
+            Màn hình là mặt bàn nhìn từ trên xuống. Tên nằm đúng chỗ ngồi, nên chọn đội là chỉ vào
+            người thật quanh bàn. Nút giữ là chiếc ghế gần bạn nhất.
+          </dd>
+          <dt>Chữ</dt>
+          <dd>Alegreya và Alegreya Sans (OFL 1.1)</dd>
+          <dt>Giữ bí mật</dt>
+          <dd>Vai nào cũng có đúng bốn dòng. Vai không thấy ai nhận bốn lời nhắc thay cho tên.</dd>
+          <dt>Điểm yếu</dt>
+          <dd>Với 8-10 người, vòng ghế phải kéo thành hai cột; bản 10 người chưa vẽ.</dd>
+        </dl>
+      </article>
+      <article>
+        <header>
+          <svg viewBox="0 0 56 56" role="img" aria-label="Biểu tượng đề xuất: tháp khắc gỗ">
+            <path fill="#24121b" d="M0 0h56v56H0z" />
+            <path fill="#f6e3da" d="M16 46V12h5v5h5v-5h4v5h5v-5h5v34z" />
+            <path stroke="#24121b" stroke-width="2" d="M31 22h6M31 27h6M31 32h6M31 37h6" />
+            <path fill="#24121b" d="M20 32v-6q3-5 6 0v6z" />
+          </svg>
+          <h2>B. Khắc gỗ<br /><a href="b-woodcut.html">Mở riêng</a></h2>
+        </header>
+        <iframe data-src="b-woodcut.html" title="Hướng B, Khắc gỗ"></iframe>
+        <dl>
+          <dt>Ý tưởng</dt>
+          <dd>
+            Tờ truyền đơn in một màu mực. Chữ gothic rất lớn, tranh khắc, kẻ dòng kín màn hình. Chọn
+            ai thì dòng đó đảo màu.
+          </dd>
+          <dt>Chữ</dt>
+          <dd>Grenze Gotisch và Grenze (OFL 1.1)</dd>
+          <dt>Giữ bí mật</dt>
+          <dd>
+            Vai nào cũng thấy danh sách cả bàn, chỉ khác chữ "phe Ác" hay "chưa rõ" cạnh mỗi tên.
+          </dd>
+          <dt>Điểm yếu</dt>
+          <dd>Chữ gothic đọc chậm hơn. Mười dòng tên ở màn chọn đội phải cuộn trên máy nhỏ.</dd>
+        </dl>
+      </article>
+      <article>
+        <header>
+          <svg viewBox="0 0 56 56" role="img" aria-label="Biểu tượng đề xuất: khiên huy hiệu">
+            <path fill="#1e222b" d="M0 0h56v56H0z" />
+            <path fill="#edc653" d="M12 9h32v20c0 10-7 16-16 20-9-4-16-10-16-20z" />
+            <path fill="#9a6ac0" d="M12 35l16-16 16 16-3 6-13-12-13 12z" />
+          </svg>
+          <h2>C. Cờ hiệu<br /><a href="c-heraldry.html">Mở riêng</a></h2>
+        </header>
+        <iframe data-src="c-heraldry.html" title="Hướng C, Cờ hiệu"></iframe>
+        <dl>
+          <dt>Ý tưởng</dt>
+          <dd>
+            Mỗi người có một huy hiệu riêng suốt ván. Màn che là lá cờ của người cầm máy, nhìn từ xa
+            đã biết đưa cho ai.
+          </dd>
+          <dt>Chữ</dt>
+          <dd>Bitter và Be Vietnam Pro (OFL 1.1)</dd>
+          <dt>Giữ bí mật</dt>
+          <dd>
+            Khi giữ nút, cờ biến mất và chỉ còn chữ. Huy hiệu của người bạn thấy không hiện, vì nhìn
+            từ xa cũng nhận ra.
+          </dd>
+          <dt>Điểm yếu</dt>
+          <dd>Nhiều màu, dễ bị hiểu nhầm màu huy hiệu là màu phe. Phải tránh đỏ và xanh dương.</dd>
+        </dl>
+      </article>
+    </main>
+    <script>
+      const form = document.querySelector('form');
+      const draw = () => {
+        const q = new URLSearchParams(new FormData(form));
+        document.documentElement.dataset.theme = q.get('theme');
+        document.body.className = q.get('h') === '640' ? 'small' : '';
+        for (const f of document.querySelectorAll('iframe')) {
+          const u = f.dataset.src + '#' + q;
+          if (f.src) f.contentWindow.location.replace(new URL(u, location.href));
+          else f.src = u;
+        }
+      };
+      form.addEventListener('change', draw);
+      draw();
+    </script>
+  </body>
+</html>
