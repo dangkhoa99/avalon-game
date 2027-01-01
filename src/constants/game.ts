@@ -74,3 +74,14 @@ export class KnowledgeReasons extends ConstClass {
 }
 
 export type TKnowledgeReason = TConstValue<typeof KnowledgeReasons>;
+
+export class WinReasons extends ConstClass {
+  static readonly FIVE_REJECTIONS = 'FIVE_REJECTIONS';
+}
+
+export type TWinReason = TConstValue<typeof WinReasons>;
+
+export class QuestLimits {
+  /** This many rejected teams in one quest and Evil wins. */
+  static readonly MAX_REJECTIONS = 5;
+}
