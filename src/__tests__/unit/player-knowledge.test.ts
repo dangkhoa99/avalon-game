@@ -30,11 +30,11 @@ describe('what each role knows', () => {
     expect<unknown>(PlayerKnowledge.resolve({ players, playerId })).toEqual(expected);
   });
 
-  test('Percival sees Merlin alone without Morgana', () => {
+  test('Percival knows it is Merlin without Morgana', () => {
     const table = GameBuilder.buildPlayers({ roles: [PERCIVAL, MINION, MERLIN] });
 
     expect(PlayerKnowledge.resolve({ players: table, playerId: 'p0' })).toEqual([
-      { playerId: 'p2', reason: KnowledgeReasons.MERLIN_OR_MORGANA },
+      { playerId: 'p2', reason: KnowledgeReasons.MERLIN },
     ]);
   });
 

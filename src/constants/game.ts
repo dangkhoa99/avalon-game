@@ -75,6 +75,8 @@ export type TSetupAdvice = TConstValue<typeof SetupAdvices>;
 
 export class KnowledgeReasons extends ConstClass {
   static readonly EVIL = 'EVIL';
+  /** Percival without Morgana in the game: the one player seen is Merlin. */
+  static readonly MERLIN = 'MERLIN';
   static readonly MERLIN_OR_MORGANA = 'MERLIN_OR_MORGANA';
   static readonly FELLOW_EVIL = 'FELLOW_EVIL';
 }

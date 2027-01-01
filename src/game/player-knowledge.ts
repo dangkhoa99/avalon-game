@@ -118,12 +118,20 @@ export class PlayerKnowledge {
       return [];
     }
 
+    // With no Morgana to hide behind, Percival knows who Merlin is.
+    const isMerlinCertain =
+      sight.reason === KnowledgeReasons.MERLIN_OR_MORGANA &&
+      opts.players.every((player) => {
+        return player.role !== Roles.MORGANA;
+      });
+    const reason = isMerlinCertain ? KnowledgeReasons.MERLIN : sight.reason;
+
     return opts.players
       .filter((player) => {
         return player.id !== viewer.id && sight.roles.includes(player.role);
       })
       .map((player) => {
-        return { playerId: player.id, reason: sight.reason };
+        return { playerId: player.id, reason };
       });
   }
 }
