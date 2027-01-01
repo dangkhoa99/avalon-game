@@ -195,7 +195,11 @@ Quy tắc riêng:
 
 - Tên trong ghế và màn che tính cỡ theo **độ dài dòng dài nhất**, không theo nấc. Ghế: `min(20px, (cao ghế - 8px) / 2.25, (rộng ghế - 9px) / (số ký tự x 0.53))`, tên được tách hai dòng ở dấu cách; ghế có huy hiệu thì trừ 12px thay cho 8px. Màn che: `min(60px, rộng / (số ký tự x 0.55))`.
 - Viền focus 3 px `--ring`, cách 2 px. Riêng ô nhập tên dùng gạch dưới, xem mục 5.
-- **Chạm hai lần không được bỏ qua một bước.** Ba nút bỏ qua mọi lần nhấn bắt đầu trong 500 ms đầu sau khi màn của nó hiện ra: "Chia vai", nút chính ở kết quả bỏ phiếu ("Đi nhiệm vụ", "Chọn đội mới"...), và "Chơi lại cùng nhóm". Lần chạm thứ hai lên nút của màn trước rơi đúng vào chúng. Tính lúc nhấn xuống, không tính lúc thả: nhấn sớm rồi thả muộn vẫn bị bỏ qua. Áp dụng cho chạm, chuột, Enter và Space. Nút không đổi hình, không trông như đang tắt. Các nút khác giữ luật đang có.
+- **Chạm hai lần không được bỏ qua một bước.** Mọi nút rời màn hoặc mở hộp thoại đều bỏ qua lần nhấn bắt đầu khi nút hiện ra chưa đủ 500 ms, kể cả nút quay lại, nút x, Lịch sử và các nút trong hộp thoại. Nút đổi ngôn ngữ ở trang chủ và phím Enter trong ô tên cũng theo 500 ms này.
+  - Tính lúc nhấn xuống, không tính lúc thả: nhấn sớm rồi thả muộn vẫn bị bỏ qua. Áp dụng cho chạm, chuột, Enter và Space; phím đang giữ (`repeat`) không bấm nút. Nút không đổi hình, không trông như đang tắt.
+  - **Ngoại lệ, 240 ms:** nút chuyển dưới nút giữ ("Chuyển cho", "Tiếp tục", "Trao Tiên nữ") và "Mở lá bài". Chúng được bấm rất nhiều lần, và bấm sớm không mất gì. 240 ms chỉ tính cho chạm và chuột; phím nhận ngay, trừ `repeat`.
+  - Nút xác nhận của hộp thoại chỉ chạy một lần, dù bấm thêm lúc hộp thoại đang đóng.
+  - **Không áp dụng** cho nút giữ, hai lá bài để nộp, và những gì chỉ đổi trong màn của nó: ghế, công tắc, tab, "Thêm", hoàn tác, đổi nền. Chấp nhận: vừa đóng hộp thoại, lần chạm thứ hai có thể bật tắt thứ đang thấy ở bên dưới.
 
 ### Kéo viên chọn
 
@@ -338,7 +342,7 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 | Đã nộp | Màn che của người kế, hoặc "Đặt máy giữa bàn" nếu là người cuối |
 
 - Lời từ chối cùng cỡ, màu và chỗ với mọi dòng nhắc khác. Từ chối hay không chỉ biết sau đủ 500 ms, như một lần nộp thật.
-- **Ngón tay còn đè khi lá đã nộp không được bấm vào màn kế:** màn che mới chỉ nhận một lần nhấn bắt đầu sau khi màn hiện ra (nhấn và thả trên chính nút đó). Bàn phím: bỏ qua `keydown` có `repeat`, và không đặt focus vào nút "Mở lá bài" khi vừa sang màn.
+- **Ngón tay còn đè khi lá đã nộp không được bấm vào màn kế:** màn che mới chỉ nhận một lần nhấn bắt đầu trên chính nút đó, theo luật chạm hai lần ở mục 3. Không đặt focus vào nút "Mở lá bài" khi vừa sang màn.
 - Bàn phím: giữ Space hoặc Enter.
 - **Chỉ sự kiện của chính lần giữ đang chạy mới được hủy nó**, trừ Tab, nút chuột khác và các sự kiện của cả trang trong bảng. Một lần giữ gồm lá và ngón tay (`pointerId`) hoặc phím đã bắt đầu. Chỉ nhận một lần giữ một lúc. Cần test bằng thao tác thật:
 
@@ -429,7 +433,7 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 
 | Khoảnh khắc | Chuyển động, theo thứ tự | Khi giảm chuyển động |
 | --- | --- | --- |
-| Mở app | Chỉ ở trang chủ, chạy một lần khi mở app, quay lại trang chủ thì không chạy lại. Bảy phiến đá rơi 36 đơn vị của hình và rõ dần, từ chân lên đỉnh: 260 ms `out`, mỗi tầng cách 120 ms. Từ 560 ms bảy ghế hiện theo vòng bàn: từ 0,4 lên 1, 220 ms `out`, cách 55 ms. Xong ở khoảng 1,1 giây. Nút bấm được ngay từ đầu | Cả hình rõ dần 150 ms |
+| Mở app | Chỉ ở trang chủ, chạy một lần khi mở app, quay lại trang chủ thì không chạy lại. Bảy phiến đá rơi 36 đơn vị của hình và rõ dần, từ chân lên đỉnh: 260 ms `out`, mỗi tầng cách 120 ms. Từ 560 ms bảy ghế hiện theo vòng bàn: từ 0,4 lên 1, 220 ms `out`, cách 55 ms. Xong ở khoảng 1,1 giây. Nút không chờ logo xếp xong, chỉ theo luật 500 ms ở mục 3 | Cả hình rõ dần 150 ms |
 | Chuyền máy | Tên mới trượt lên 16 px và rõ dần, 320 ms `out`. Cùng lúc bàn xoay tiếp một ghế từ góc đang có, 480 ms `out`, và ghế vừa xong được tô, 240 ms `ease-out` | Tên rõ dần 150 ms, bàn tới góc mới ngay |
 | Đổi nền | View Transition API, 500 ms `in-out`. Sang tối: nền MỚI lớn dần từ tâm nút ra góc xa nhất (`clip-path: circle`). Sang sáng: nền CŨ nằm trên, thu nhỏ về tâm nút. Tắt mọi `transition` khác trong lúc chạy. Bấm lần nữa khi đang chạy: bỏ đoạn còn lại, chạy chiều mới; luôn theo lần bấm cuối | Đổi ngay. Trình duyệt không có API cũng vậy |
 | Nút lên đầu trang | Hiện và ẩn: rõ dần và trượt 8 px, 180 ms `ease-out` | Chỉ rõ dần |
@@ -457,7 +461,7 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 | Lời nhắc ở chọn vai | Rõ dần 160 ms khi chữ đổi | 150 ms |
 | Công tắc, nút | Núm trượt 160 ms `ease-out`. Nhấn nút thì thu còn 0,97 trong 120 ms. Nút bật hay tắt thì đổi màu 160 ms | Chỉ đổi màu |
 
-Chuyển động không chặn thao tác: trạng thái đổi ngay khi bấm, hình chạy theo sau. Ngoại lệ là ba lúc hồi hộp (đếm phiếu, lật lá, ám sát): nút chính chờ tới khi chạy xong, còn "Dừng, sửa đội", "Sửa phiếu" và rời màn vẫn bấm được.
+Chuyển động không chặn thao tác: trạng thái đổi ngay khi bấm, hình chạy theo sau. Ngoại lệ là ba lúc hồi hộp (đếm phiếu, lật lá, ám sát): nút chính chờ tới khi chạy xong, còn "Dừng, sửa đội", "Sửa phiếu" và rời màn vẫn bấm được. Luật chạm hai lần ở mục 3 là chuyện khác: nó tính từ lúc nút hiện ra, không theo chuyển động.
 
 ## 8. Chữ trên màn hình
 
