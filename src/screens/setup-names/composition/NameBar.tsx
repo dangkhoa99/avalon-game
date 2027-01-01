@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { useFreshPress } from '@/components/action-button';
 import { cn } from '@/helpers/class-name';
 import { NameCheck } from '@/helpers/name-check';
 import { type IDraftSeat, SeatLimits } from '@/stores';
@@ -30,6 +31,8 @@ export const NameBar: React.FC<IProps> = (props) => {
   const { t } = useTranslation();
   const { removed, count } = props;
   const name = removed ? removed.seat.name.trim() || String(removed.index + 1) : '';
+  // The second tap on "New game" can land here.
+  const add = useFreshPress({ onPress: props.onAdd });
   const [before, after] = t('setup.names.undo', { name: SLOT }).split(SLOT);
 
   return (
@@ -72,9 +75,7 @@ export const NameBar: React.FC<IProps> = (props) => {
         onMouseDown={(event) => {
           event.preventDefault();
         }}
-        onClick={(event) => {
-          props.onAdd({ byKeyboard: event.detail === 0 });
-        }}
+        {...add}
         className={cn(
           'flex min-h-11 items-center gap-1.5 rounded-full border-[1.5px] border-input pr-4 pl-3 font-extrabold whitespace-nowrap text-primary',
           !props.canAdd && 'invisible',

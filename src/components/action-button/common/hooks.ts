@@ -31,7 +31,10 @@ export const useSettled = (opts: { milliseconds: number }): (() => boolean) => {
  * `isQuick` is for a button players press often and whose early press loses nothing: it only
  * waits for the screen to settle, and takes a key at once.
  */
-export const useFreshPress = (opts: { onPress: () => void; isQuick?: boolean }) => {
+export const useFreshPress = (opts: {
+  onPress: (press: { byKeyboard: boolean }) => void;
+  isQuick?: boolean;
+}) => {
   /** Whether the press under way began late enough; `null` without a press. */
   const isArmed = useRef<boolean | null>(null);
   const isSettled = useSettled({ milliseconds: opts.isQuick ? PressWait.SETTLE : PressWait.GUARD });
@@ -67,7 +70,7 @@ export const useFreshPress = (opts: { onPress: () => void; isQuick?: boolean }) 
       isArmed.current = null;
 
       if (isTaken) {
-        opts.onPress();
+        opts.onPress({ byKeyboard: !isFromPointer });
       }
     },
   };

@@ -108,17 +108,19 @@ export const useNameList = () => {
     }
   };
 
-  // A double Enter on "New game" would send its second one here.
+  // A double press on "New game" sends its second Enter or Space to the first, empty name.
   const isSettled = useSettled({ milliseconds: PressWait.GUARD });
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>, opts: { index: number }) => {
-    if (event.key === 'Enter' && !isSettled()) {
-      event.preventDefault();
-
+    if (event.nativeEvent.isComposing) {
       return;
     }
 
-    if (event.nativeEvent.isComposing) {
+    const isPressKey = event.key === 'Enter' || event.key === ' ';
+
+    if (isPressKey && event.currentTarget.value === '' && !isSettled()) {
+      event.preventDefault();
+
       return;
     }
 
