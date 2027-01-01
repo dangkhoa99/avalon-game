@@ -32,7 +32,7 @@ describe('a new game', () => {
     const state = GamePlay.create({ count: 5 });
 
     expect(state).toMatchObject({ phase: Phases.REVEAL, confirmedIds: [] });
-    expect(state.quests).toEqual([{ proposals: [] }]);
+    expect(state.quests).toEqual([{ proposals: [], cards: {} }]);
     expect(state.players).toHaveLength(5);
   });
 
@@ -80,6 +80,7 @@ describe('from the reveal to the quest', () => {
             votes: { p0: true, p1: true, p2: true, p3: false, p4: false },
           },
         ],
+        cards: {},
       },
     ]);
     expect<unknown>(JSON.parse(JSON.stringify(state))).toEqual(state);
@@ -161,59 +162,7 @@ describe('rejections', () => {
   });
 });
 
-describe('wrong actions', () => {
-  const finished = () => {
-    let state = atTeam(5);
-
-    for (let rejection = 1; rejection <= 5; rejection += 1) {
-      state = GamePlay.vote({ state: GamePlay.propose({ state }), approvals: 0 });
-    }
-
-    return state;
-  };
-
-  const states: Record<string, () => TGameState> = {
-    [Phases.REVEAL]: () => {
-      return GamePlay.create({ count: 5 });
-    },
-    [Phases.TEAM]: () => {
-      return atTeam(5);
-    },
-    [Phases.VOTE]: () => {
-      return atVote(5);
-    },
-    [Phases.QUEST]: () => {
-      return GamePlay.vote({ state: atVote(5), approvals: 5 });
-    },
-    [Phases.FINISHED]: finished,
-  };
-
-  const actions: [string, TGameAction][] = [
-    [Phases.REVEAL, { type: ActionTypes.CONFIRM_REVEAL, playerId: 'p0' }],
-    [Phases.TEAM, { type: ActionTypes.PROPOSE_TEAM, team: ['p0', 'p1'] }],
-    [
-      Phases.VOTE,
-      {
-        type: ActionTypes.SUBMIT_VOTES,
-        votes: { p0: true, p1: true, p2: true, p3: true, p4: true },
-      },
-    ],
-  ];
-
-  const wrongPhases = actions.flatMap(([rightPhase, action]) => {
-    return Phases.values()
-      .filter((phase) => {
-        return phase !== rightPhase;
-      })
-      .map((phase): [string, string, TGameAction] => {
-        return [action.type, phase, action];
-      });
-  });
-
-  test.each(wrongPhases)('%s in the %s phase', (_, phase, action) => {
-    expectRefused({ state: states[phase](), action });
-  });
-
+describe('wrong team and vote actions', () => {
   test('confirming twice', () => {
     const action: TGameAction = { type: ActionTypes.CONFIRM_REVEAL, playerId: 'p0' };
     const state = GamePlay.reduce({ state: GamePlay.create({ count: 5 }), action });

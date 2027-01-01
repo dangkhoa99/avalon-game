@@ -77,11 +77,24 @@ export type TKnowledgeReason = TConstValue<typeof KnowledgeReasons>;
 
 export class WinReasons extends ConstClass {
   static readonly FIVE_REJECTIONS = 'FIVE_REJECTIONS';
+  static readonly THREE_FAILED_QUESTS = 'THREE_FAILED_QUESTS';
+  static readonly MERLIN_ASSASSINATED = 'MERLIN_ASSASSINATED';
+  static readonly MERLIN_SURVIVED = 'MERLIN_SURVIVED';
 }
 
 export type TWinReason = TConstValue<typeof WinReasons>;
 
+export class QuestCards extends ConstClass {
+  static readonly SUCCESS = 'SUCCESS';
+  static readonly FAIL = 'FAIL';
+}
+
+export type TQuestCard = TConstValue<typeof QuestCards>;
+
 export class QuestLimits {
+  /** This many quests of one kind decide which way the game goes. */
+  static readonly QUESTS_TO_DECIDE = 3;
+
   /** This many rejected teams in one quest and Evil wins. */
   static readonly MAX_REJECTIONS = 5;
 }

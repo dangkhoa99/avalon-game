@@ -5,6 +5,8 @@ export class Phases extends ConstClass {
   static readonly TEAM = 'TEAM';
   static readonly VOTE = 'VOTE';
   static readonly QUEST = 'QUEST';
+  static readonly QUEST_RESULT = 'QUEST_RESULT';
+  static readonly ASSASSINATION = 'ASSASSINATION';
   static readonly FINISHED = 'FINISHED';
 }
 

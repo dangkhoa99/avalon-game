@@ -15,7 +15,7 @@ export class GameCreator {
       confirmedIds: [],
       players,
       leaderIndex: Math.floor(opts.rng() * players.length),
-      quests: [{ proposals: [] }],
+      quests: [{ proposals: [], cards: {} }],
     };
   }
 }

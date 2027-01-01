@@ -2,9 +2,10 @@ import {
   type ActionTypes,
   type Phases,
   type TKnowledgeReason,
+  type TQuestCard,
   type TRole,
   type TSide,
-  type TWinReason,
+  type WinReasons,
 } from '@/constants';
 
 export interface ISeat {
@@ -30,6 +31,11 @@ export interface IProposal {
 
 export interface IQuestRecord {
   proposals: IProposal[];
+  /**
+   * Player id to card, played by the approved team. Secret until the game is finished:
+   * before that, show only `QuestRules.getFailCount`.
+   */
+  cards: Record<string, TQuestCard>;
 }
 
 /** Plain objects and arrays only: the state is saved as JSON. */
@@ -47,10 +53,27 @@ export type TGameState = IGameBase &
     | { phase: typeof Phases.TEAM }
     | { phase: typeof Phases.VOTE; team: string[] }
     | { phase: typeof Phases.QUEST }
-    | { phase: typeof Phases.FINISHED; winner: TSide; reason: TWinReason }
+    | { phase: typeof Phases.QUEST_RESULT }
+    | { phase: typeof Phases.ASSASSINATION }
+    | {
+        phase: typeof Phases.FINISHED;
+        winner: TSide;
+        reason: typeof WinReasons.FIVE_REJECTIONS | typeof WinReasons.THREE_FAILED_QUESTS;
+      }
+    | {
+        phase: typeof Phases.FINISHED;
+        winner: TSide;
+        reason: typeof WinReasons.MERLIN_ASSASSINATED | typeof WinReasons.MERLIN_SURVIVED;
+        targetId: string;
+      }
   );
+
+export type TStateIn<Phase extends TGameState['phase']> = Extract<TGameState, { phase: Phase }>;
 
 export type TGameAction =
   | { type: typeof ActionTypes.CONFIRM_REVEAL; playerId: string }
   | { type: typeof ActionTypes.PROPOSE_TEAM; team: readonly string[] }
-  | { type: typeof ActionTypes.SUBMIT_VOTES; votes: Readonly<Record<string, boolean>> };
+  | { type: typeof ActionTypes.SUBMIT_VOTES; votes: Readonly<Record<string, boolean>> }
+  | { type: typeof ActionTypes.PLAY_CARD; playerId: string; card: TQuestCard }
+  | { type: typeof ActionTypes.CONTINUE }
+  | { type: typeof ActionTypes.ASSASSINATE; playerId: string };

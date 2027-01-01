@@ -1,4 +1,14 @@
-import { ActionTypes } from '@/constants';
+import { ApplicationError } from '@/common';
+import {
+  ActionTypes,
+  Phases,
+  QuestCards,
+  RoleSides,
+  Sides,
+  type TOptionalRole,
+  type TRole,
+  type TSide,
+} from '@/constants';
 import { GameCreator, GameEngine, QuestRules, type TGameAction, type TGameState } from '@/game';
 import { GameBuilder } from './game';
 
@@ -18,11 +28,15 @@ export class GamePlay {
     return value;
   }
 
-  static create(opts: { count: number; seed?: number }): TGameState {
+  static create(opts: {
+    count: number;
+    seed?: number;
+    optionalRoles?: readonly TOptionalRole[];
+  }): TGameState {
     return this.freeze(
       GameCreator.create({
         seats: GameBuilder.buildSeats({ count: opts.count }),
-        optionalRoles: [],
+        optionalRoles: opts.optionalRoles ?? [],
         rng: GameBuilder.buildRng({ seed: opts.seed ?? 1 }),
       }),
     );
@@ -52,8 +66,9 @@ export class GamePlay {
     });
   }
 
-  static propose(opts: { state: TGameState }): TGameState {
-    const action: TGameAction = { type: ActionTypes.PROPOSE_TEAM, team: this.getTeam(opts) };
+  static propose(opts: { state: TGameState; team?: readonly string[] }): TGameState {
+    const team = opts.team ?? this.getTeam(opts);
+    const action: TGameAction = { type: ActionTypes.PROPOSE_TEAM, team };
 
     return this.reduce({ state: opts.state, action });
   }
@@ -71,5 +86,64 @@ export class GamePlay {
     const action: TGameAction = { type: ActionTypes.SUBMIT_VOTES, votes: this.buildVotes(opts) };
 
     return this.reduce({ state: opts.state, action });
+  }
+
+  static getIds(opts: { state: TGameState; side: TSide }): string[] {
+    return opts.state.players
+      .filter((player) => {
+        return RoleSides.BY_ROLE[player.role] === opts.side;
+      })
+      .map((player) => {
+        return player.id;
+      });
+  }
+
+  static getId(opts: { state: TGameState; role: TRole }): string {
+    const found = opts.state.players.find((player) => {
+      return player.role === opts.role;
+    });
+
+    return found?.id ?? '';
+  }
+
+  /** From the team phase: an approved team with `fails` evil players who all play Fail. */
+  static startQuest(opts: { state: TGameState; fails: number }): TGameState {
+    const evil = this.getIds({ state: opts.state, side: Sides.EVIL }).slice(0, opts.fails);
+    const good = this.getIds({ state: opts.state, side: Sides.GOOD });
+    const team = [...evil, ...good].slice(0, QuestRules.getTeamSize(opts));
+    const proposed = this.propose({ state: opts.state, team });
+
+    return this.vote({ state: proposed, approvals: opts.state.players.length });
+  }
+
+  static playQuest(opts: { state: TGameState; fails: number }): TGameState {
+    let state = this.startQuest(opts);
+    const team = QuestRules.getTeam({ state });
+    const evil = this.getIds({ state, side: Sides.EVIL }).slice(0, opts.fails);
+
+    for (const playerId of team) {
+      const card = evil.includes(playerId) ? QuestCards.FAIL : QuestCards.SUCCESS;
+      state = this.reduce({ state, action: { type: ActionTypes.PLAY_CARD, playerId, card } });
+    }
+
+    return state;
+  }
+
+  /** One entry per quest, from the team phase; stops wherever the last quest leads. */
+  static playQuests(opts: { state: TGameState; fails: readonly number[] }): TGameState {
+    let { state } = opts;
+
+    for (const fails of opts.fails) {
+      if (state.phase !== Phases.TEAM) {
+        throw ApplicationError.getError({
+          message: `[GamePlay.playQuests] no team in ${state.phase}`,
+        });
+      }
+
+      const result = this.playQuest({ state, fails });
+      state = this.reduce({ state: result, action: { type: ActionTypes.CONTINUE } });
+    }
+
+    return state;
   }
 }
