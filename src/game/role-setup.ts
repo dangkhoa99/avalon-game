@@ -4,10 +4,12 @@ import {
   PlayerCountRules,
   Roles,
   RoleSides,
+  SetupAdvices,
   SetupProblems,
   Sides,
   type TOptionalRole,
   type TRole,
+  type TSetupAdvice,
   type TSetupProblem,
 } from '@/constants';
 
@@ -29,7 +31,6 @@ export class RoleSetup {
 
   static getProblems(opts: ISetup): TSetupProblem[] {
     const rule = PlayerCountRules.BY_PLAYER_COUNT[opts.playerCount];
-    const selected = new Set<TRole>(opts.optionalRoles);
     const problems: TSetupProblem[] = [];
 
     if (!rule) {
@@ -41,18 +42,26 @@ export class RoleSetup {
       problems.push(SetupProblems.TOO_MANY_EVIL_ROLES);
     }
 
+    return problems;
+  }
+
+  /** Choices that weaken a role. They are shown to the group and never stop a game. */
+  static getAdvice(opts: ISetup): TSetupAdvice[] {
+    const selected = new Set<TRole>(opts.optionalRoles);
+    const advice: TSetupAdvice[] = [];
+
     if (selected.has(Roles.MORGANA) && !selected.has(Roles.PERCIVAL)) {
-      problems.push(SetupProblems.MORGANA_WITHOUT_PERCIVAL);
+      advice.push(SetupAdvices.MORGANA_WITHOUT_PERCIVAL);
     }
 
     const isPercivalUnopposed =
       selected.has(Roles.PERCIVAL) && !selected.has(Roles.MORDRED) && !selected.has(Roles.MORGANA);
 
     if (opts.playerCount === this.SMALLEST_TABLE && isPercivalUnopposed) {
-      problems.push(SetupProblems.PERCIVAL_NEEDS_MORDRED_OR_MORGANA);
+      advice.push(SetupAdvices.PERCIVAL_NEEDS_MORDRED_OR_MORGANA);
     }
 
-    return problems;
+    return advice;
   }
 
   /** One role per player, unshuffled. Throws when the setup has a problem. */

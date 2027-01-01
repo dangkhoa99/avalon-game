@@ -61,11 +61,17 @@ export class PlayerCountRules {
 export class SetupProblems extends ConstClass {
   static readonly PLAYER_COUNT = 'PLAYER_COUNT';
   static readonly TOO_MANY_EVIL_ROLES = 'TOO_MANY_EVIL_ROLES';
+}
+
+export type TSetupProblem = TConstValue<typeof SetupProblems>;
+
+/** The rulebook only advises against these; a game is dealt all the same. */
+export class SetupAdvices extends ConstClass {
   static readonly MORGANA_WITHOUT_PERCIVAL = 'MORGANA_WITHOUT_PERCIVAL';
   static readonly PERCIVAL_NEEDS_MORDRED_OR_MORGANA = 'PERCIVAL_NEEDS_MORDRED_OR_MORGANA';
 }
 
-export type TSetupProblem = TConstValue<typeof SetupProblems>;
+export type TSetupAdvice = TConstValue<typeof SetupAdvices>;
 
 export class KnowledgeReasons extends ConstClass {
   static readonly EVIL = 'EVIL';

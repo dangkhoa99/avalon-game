@@ -1,12 +1,14 @@
 import {
+  Phases,
   PlayerCountRules,
   Roles,
+  SetupAdvices,
   SetupProblems,
   type TOptionalRole,
   type TRole,
   type TSetupProblem,
 } from '@/constants';
-import { RoleDealer, RoleSetup } from '@/game';
+import { GameCreator, RoleDealer, RoleSetup } from '@/game';
 import { describe, expect, test } from 'bun:test';
 import { GameBuilder } from '../helpers/game';
 
@@ -128,26 +130,44 @@ describe('setup problems', () => {
     expect(check(10, [PERCIVAL, MORGANA, MORDRED, OBERON])).toEqual([]);
   });
 
-  test('Morgana needs Percival', () => {
-    expect(check(7, [MORGANA])).toEqual([SetupProblems.MORGANA_WITHOUT_PERCIVAL]);
-    expect(check(7, [PERCIVAL, MORGANA])).toEqual([]);
-  });
-
-  test('Percival at 5 players needs Mordred or Morgana', () => {
-    expect(check(5, [PERCIVAL])).toEqual([SetupProblems.PERCIVAL_NEEDS_MORDRED_OR_MORGANA]);
-    expect(check(5, [PERCIVAL, MORDRED])).toEqual([]);
-    expect(check(5, [PERCIVAL, MORGANA])).toEqual([]);
-    expect(check(6, [PERCIVAL])).toEqual([]);
-  });
-
   test('every problem is reported at once', () => {
-    expect(check(5, [MORGANA, MORDRED])).toEqual([
-      SetupProblems.TOO_MANY_EVIL_ROLES,
-      SetupProblems.MORGANA_WITHOUT_PERCIVAL,
-    ]);
-    expect(check(11, [MORGANA])).toEqual([
-      SetupProblems.PLAYER_COUNT,
-      SetupProblems.MORGANA_WITHOUT_PERCIVAL,
-    ]);
+    expect(check(11, [MORDRED])).toEqual([SetupProblems.PLAYER_COUNT]);
+    expect(check(5, [MORDRED, MORGANA, OBERON])).toEqual([SetupProblems.TOO_MANY_EVIL_ROLES]);
+  });
+});
+
+describe('setup advice', () => {
+  const advise = (playerCount: number, optionalRoles: readonly TOptionalRole[]) => {
+    return RoleSetup.getAdvice({ playerCount, optionalRoles });
+  };
+
+  test('Morgana without Percival has nothing to fool', () => {
+    expect(advise(7, [MORGANA])).toEqual([SetupAdvices.MORGANA_WITHOUT_PERCIVAL]);
+    expect(advise(7, [PERCIVAL, MORGANA])).toEqual([]);
+  });
+
+  test('Percival at 5 players is better with Mordred or Morgana', () => {
+    expect(advise(5, [PERCIVAL])).toEqual([SetupAdvices.PERCIVAL_NEEDS_MORDRED_OR_MORGANA]);
+    expect(advise(5, [PERCIVAL, MORDRED])).toEqual([]);
+    expect(advise(5, [PERCIVAL, MORGANA])).toEqual([]);
+    expect(advise(6, [PERCIVAL])).toEqual([]);
+  });
+
+  const advised: [number, TOptionalRole[]][] = [
+    [7, [MORGANA]],
+    [5, [PERCIVAL]],
+  ];
+
+  test.each(advised)('%i players with %p are still dealt and start', (count, optionalRoles) => {
+    expect(RoleSetup.getProblems({ playerCount: count, optionalRoles })).toEqual([]);
+
+    const state = GameCreator.create({
+      seats: GameBuilder.buildSeats({ count }),
+      optionalRoles,
+      rng: GameBuilder.buildRng({ seed: 1 }),
+    });
+
+    expect(state.phase).toBe(Phases.REVEAL);
+    expect(rolesOf(state.players)).toContain(optionalRoles[0]);
   });
 });
