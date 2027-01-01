@@ -121,7 +121,7 @@ Mỗi màn là lưới ba phần: `top`, `body`, `acts`.
 | Điện thoại ngang (`wide`): ngang, cao tới 520 px **và** rộng từ 560 px | `top` và `acts` ở cột trái, `body` ở cột phải |
 | Điện thoại dọc đang mở bàn phím (`low`): cao tới 460 px và hẹp hơn 560 px | Vẫn một cột như điện thoại dọc. Màn Người chơi bớt vài thứ, xem mục 5 |
 | Màn lớn: rộng từ 700 px **và** cao trên 520 px | Xem mục dưới |
-| Điện thoại, cao tới 600 px | Nút giữ 92 px, nút chính 48 px |
+| Điện thoại, cao tới 600 px (kể cả điện thoại ngang rộng từ 700 px, cao tới 520 px) | Nút giữ 92 px, nút chính 48 px |
 | Điện thoại, cao từ 760 px | Chữ, ghế, ô nhiệm vụ và lá bài lớn hơn |
 
 Dùng container query theo khung màn, không theo cửa sổ.
@@ -195,6 +195,7 @@ Quy tắc riêng:
 
 - Tên trong ghế và màn che tính cỡ theo **độ dài dòng dài nhất**, không theo nấc. Ghế: `min(20px, (cao ghế - 8px) / 2.25, (rộng ghế - 9px) / (số ký tự x 0.53))`, tên được tách hai dòng ở dấu cách; ghế có huy hiệu thì trừ 12px thay cho 8px. Màn che: `min(60px, rộng / (số ký tự x 0.55))`.
 - Viền focus 3 px `--ring`, cách 2 px. Riêng ô nhập tên dùng gạch dưới, xem mục 5.
+- **Chạm hai lần không được bỏ qua một bước.** Ba nút bỏ qua mọi lần nhấn bắt đầu trong 500 ms đầu sau khi màn của nó hiện ra: "Chia vai", nút chính ở kết quả bỏ phiếu ("Đi nhiệm vụ", "Chọn đội mới"...), và "Chơi lại cùng nhóm". Lần chạm thứ hai lên nút của màn trước rơi đúng vào chúng. Tính lúc nhấn xuống, không tính lúc thả: nhấn sớm rồi thả muộn vẫn bị bỏ qua. Áp dụng cho chạm, chuột, Enter và Space. Nút không đổi hình, không trông như đang tắt. Các nút khác giữ luật đang có.
 
 ### Kéo viên chọn
 
