@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { HoldInterrupt } from '@/helpers/hold-interrupt';
 import { ScreenSize } from '@/helpers/screen-size';
 import { flushSync } from 'react-dom';
 
@@ -34,13 +35,22 @@ export const useHold = (opts: { secretId: string }) => {
 
   const open = (element: Element) => {
     stopWatching.current();
-    stopWatching.current = ScreenSize.watch({ element, onChange: hide });
+    const stopSize = ScreenSize.watch({ element, onChange: hide });
+    const stopOther = HoldInterrupt.watch({ onInterrupt: hide });
+
+    stopWatching.current = () => {
+      stopSize();
+      stopOther();
+    };
+
     setHeldId(opts.secretId);
     setLookedId(opts.secretId);
   };
 
   // The secret leaves the DOM inside the event handler itself.
   const cover = () => {
+    stopWatching.current();
+
     if (isHeld) {
       hide();
     }
@@ -48,6 +58,7 @@ export const useHold = (opts: { secretId: string }) => {
 
   useEffect(() => {
     const handleLeave = () => {
+      stopWatching.current();
       flushSync(() => {
         setHeldId('');
       });

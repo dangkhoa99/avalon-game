@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { type TQuestCard } from '@/constants';
+import { HoldInterrupt } from '@/helpers/hold-interrupt';
 import { ScreenSize } from '@/helpers/screen-size';
 
 export class HoldTiming {
@@ -61,10 +62,15 @@ export const useCardHold = (opts: {
     }
 
     latest.current.onStart();
+    const stopSize = ScreenSize.watch({ element, onChange: cancel });
+    const stopOther = HoldInterrupt.watch({ onInterrupt: cancel });
     held.current = {
       card,
       by,
-      stopWatching: ScreenSize.watch({ element, onChange: cancel }),
+      stopWatching: () => {
+        stopSize();
+        stopOther();
+      },
       timer: setTimeout(() => {
         end();
         latest.current.onPlay(card);
