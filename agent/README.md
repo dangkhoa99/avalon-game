@@ -1,6 +1,6 @@
 # Agent rules
 
-Game rules, design decisions and phases: [PLAN.md](PLAN.md) (Vietnamese).
+Game rules, design decisions and phases: [PLAN.md](PLAN.md) (Vietnamese). Play-test scenarios and their results: [TEST-SCENARIOS.md](TEST-SCENARIOS.md) (Vietnamese).
 
 Read the files in `rules/` before changing code. Each file is one rule, with the reason and right/wrong examples.
 
