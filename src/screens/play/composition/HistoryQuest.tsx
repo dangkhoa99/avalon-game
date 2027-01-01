@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { Phases } from '@/constants';
 import { QuestRules, type TGameState } from '@/game';
 import { Droplets, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +21,8 @@ export const Quest: React.FC<{ game: TGameState; questIndex: number }> = ({ game
     return use.questIndex === questIndex;
   });
   const tries = [...proposals.entries()].toReversed();
-  let result = t('play.history.now');
+  // A finished game may leave a quest without a result: nothing is running then.
+  let result = game.phase === Phases.FINISHED ? '' : t('play.history.now');
 
   if (isFailed !== null) {
     result = t(isFailed ? 'play.history.fail' : 'play.history.success', { fails });
@@ -29,8 +31,12 @@ export const Quest: React.FC<{ game: TGameState; questIndex: number }> = ({ game
   return (
     <section className="flex-none">
       <h2 className="font-heading text-xl leading-tight font-bold">
-        {t('play.history.quest', { n: questIndex + 1 })},{' '}
-        <span className="font-medium text-muted-foreground">{result}</span>
+        {t('play.history.quest', { n: questIndex + 1 })}
+        {result ? (
+          <>
+            , <span className="font-medium text-muted-foreground">{result}</span>
+          </>
+        ) : null}
       </h2>
 
       <ol>

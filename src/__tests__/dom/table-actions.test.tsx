@@ -80,6 +80,25 @@ describe('history', () => {
     expect(screen.getByRole('heading', { name: 'Pick 3 players' })).toBeDefined();
   });
 
+  test('a finished game calls no quest unfinished in progress', () => {
+    const won = GamePlay.playQuests({ state: States.inTeam({ count: 5 }), fails: [0] });
+    let state = won;
+
+    for (let round = 0; round < 5; round += 1) {
+      state = GamePlay.vote({ state: GamePlay.propose({ state }), approvals: 0 });
+    }
+
+    openGame({ state });
+    press('History');
+    wait(500);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Quest 2' }).textContent).toBe('Quest 2');
+    expect(screen.getByRole('heading', { level: 2, name: /^Quest 1/ }).textContent).toBe(
+      'Quest 1, succeeded, 0 Fail cards',
+    );
+    expect(readPage()).not.toContain('in progress');
+  });
+
   test('is empty before the first vote', () => {
     openGame({ state: States.inTeam() });
 
