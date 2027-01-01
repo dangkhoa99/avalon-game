@@ -2602,6 +2602,30 @@
           gap: calc(16px * var(--k));
         }
       }
+      /* the home screen alone is one centered group; language and theme keep the corners of the frame */
+      @container phone (orientation:landscape) and (width>=700px) and (height>520px) {
+        .screen:has(> .home) {
+          max-width: none;
+          grid-template: auto minmax(0, 1fr) auto auto minmax(0, 1.3fr) / minmax(0, 1fr);
+        }
+        .screen:has(> .home) > .top {
+          grid-area: 1/1;
+        }
+        .screen > .home {
+          grid-area: 3/1;
+          container-type: inline-size;
+        }
+        .screen:has(> .home) > .acts {
+          grid-area: 4/1;
+          justify-self: center;
+          width: min(340px * var(--k), 520px);
+          margin-top: calc(20px * var(--k));
+        }
+        .home .emblem {
+          flex: none;
+          height: min(180px * var(--k), 50cqh - 136px);
+        }
+      }
       @container phone (orientation:landscape) and (width>=700px) and (height>520px) {
         .screen {
           --k: 1.15;

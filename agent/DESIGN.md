@@ -107,7 +107,7 @@ Chữ A là một cổng vòm xây bằng bảy phiến đá. Trong vòm là bà
 
 - **Trong app** logo vẽ thẳng bằng SVG với biến màu, để đổi theo nền: đá và mặt bàn `--foreground`, ghế `--muted-foreground`, ghế sáng `--primary`. Là hình trang trí (`aria-hidden`), vì tên app đã là chữ ngay bên dưới.
 - **Khoảng trống** quanh logo ít nhất bằng bán kính mặt bàn, tức khoảng 1/7 chiều cao hình.
-- **Ở trang chủ** hình nằm trong khung vuông 180 px, co lại khi máy thấp, cách tên app 14 px.
+- **Ở trang chủ** hình nằm trong khung vuông 180 px (màn lớn: 180 x `--k`), co lại khi máy thấp, cách tên app 14 px.
 - **Nhỏ nhất:** hình đầy đủ cao 40 px, bản kèm chữ cao 32 px (nằm ngang) và 72 px (xếp chồng). Nhỏ hơn thì dùng `app-icon-small.svg`, tới 16 px.
 - **Không làm:** đổi màu ghế sáng theo phe, thay số phiến đá hay số ghế theo ván, xoay, kéo méo, thêm bóng hay viền, đặt trên ảnh, bịt kín lòng vòm (trông thành tên lửa), đổi bàn thành một chấm màu cam (giống logo khác).
 
@@ -132,7 +132,7 @@ Một luật cho mọi màn: `@container phone (width >= 700px) and (height > 52
 | Hình khung | Cách xếp |
 | --- | --- |
 | Cao hơn rộng (hoặc vuông) | Thứ tự như điện thoại, một cột rộng tối đa 680 px (840 px từ cỡ 900 x 1200) |
-| Rộng hơn cao | Hai cột `minmax(300px, 5fr)` và `8fr`, rộng tối đa 1680 px. Trái: `top` ở trên, `acts` ở đáy, khoảng giữa để trống. Phải: `body` cao hết khung |
+| Rộng hơn cao | Hai cột `minmax(300px, 5fr)` và `8fr`, rộng tối đa 1680 px. Trái: `top` ở trên, `acts` ở đáy, khoảng giữa để trống. Phải: `body` cao hết khung. **Riêng trang chủ không chia cột**, xem mục 5, Trang chủ |
 
 - Không kéo dãn hàng hay nút để lấp chỗ trống. Danh sách và luật chơi rộng tối đa 720 px, nằm giữa cột.
 - **Một hệ số `--k`** nhân cho chữ chung, ghế, ô nhiệm vụ, lá kết quả, logo trang chủ. Nút chính cao 52 x `--k`, tối đa 84. Dòng sau thắng dòng trước:
@@ -235,6 +235,14 @@ Ghế đứng yên suốt ván, không xoay theo đội trưởng, để ngườ
 ### Trang chủ
 
 Logo ở giữa, tên app bằng chữ bên dưới. Chưa có ván: một nút "Ván mới". Có ván lưu: "Chơi tiếp" là nút chính, kèm số người và nhiệm vụ; "Ván mới" và "Luật chơi" là hai nút phụ nằm cạnh nhau. Chưa có ván thì "Luật chơi" nằm dưới "Ván mới". Ván cũ chỉ mất khi bấm "Chia vai", và app hỏi trước. Ngôn ngữ và nền ở thanh trên. Đổi nền bằng hình tròn lan từ nút, xem mục 7.
+
+Màn lớn, rộng hơn cao: một nhóm ở giữa màn, không chia cột. Từ trên xuống: logo, "Avalon", dòng giới thiệu, rồi các nút ngay bên dưới.
+
+- Nút ngôn ngữ và nút nền ở hai góc trên của khung màn: `top` rộng hết khung, không giới hạn 1680 px.
+- Lưới một cột, năm hàng: `auto minmax(0, 1fr) auto auto minmax(0, 1.3fr)`. `top` ở hàng 1, `body` hàng 3, `acts` hàng 4. Hai hàng trống đẩy nhóm vào giữa.
+- Logo cao `min(180px * --k, 50cqh - 136px)`, `cqh` tính theo khung màn.
+- Cột nút rộng `min(340px * --k, 520px)`, cách dòng giới thiệu 20 px x `--k`. Cách xếp nút bên trong như điện thoại.
+- Có ván lưu hay không thì chỉ cột nút đổi.
 
 ### Luật chơi
 
