@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { AppRoutes, Phases } from '@/constants';
 import { useGo } from '@/hooks';
 import { useGameStore } from '@/stores';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Logo } from './composition/Logo';
 
@@ -24,7 +25,11 @@ export const HomeScreen: React.FC = () => {
       variant={saved ? 'outline' : 'default'}
       className={saved ? 'min-w-0 flex-1 px-2' : undefined}
       onClick={() => {
-        go({ to: AppRoutes.SETUP });
+        // The names are on screen, and the first one focused, before the tap is over: iOS opens
+        // the keyboard for no later focus.
+        flushSync(() => {
+          go({ to: AppRoutes.SETUP });
+        });
       }}
     >
       {t('home.newGame')}
