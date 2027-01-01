@@ -267,10 +267,12 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - **Thêm bằng chạm:** hàng mới hiện ra, danh sách cuộn tới, hàng sáng lên 700 ms. Không ô tên nào đang gõ thì **không** đặt focus, để bàn phím điện thoại không bật lên che nút. Đang gõ ở một ô thì ô mới nhận focus, bàn phím giữ nguyên. Nút không lấy focus khi chạm (`preventDefault` ở `mousedown`).
 - **Thêm bằng bàn phím** (Enter hoặc Space, `event.detail === 0`): focus vào ô mới. Hoàn tác cũng theo quy tắc này. Thứ tự Tab: các tên, hoàn tác nếu có, thêm, "Chọn vai".
 - **Vào màn khi mọi tên đều trống:** ô đầu nhận focus, một lần mỗi lần vào, cả trên điện thoại. Đã có tên nào thì không đặt focus. Rời ô đầu đó mà chưa gõ gì thì không báo "Chưa có tên".
+- **"Ván mới" mở màn này và đặt focus vào ô đầu ngay trong cùng lần chạm** (`flushSync`), vì iOS chỉ bật bàn phím khi focus nằm trong lần chạm. Mở thẳng hoặc tải lại `/setup` thì không có lần chạm nào, nên trên iOS bàn phím không tự bật: người chơi chạm vào ô.
+- **Giữ lại khi rời màn, tải lại hay mở lại app:** tên, thứ tự ghế và số người. Chia vai xong, vào lại vẫn thấy các tên đó. Hoàn tác xóa thì mất khi tải lại.
 - **Bàn phím đang mở trên điện thoại dọc (`low`):** ẩn dòng "Theo chiều kim đồng hồ quanh bàn" và bỏ phần mờ dần ở mép dưới danh sách, để nhường chỗ cho các tên.
 - **Hàng của tên đang gõ luôn nằm trong danh sách:** khi ô nhận focus và khi cửa sổ đổi cỡ (bàn phím mở sau focus), danh sách cuộn vừa đủ để thấy hàng đó. Chỉ cuộn danh sách, không dùng `scrollIntoView`, vì nó cuộn cả màn đang trượt vào.
 - Ô trống có chữ gợi ý "Nhập tên" ("Enter name"): nét thường 400, `--muted-foreground`, để không lẫn với tên thật (nét 700). `aria-label` của ô vẫn là "Tên người số 1".
-- Hàng mới chưa chạm tới thì chưa báo "Chưa có tên".
+- Hàng mới chưa chạm tới thì chưa báo "Chưa có tên". Mỗi lần vào màn hoặc tải lại cũng tính lại từ đầu: ô trống chỉ báo khi bị bỏ trống trong lần vào này. Tên trùng và tên quá dài thì vẫn báo ngay.
 - **Bàn phím:** Tab và Enter đi từ tên này sang tên kế. Nút x có `tabindex="-1"`. Muốn xóa người không cần chuột: Backspace hoặc Delete khi ô đang trống. Giữ phím để xóa chữ (`repeat`) không xóa người, và bỏ qua khi `isComposing`. Xóa xong focus sang tên trước (Backspace) hoặc tên kế (Delete). Enter ở tên cuối tới "Thêm người", hoặc nút chính khi đủ 10. Còn 5 người thì không xóa được.
 - **Tên chưa kiểm tra có thể dài bất kỳ.** Mọi chỗ in nó (hàng, tab Chỗ ngồi, dòng hoàn tác) chỉ cắt TÊN bằng dấu ba chấm trên một dòng: tên `min-width: 0`, phần chữ còn lại và nút `flex: none`. Nút luôn hiện đủ. Trong `aria-label`, tên dài quá 14 ký tự được cắt còn 14 kèm "…".
 - **Tên tối đa 14 ký tự, tính cả dấu cách**, đếm theo `NameLimits` (chữ người dùng nhìn thấy) sau khi chuẩn hóa NFC và bỏ dấu cách hai đầu. Từ 12 ký tự hiện bộ đếm "12/14". Quá 14: viền và chữ lỗi, nút chính tắt. Không dùng `maxLength`, không cắt chữ, không sửa giá trị khi đang gõ (`isComposing`), để Telex và VNI không bị phá.
@@ -283,6 +285,7 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - "Gợi ý" và "Cơ bản" là hai bộ có sẵn. Chỉnh tay công tắc thì không bộ nào sáng. Hai dòng tóm tắt luôn nói đúng bộ sẽ chia, mỗi dòng gồm dấu phe, "Thiện 6" đậm, rồi các vai. Các vai của hai dòng bắt đầu cùng một chỗ vì chung một lưới. Ở danh sách, dấu phe là một cột bên trái tên, dòng nhỏ mở đầu bằng tên phe: "Ác. Giống Merlin trong mắt Percival". Tiên nữ hồ không thuộc phe nào: cột dấu để trống, chữ vẫn thẳng hàng.
 - Khi bấm công tắc, chỉ tên được thêm, bớt hoặc đổi số mới chuyển động. Dấu phe, tên phe và các tên còn lại giữ nguyên phần tử, không bao giờ mờ đi. Bấm Tiên nữ hồ không đổi gì ở tóm tắt.
 - Đổi số người thì nạp lại bộ gợi ý, trừ khi người chơi đã chỉnh tay.
+- Tải lại, mở lại app hay chia vai xong rồi vào lại: các vai đã chọn và Tiên nữ hồ vẫn như cũ.
 - Chỗ nhắc cố định hai dòng. **Lời nhắc** (`SetupAdvices`): chữ nhạt, biểu tượng `Info`, nút vẫn bấm được. **Lỗi** (`SetupProblems`): chữ đậm màu `--destructive`, biểu tượng `TriangleAlert`, nút tắt. Có cả hai thì hiện lỗi.
 
 ### Xem vai và xem lại vai
@@ -390,6 +393,10 @@ Mở từ màn chọn đội và các màn công khai, sang màn và quay lại 
 | Ám sát | Để sau | Chốt (`destructive`) |
 
 ### Mở lại sau khi tải lại trang
+
+Đang tạo ván, ở màn Người chơi hay Chọn vai: giữ tên, thứ tự ghế, số người, các vai đã chọn và Tiên nữ hồ. Không giữ hoàn tác xóa. Chỉ lưu bộ vai sẽ chia, không lưu ai giữ vai nào.
+
+Đang chơi:
 
 | Pha | Mở ở đâu |
 | --- | --- |
