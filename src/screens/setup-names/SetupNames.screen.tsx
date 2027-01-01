@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { NameForm } from './common/constants';
 import { useNameList } from './common/hooks';
+import { useNameInView } from './common/useNameInView';
 import { NameBar } from './composition/NameBar';
 import { NameRow } from './composition/NameRow';
 import { SeatList } from './composition/SeatList';
@@ -26,6 +27,7 @@ export const SetupNamesScreen: React.FC = () => {
   const [mode, setMode] = useState(NAMES);
   const list = useNameList();
   const hasMore = useMoreBelow({ target: list.scroller });
+  useNameInView({ list: list.scroller });
   const { removeSeat } = useSetupStore.getState();
 
   return (
@@ -34,7 +36,7 @@ export const SetupNamesScreen: React.FC = () => {
         <>
           <AppHeader title={t('setup.names.title')} onBack={back} />
 
-          <p className="truncate text-center leading-tight text-muted-foreground big:text-balance big:whitespace-normal">
+          <p className="truncate text-center leading-tight text-muted-foreground low:hidden big:text-balance big:whitespace-normal">
             {t('setup.names.hint')}
           </p>
 
@@ -76,7 +78,8 @@ export const SetupNamesScreen: React.FC = () => {
           // 5px of room each side, so the focus outline of the end buttons is not cut.
           'relative -mx-1.25 min-h-0 flex-1 scroller px-1.25',
           'big:w-[calc(100%+10px)] big:max-w-182.5 big:self-center big:[--line:max(50px,42px*var(--k))]',
-          hasMore && 'fade-more',
+          // A low list has no room to spare for the fade over its last row.
+          hasMore && 'fade-more low:mask-none',
         )}
       >
         <motion.div

@@ -118,16 +118,19 @@ Mỗi màn là lưới ba phần: `top`, `body`, `acts`.
 | Máy | Cách xếp |
 | --- | --- |
 | Điện thoại dọc | Ba phần chồng nhau, `body` lấy hết chỗ còn lại. Rộng tối đa 480, cao tối đa 900, nằm giữa |
-| Điện thoại ngang: ngang, cao tới 520 px (`wide`) | `top` và `acts` ở cột trái, `body` ở cột phải |
+| Điện thoại ngang (`wide`): ngang, cao tới 520 px **và** rộng từ 560 px | `top` và `acts` ở cột trái, `body` ở cột phải |
+| Điện thoại dọc đang mở bàn phím (`low`): cao tới 460 px và hẹp hơn 560 px | Vẫn một cột như điện thoại dọc. Màn Người chơi bớt vài thứ, xem mục 5 |
 | Màn lớn: rộng từ 700 px **và** cao trên 520 px | Xem mục dưới |
 | Điện thoại, cao tới 600 px | Nút giữ 92 px, nút chính 48 px |
 | Điện thoại, cao từ 760 px | Chữ, ghế, ô nhiệm vụ và lá bài lớn hơn |
 
 Dùng container query theo khung màn, không theo cửa sổ.
 
+**Bàn phím không bao giờ đổi số cột trên điện thoại.** Một số trình duyệt (Brave trên iPhone) thu khung khi bàn phím mở, nên điện thoại dọc thành rộng hơn cao; Safari thì giữ nguyên khung. Vì vậy `wide` cần thêm bề rộng từ 560 px, không chỉ nhìn hướng khung. Chưa giải quyết: máy tính bảng dọc đang mở bàn phím vẫn có thể thành hai cột.
+
 ### Màn lớn (máy tính bảng, máy tính)
 
-Một luật cho mọi màn: `@container phone (width >= 700px) and (height > 520px)`. Nó không bao giờ trùng với `wide`, và không để hở khoảng nào: khung ngang cao 521 px đã là màn lớn. Khung hẹp hơn 700 px mà cao trên 520 px dùng cột điện thoại.
+Một luật cho mọi màn: `@container phone (width >= 700px) and (height > 520px)`. Nó không bao giờ trùng với `wide`, và không để hở khoảng nào: khung ngang cao 521 px đã là màn lớn. Khung hẹp hơn 700 px mà cao trên 520 px, hoặc hẹp hơn 560 px ở mọi chiều cao, dùng một cột như điện thoại dọc.
 
 | Hình khung | Cách xếp |
 | --- | --- |
@@ -264,6 +267,8 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 - **Thêm bằng chạm:** hàng mới hiện ra, danh sách cuộn tới, hàng sáng lên 700 ms. Không ô tên nào đang gõ thì **không** đặt focus, để bàn phím điện thoại không bật lên che nút. Đang gõ ở một ô thì ô mới nhận focus, bàn phím giữ nguyên. Nút không lấy focus khi chạm (`preventDefault` ở `mousedown`).
 - **Thêm bằng bàn phím** (Enter hoặc Space, `event.detail === 0`): focus vào ô mới. Hoàn tác cũng theo quy tắc này. Thứ tự Tab: các tên, hoàn tác nếu có, thêm, "Chọn vai".
 - **Vào màn khi mọi tên đều trống:** ô đầu nhận focus, một lần mỗi lần vào, cả trên điện thoại. Đã có tên nào thì không đặt focus. Rời ô đầu đó mà chưa gõ gì thì không báo "Chưa có tên".
+- **Bàn phím đang mở trên điện thoại dọc (`low`):** ẩn dòng "Theo chiều kim đồng hồ quanh bàn" và bỏ phần mờ dần ở mép dưới danh sách, để nhường chỗ cho các tên.
+- **Hàng của tên đang gõ luôn nằm trong danh sách:** khi ô nhận focus và khi cửa sổ đổi cỡ (bàn phím mở sau focus), danh sách cuộn vừa đủ để thấy hàng đó. Chỉ cuộn danh sách, không dùng `scrollIntoView`, vì nó cuộn cả màn đang trượt vào.
 - Ô trống có chữ gợi ý "Nhập tên" ("Enter name"): nét thường 400, `--muted-foreground`, để không lẫn với tên thật (nét 700). `aria-label` của ô vẫn là "Tên người số 1".
 - Hàng mới chưa chạm tới thì chưa báo "Chưa có tên".
 - **Bàn phím:** Tab và Enter đi từ tên này sang tên kế. Nút x có `tabindex="-1"`. Muốn xóa người không cần chuột: Backspace hoặc Delete khi ô đang trống. Giữ phím để xóa chữ (`repeat`) không xóa người, và bỏ qua khi `isComposing`. Xóa xong focus sang tên trước (Backspace) hoặc tên kế (Delete). Enter ở tên cuối tới "Thêm người", hoặc nút chính khi đủ 10. Còn 5 người thì không xóa được.

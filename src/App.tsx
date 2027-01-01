@@ -64,7 +64,8 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
+      {/* Not a transition: a screen can then be shown inside the tap that asks for it. */}
+      <BrowserRouter useTransitions={false}>
         <Screens />
       </BrowserRouter>
     </MotionConfig>

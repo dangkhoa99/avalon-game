@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 import { NameRules } from '@/game';
 import { NameCheck } from '@/helpers/name-check';
@@ -27,7 +27,8 @@ export const useNameList = () => {
   // The field focused on entry: leaving it untouched is no mistake of the player.
   const autoFocused = useRef('');
 
-  useEffect(() => {
+  // A layout effect runs inside the tap that opened the screen.
+  useLayoutEffect(() => {
     const entered = useSetupStore.getState().seats;
     const isNew = entered.every((seat) => {
       return NameRules.clean(seat) === '';

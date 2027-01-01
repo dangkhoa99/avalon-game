@@ -711,7 +711,7 @@
           font-size: min(calc(28px * var(--ts)), 9.4cqi);
         }
       }
-      @container phone (orientation:landscape) and (max-height:520px) {
+      @container phone (orientation:landscape) and (max-height:520px) and (min-width:560px) {
         .screen {
           max-width: 860px;
           grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
@@ -1778,7 +1778,7 @@
       .slab.lady .what {
         font-size: var(--base);
       }
-      @container phone (orientation:landscape) and (max-height:520px) {
+      @container phone (orientation:landscape) and (max-height:520px) and (min-width:560px) {
         .cover .disc,
         .prompt .disc,
         .kill .disc {
