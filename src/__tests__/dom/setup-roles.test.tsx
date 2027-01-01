@@ -123,7 +123,7 @@ describe('roles', () => {
 
     await user.click(getButton('Deal roles'));
 
-    await screen.findByRole('heading', { name: 'Put the phone on the table' });
+    const cover = await screen.findByRole('heading', { name: /^Pass the phone to An/ });
     const { game } = useGameStore.getState();
     expect(game?.phase).toBe(Phases.REVEAL);
     expect(
@@ -143,7 +143,7 @@ describe('roles', () => {
       ].toSorted(),
     );
     expect(game?.lady).not.toBeNull();
-    expect(document.body.textContent).not.toMatch(
+    expect(cover.closest('main')?.textContent).not.toMatch(
       /Merlin|Percival|Servant|Assassin|Morgana|Mordred|Oberon|Minion|Evil|Good/,
     );
   });

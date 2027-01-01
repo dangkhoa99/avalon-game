@@ -1,0 +1,30 @@
+import { cn } from '@/helpers/class-name';
+
+export class SeatClasses {
+  static root(opts: { isPicked?: boolean; isMember?: boolean; isAgainst?: boolean }): string {
+    return cn(
+      'relative flex size-full flex-col items-center justify-center rounded-[14px] border-[1.5px] border-input bg-secondary px-0.75 text-center leading-none font-bold text-secondary-foreground',
+      'transition-[transform,background-color,color,border-color] duration-150',
+      opts.isPicked && 'border-primary bg-primary text-primary-foreground',
+      opts.isMember && 'border-primary ring-[1.5px] ring-primary ring-inset',
+      opts.isAgainst && 'bg-foreground text-background',
+      opts.isAgainst && !opts.isMember && 'border-foreground',
+    );
+  }
+
+  /** Sized by the longest line, so no name is cut. */
+  static name(): string {
+    return cn(
+      // Vietnamese stacks accents: a tighter line or less padding cuts them off.
+      'line-clamp-2 py-0.5 leading-[1.12] text-balance wrap-anywhere',
+      'text-[length:min(1.25rem,calc((var(--seat)-var(--room))/2.25),calc((31.5cqw-9px)/(var(--length)*0.53)))]',
+    );
+  }
+
+  static badge(): string {
+    return cn(
+      'absolute -top-3 grid size-5 place-items-center rounded-full',
+      'bg-foreground text-background ring-2 ring-background',
+    );
+  }
+}

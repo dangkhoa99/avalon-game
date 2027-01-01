@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
   AnimatePresence,
@@ -50,11 +50,17 @@ export const Root: React.FC<IProps> = ({ screenKey, isBack, children }) => {
   const isCalm = useReducedMotion();
   const direction = isBack ? -1 : 1;
   const variants = ScreenMotion.getVariants({ isCalm: isCalm ?? false });
+  // A screen that comes back while its last visit is still leaving must be a new one.
+  const [visit, setVisit] = useState({ screenKey, serial: 0 });
+
+  if (visit.screenKey !== screenKey) {
+    setVisit({ screenKey, serial: visit.serial + 1 });
+  }
 
   return (
     <div className="relative h-dvh overflow-hidden">
       <AnimatePresence initial={false} custom={direction}>
-        <Page key={screenKey} variants={variants} direction={direction}>
+        <Page key={`${visit.screenKey}:${visit.serial}`} variants={variants} direction={direction}>
           {children}
         </Page>
       </AnimatePresence>

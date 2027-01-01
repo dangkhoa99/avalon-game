@@ -51,7 +51,7 @@ describe('home screen', () => {
     const result = await screen.findByRole('button', { name: /Continue.*5 players, quest 1/ });
     await user.click(result);
 
-    await screen.findByRole('heading', { name: 'Put the phone on the table' });
+    await screen.findByRole('heading', { name: /^Pass the phone to/ });
   });
 
   test('nothing shows until the saved game was read, then it can be continued', async () => {

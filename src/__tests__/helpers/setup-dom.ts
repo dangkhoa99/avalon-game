@@ -25,6 +25,9 @@ await mock.module('idb-keyval', () => {
 
 MotionGlobalConfig.skipAnimations = true;
 
+// happy-dom rejects `finished` of a cancelled animation, which a browser keeps quiet about.
+Reflect.set(Element.prototype, 'animate', undefined);
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

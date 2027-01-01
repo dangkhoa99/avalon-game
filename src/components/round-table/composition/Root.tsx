@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { cn } from '@/helpers/class-name';
 import { TableDrawing } from '../common/constants';
@@ -7,16 +7,30 @@ interface IProps {
   seatCount: number;
   /** How many are done: their seats are filled and the table has turned that far. */
   turn: number;
+  /** Where to turn from when the table has just appeared. */
+  from?: number;
   className?: string;
 }
 
 const HALF = 0.5;
 
-export const Root: React.FC<IProps> = ({ seatCount, turn, className }) => {
+export const Root: React.FC<IProps> = ({ seatCount, turn, from, className }) => {
+  const [shown, setShown] = useState(from ?? turn);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setShown(turn);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [turn]);
+
   const seats = Array.from({ length: seatCount }, (_, index) => {
     return index;
   });
-  const angle = (-TableDrawing.FULL_TURN * turn) / seatCount;
+  const angle = (-TableDrawing.FULL_TURN * shown) / seatCount;
 
   return (
     <svg viewBox={TableDrawing.VIEW_BOX} aria-hidden="true" className={className}>
@@ -30,10 +44,10 @@ export const Root: React.FC<IProps> = ({ seatCount, turn, className }) => {
           {seats.map((seat) => {
             // The spokes run between the seats. The current player sits at the bottom.
             const turns = seat / seatCount + HALF + HALF / seatCount;
-            const from = TableDrawing.getPoint({ radius: TableDrawing.INNER, turns });
+            const start = TableDrawing.getPoint({ radius: TableDrawing.INNER, turns });
             const to = TableDrawing.getPoint({ radius: TableDrawing.OUTER, turns });
 
-            return <path key={seat} d={`M${from.x} ${from.y}L${to.x} ${to.y}`} />;
+            return <path key={seat} d={`M${start.x} ${start.y}L${to.x} ${to.y}`} />;
           })}
 
           <circle r={TableDrawing.INNER} />
@@ -61,7 +75,7 @@ export const Root: React.FC<IProps> = ({ seatCount, turn, className }) => {
               r={TableDrawing.SEAT}
               className={cn(
                 'stroke-input stroke-2 transition-[fill] duration-200',
-                seat < turn ? 'fill-muted-foreground' : 'fill-secondary',
+                seat < shown ? 'fill-muted-foreground' : 'fill-secondary',
               )}
             />
           );

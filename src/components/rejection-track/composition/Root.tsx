@@ -1,0 +1,45 @@
+import React from 'react';
+
+import { QuestLimits } from '@/constants';
+import { cn } from '@/helpers/class-name';
+import { TriangleAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
+export const Root: React.FC<{ count: number }> = ({ count }) => {
+  const { t } = useTranslation();
+  const isLastChance = count === QuestLimits.MAX_REJECTIONS - 1;
+
+  return (
+    <p
+      className={cn(
+        'flex min-h-5 items-center justify-center gap-2 text-sm leading-tight text-muted-foreground lining-nums tabular-nums tall:text-base',
+        isLastChance &&
+          'min-h-8 rounded-2xl bg-foreground px-2.5 text-[min(1rem,5.6cqi)] font-extrabold whitespace-nowrap text-background',
+      )}
+    >
+      {isLastChance ? (
+        <>
+          <TriangleAlert aria-hidden="true" className="size-5 flex-none" />
+
+          {t('play.rejected.last')}
+        </>
+      ) : (
+        t('play.rejected.count', { count })
+      )}
+
+      <span aria-hidden="true" className="flex gap-1.25">
+        {Array.from({ length: QuestLimits.MAX_REJECTIONS }, (_, index) => {
+          return (
+            <i
+              key={index}
+              className={cn(
+                'size-2.75 rounded-full border-2 border-current',
+                index < count && 'bg-current',
+              )}
+            />
+          );
+        })}
+      </span>
+    </p>
+  );
+};
