@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
+import { NameRules } from '@/game';
 import { NameCheck } from '@/helpers/name-check';
 import { SeatLimits, useSetupStore } from '@/stores';
 import { useReducedMotion } from 'motion/react';
@@ -21,6 +22,36 @@ export const useNameList = () => {
 
   const getInput = (opts: { id: string }) => {
     return scroller.current?.querySelector<HTMLInputElement>(`[data-seat="${opts.id}"] input`);
+  };
+
+  // The field focused on entry: leaving it untouched is no mistake of the player.
+  const autoFocused = useRef('');
+
+  useEffect(() => {
+    const entered = useSetupStore.getState().seats;
+    const isNew = entered.every((seat) => {
+      return NameRules.clean(seat) === '';
+    });
+
+    if (isNew) {
+      autoFocused.current = entered[0].id;
+      getInput(entered[0])?.focus({ preventScroll: true });
+    }
+  }, []);
+
+  const rename = (opts: { id: string; name: string }) => {
+    autoFocused.current = '';
+    useSetupStore.getState().renameSeat(opts);
+  };
+
+  const leave = (opts: { id: string }) => {
+    if (autoFocused.current === opts.id) {
+      autoFocused.current = '';
+
+      return;
+    }
+
+    useSetupStore.getState().touchSeat(opts);
   };
 
   const canAdd = seats.length < SeatLimits.MAX;
@@ -123,5 +154,7 @@ export const useNameList = () => {
     add,
     undo,
     handleKeyDown,
+    rename,
+    leave,
   };
 };

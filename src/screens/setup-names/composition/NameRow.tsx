@@ -50,12 +50,14 @@ export const NameRow: React.FC<IProps> = (props) => {
           value={seat.name}
           autoComplete="off"
           spellCheck={false}
+          placeholder={t('setup.names.placeholder')}
           enterKeyHint="next"
           aria-label={t('setup.names.input', { n: index + 1 })}
           aria-invalid={problem ? true : undefined}
           aria-describedby={errorId}
           className={cn(
             'size-full min-w-0 bg-transparent px-2 text-[min(1.125rem,6cqw)] font-bold text-ellipsis outline-none focus-visible:outline-none',
+            'placeholder:font-normal placeholder:text-muted-foreground',
             hasCounter && 'pr-14',
           )}
           onChange={(event) => {

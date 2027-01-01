@@ -65,6 +65,7 @@
   "setup.names.modeSeats": "Chỗ ngồi",
   "setup.names.mode": "Việc đang làm",
   "setup.names.input": "Tên người số {{n}}",
+  "setup.names.placeholder": "Nhập tên",
   "setup.names.remove": "Xóa {{name}}",
   "setup.names.add": "Thêm",
   "setup.names.drag": "Kéo {{name}} đến chỗ khác",

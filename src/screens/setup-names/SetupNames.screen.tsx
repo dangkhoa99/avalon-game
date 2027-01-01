@@ -26,7 +26,7 @@ export const SetupNamesScreen: React.FC = () => {
   const [mode, setMode] = useState(NAMES);
   const list = useNameList();
   const hasMore = useMoreBelow({ target: list.scroller });
-  const { renameSeat, touchSeat, removeSeat } = useSetupStore.getState();
+  const { removeSeat } = useSetupStore.getState();
 
   return (
     <ScreenFrame
@@ -99,8 +99,8 @@ export const SetupNamesScreen: React.FC = () => {
                         index={index}
                         problem={NameCheck.getProblem({ seats: list.seats, index })}
                         canRemove={list.canRemove}
-                        onRename={renameSeat}
-                        onLeave={touchSeat}
+                        onRename={list.rename}
+                        onLeave={list.leave}
                         onRemove={removeSeat}
                         onKeyDown={list.handleKeyDown}
                       />

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { useSetupStore } from '@/stores';
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, test } from 'bun:test';
@@ -192,5 +193,68 @@ describe('names', () => {
       return seat.name;
     });
     expect(order).toEqual(['An', 'Chi', 'Bình', 'Em', 'Dũng']);
+  });
+});
+
+describe('entering with no names', () => {
+  const focused = () => {
+    return document.activeElement;
+  };
+
+  test('the first name takes the focus', () => {
+    openApp({ path: '/setup' });
+
+    expect(focused()).toBe(getName(1));
+  });
+
+  test('names already there take no focus', () => {
+    seatNames({ count: 5 });
+    openApp({ path: '/setup' });
+
+    expect(focused()).toBe(document.body);
+  });
+
+  test('switching tabs does not focus again', async () => {
+    const { user } = openApp({ path: '/setup' });
+    await user.click(getButton('Seats'));
+
+    await user.click(getButton('Names'));
+
+    expect(focused()).not.toBe(getName(1));
+  });
+
+  test.each(['Seats', 'Add a player'])(
+    'leaving the untouched first field for "%s" is no error',
+    async (name) => {
+      const { user } = openApp({ path: '/setup' });
+
+      await user.click(getName(2));
+      await user.click(getButton(name));
+
+      // Only the first: the second was tapped by the player, and today's rules hold for it.
+      const [first] = useSetupStore.getState().seats;
+      expect(first.isTouched).toBe(false);
+    },
+  );
+
+  test('the error still comes after typing and clearing', async () => {
+    const { user } = openApp({ path: '/setup' });
+
+    await user.keyboard('a');
+    await user.clear(getName(1));
+    await user.tab();
+
+    expect(getName(1).getAttribute('aria-invalid')).toBe('true');
+    expect(screen.getByText('Name missing')).toBeDefined();
+  });
+
+  test.each([
+    ['en', 'Enter name'],
+    ['vi', 'Nhập tên'],
+  ])('%s: an empty row says what it is for', async (language, text) => {
+    await i18n.changeLanguage(language);
+    openApp({ path: '/setup' });
+
+    expect(screen.getAllByPlaceholderText(text)).toHaveLength(5);
   });
 });
