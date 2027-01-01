@@ -8,7 +8,7 @@ import { AppRoutes, Phases } from '@/constants';
 import { useGo } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
-import { Emblem } from './composition/Emblem';
+import { Logo } from './composition/Logo';
 
 export const HomeScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -85,7 +85,7 @@ export const HomeScreen: React.FC = () => {
       }
     >
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1 text-center">
-        <Emblem />
+        <Logo />
 
         <h1 className="font-heading text-[min(3.75rem,20cqw)] leading-tight font-extrabold">
           {t('app.title')}
