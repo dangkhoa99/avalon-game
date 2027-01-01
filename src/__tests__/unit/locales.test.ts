@@ -11,9 +11,9 @@ describe('locale files', () => {
     ['en', en],
     ['vi', vi],
   ])('%s has a text for every key', (_language, texts) => {
-    const missing = Object.entries(texts).filter(
-      ([, text]) => typeof text !== 'string' || text.trim() === '',
-    );
+    const missing = Object.entries(texts).filter(([, text]) => {
+      return typeof text !== 'string' || text.trim() === '';
+    });
 
     expect(missing).toEqual([]);
   });

@@ -6,9 +6,10 @@ Read the files in `rules/` before changing code. Each file is one rule, with the
 
 | File                                             | Rule                                                                        |
 | ------------------------------------------------ | --------------------------------------------------------------------------- |
-| [rules/code-style.md](rules/code-style.md)       | React.FC components, imports, early return, comments, cn(), no magic values |
-| [rules/components.md](rules/components.md)       | Split components into clear files for easy debugging and reuse              |
-| [rules/structure.md](rules/structure.md)         | const/, hooks/, helpers/ folders and what goes where                        |
+| [rules/code-style.md](rules/code-style.md)       | Functions, classes, values, types, errors, async, comments                  |
+| [rules/components.md](rules/components.md)       | One folder per component, screens, class strings, one job each              |
+| [rules/structure.md](rules/structure.md)         | What goes in which folder, file names, import direction                     |
+| [rules/ui.md](rules/ui.md)                       | Same look, flat DOM, nothing jumps, touch size, motion                      |
 | [rules/css-variables.md](rules/css-variables.md) | Colors, shadows, radii… are CSS variables, never hard-coded in `className`  |
 | [rules/i18n.md](rules/i18n.md)                   | Locale files are flat `a.b.c` keys, no nested objects                       |
 | [rules/testing.md](rules/testing.md)             | Test first, unit and DOM tests, what this game must always test             |

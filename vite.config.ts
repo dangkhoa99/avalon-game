@@ -15,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: 'Avalon',
         short_name: 'Avalon',
-        description: 'A social deduction party game for 5–10 players.',
+        description: 'A social deduction party game for 5-10 players.',
         lang: 'en',
         start_url: '/',
         scope: '/',

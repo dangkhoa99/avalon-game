@@ -1,20 +1,18 @@
 import React from 'react';
 
-import { ROUTES } from '@/const/routes';
-import { useTheme } from '@/hooks/useTheme';
-import { HomePage } from '@/pages/HomePage';
+import { AppRoutes } from '@/constants';
+import { useTheme } from '@/hooks';
+import { HomeScreen } from '@/screens/home';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-const App: React.FC = () => {
+export const App: React.FC = () => {
   useTheme();
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={AppRoutes.HOME} element={<HomeScreen />} />
       </Routes>
     </BrowserRouter>
   );
 };
-
-export default App;

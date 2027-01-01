@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { findProblems, readScopes } from '../../../scripts/commit-message';
+import { CommitMessage } from '../../../scripts/commit-message';
 
 const scopes = new Set(['game', 'play']);
 
@@ -11,7 +11,7 @@ describe('commit message check', () => {
     'Revert "feat(game): reject the team on a tied vote"',
     'fix(play): hide the role\n# Co-Authored-By: a comment git strips',
   ])('accepts %j', (message) => {
-    expect(findProblems(message, scopes)).toEqual([]);
+    expect(CommitMessage.findProblems({ message, scopes })).toEqual([]);
   });
 
   test.each([
@@ -26,7 +26,7 @@ describe('commit message check', () => {
     ['feat(game): add votes\n\n🤖 Generated with a tool', 'signature'],
     ["Merge branch 'develop'\n\nCo-authored-by: Someone <a@b.c>", 'signature'],
   ])('refuses %j', (message, problem) => {
-    const problems = findProblems(message, scopes);
+    const problems = CommitMessage.findProblems({ message, scopes });
 
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain(problem);
@@ -36,6 +36,6 @@ describe('commit message check', () => {
     const rule =
       '| `type` | `feat` |\n\n## Scopes\n\n| `game`, `play` | `src/game/`, `other` |\n\n## Next\n\n| `no` |';
 
-    expect([...readScopes(rule)]).toEqual(['game', 'play']);
+    expect([...CommitMessage.readScopes({ rule })]).toEqual(['game', 'play']);
   });
 });

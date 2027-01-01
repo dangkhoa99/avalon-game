@@ -1,6 +1,6 @@
 # Avalon
 
-A social deduction party game for 5–10 players (English and Vietnamese) that runs in the browser and installs as a PWA. Built with Bun, React 19, TypeScript, Vite and Tailwind CSS.
+A social deduction party game for 5-10 players (English and Vietnamese) that runs in the browser and installs as a PWA. Built with Bun, React 19, TypeScript, Vite and Tailwind CSS.
 
 Code rules: [agent/](./agent/README.md).
 

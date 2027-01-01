@@ -56,6 +56,7 @@
     "@types/bun": "^1.5.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@venizia/dev-configs": "0.5.2-1",
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",

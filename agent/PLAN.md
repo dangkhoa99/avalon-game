@@ -105,7 +105,7 @@ Kiểm tra khi chỉnh tay:
 
 ## 3. Engine
 
-Reducer thuần TypeScript trong `src/game/`, không import React, cùng kiểu với undercover: `reduce(state, action, rng)`, hành động sai pha thì ném lỗi.
+Reducer thuần TypeScript trong `src/game/`, không import React, cùng kiểu với undercover: `GameEngine.reduce({ state, action, rng })`, hành động sai pha thì ném `ApplicationError`.
 
 ```mermaid
 stateDiagram-v2
@@ -127,7 +127,7 @@ stateDiagram-v2
 
 - **State:** người chơi theo thứ tự ngồi, vai, chỉ số đội trưởng, lịch sử nhiệm vụ (mỗi đề xuất gồm đội trưởng, đội, phiếu từng người; lá đã nộp), người giữ và người từng giữ Tiên nữ, phe thắng kèm lý do.
 - **Giá trị suy ra** (nhiệm vụ hiện tại, số lần bác bỏ, tỷ số) tính từ lịch sử, không lưu riêng.
-- **`visibleTo(state, playerId)`:** hàm thuần duy nhất quyết định ai thấy gì. UI không tự suy vai.
+- **`PlayerKnowledge.resolve({ state, playerId })`:** nơi duy nhất quyết định ai thấy gì. UI không tự suy vai.
 - **Ngẫu nhiên:** mọi chỗ xáo đều nhận `rng` để test lặp lại được.
 
 ## 4. Kế hoạch triển khai
@@ -137,7 +137,7 @@ Mọi phase viết test trước, theo [rules/testing.md](rules/testing.md): lu�
 | Phase | Nội dung                                                                                                          | Kiểm chứng                                                                                                                                                   |
 | ----- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0 ✅  | Khung project, i18n, theme, PWA, test                                                                               | Đã xong                                                                                                                                                      |
-| 1     | **Engine:** bảng số người, chia vai, `visibleTo`, reducer đủ các pha, gồm cả Tiên nữ hồ                            | Test `visibleTo` cho từng vai; hòa phiếu; bác bỏ lần 5; NV 4 với 1 và 2 lá Thất bại ở 6 và 7 người; ám sát đúng/sai; mô phỏng ván ngẫu nhiên 5–10 người luôn kết thúc |
+| 1     | **Engine:** bảng số người, chia vai, `PlayerKnowledge`, reducer đủ các pha, gồm cả Tiên nữ hồ                            | Test `PlayerKnowledge` cho từng vai; hòa phiếu; bác bỏ lần 5; NV 4 với 1 và 2 lá Thất bại ở 6 và 7 người; ám sát đúng/sai; mô phỏng ván ngẫu nhiên 5-10 người luôn kết thúc |
 | 2     | **UI chơi được trọn ván:** `/setup` (tên, chỗ ngồi, vai), `/play` (mọi màn ở mục 2), lưu và tiếp tục ván           | Chơi hết ván 5 và 7 người trên viewport điện thoại; tải lại ở từng pha không lộ bí mật và không mất ván                                                      |
 | 3     | Bảng lịch sử đội và phiếu, màn tổng kết lộ vai, chơi lại cùng nhóm                                                | Lịch sử không lộ lá của ai khi ván chưa xong                                                                                                                 |
 | 4     | Trang `/rules` và `/settings`, đồng hồ thảo luận, âm thanh, hoạt ảnh, a11y                                         | Tắt mạng vẫn mở và chơi được; đủ EN/VI                                                                                                                       |

@@ -1,6 +1,6 @@
 # Commit messages and PR titles
 
-Adapted from the BANA git workflow. The same format applies to both, in English:
+The same format applies to both, in English:
 
 ```
 <type>(<scope>): <description>
@@ -22,7 +22,7 @@ The git hook `.githooks/commit-msg` refuses a message that breaks the format, us
 | `game`                                       | Engine and its constants: `src/game/`, roles, phases                  |
 | `home`, `setup`, `play`, `rules`, `settings` | One page with its own components                                      |
 | `ui`                                         | Components, hooks and styles shared by several pages, theme included  |
-| `store`                                      | `src/store/`, saving and restoring a game                             |
+| `store`                                      | `src/stores/`, saving and restoring a game                             |
 | `i18n`                                       | Language setup, or text changes only                                  |
 | `pwa`                                        | Manifest, icons, service worker, offline                              |
 | `design`                                     | `agent/DESIGN.md`, `agent/design/`                                    |
