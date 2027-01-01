@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { ScreenTransition } from '@/components/screen-transition';
 import { AppRoutes } from '@/constants';
-import { useTheme } from '@/hooks';
+import { GameHistory } from '@/helpers/game-history';
+import { useLeftGame, useTheme } from '@/hooks';
 import { HomeScreen } from '@/screens/home';
 import { PlayScreen } from '@/screens/play';
 import { RulesScreen } from '@/screens/rules';
@@ -26,9 +27,15 @@ const Screens: React.FC = () => {
     return state.isHydrated;
   });
 
+  const isStray = useLeftGame();
+
   // Nothing may show "no saved game" before it was read.
   if (!isHydrated) {
     return null;
+  }
+
+  if (isStray) {
+    return <Navigate to={AppRoutes.HOME} replace />;
   }
 
   return (
@@ -52,6 +59,8 @@ const Screens: React.FC = () => {
 
 export const App: React.FC = () => {
   useTheme();
+  // Before the router reads the history.
+  useState(GameHistory.ensureHomeBelow);
 
   return (
     <MotionConfig reducedMotion="user">

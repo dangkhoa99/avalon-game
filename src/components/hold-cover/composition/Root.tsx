@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { FreshButton } from '@/components/action-button';
 import { RoundTable } from '@/components/round-table';
@@ -11,6 +11,8 @@ import { CoverHeading } from './Heading';
 
 interface IProps {
   name: string;
+  /** Whose secret this is: a hold never carries over to another one. */
+  secretId: string;
   seatCount: number;
   /** How many of this round are done. */
   turn: number;
@@ -23,14 +25,8 @@ interface IProps {
 export const Root: React.FC<IProps> = (props) => {
   const { t } = useTranslation();
   const isPresent = useIsPresent();
-  const [lookedBy, setLookedBy] = useState('');
-  const { isHeld, hasCovered, handlers } = useHold({
-    onOpen: () => {
-      setLookedBy(props.name);
-    },
-  });
+  const { isHeld, hasCovered, hasLooked, handlers } = useHold({ secretId: props.secretId });
   const isShown = isHeld && isPresent;
-  const hasLooked = lookedBy === props.name;
 
   return (
     <ScreenFrame

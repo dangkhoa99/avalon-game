@@ -7,10 +7,12 @@ import { useTranslation } from 'react-i18next';
 interface IProps {
   title: string;
   onBack?: () => void;
+  /** Instead of the back arrow. */
+  left?: React.ReactNode;
   right?: React.ReactNode;
 }
 
-export const Root: React.FC<IProps> = ({ title, onBack, right }) => {
+export const Root: React.FC<IProps> = ({ title, onBack, left, right }) => {
   const { t } = useTranslation();
 
   return (
@@ -20,7 +22,7 @@ export const Root: React.FC<IProps> = ({ title, onBack, right }) => {
           <ArrowLeft aria-hidden="true" />
         </IconButton>
       ) : (
-        <span className="size-11 flex-none" />
+        (left ?? <span className="size-11 flex-none" />)
       )}
 
       <h1 className="min-w-0 flex-1 text-center font-heading text-[min(1.5rem,9.4cqi)] leading-tight font-bold text-balance tall:text-[min(1.75rem,9.4cqi)]">

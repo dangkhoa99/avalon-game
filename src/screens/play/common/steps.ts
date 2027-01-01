@@ -10,6 +10,12 @@ export class Steps extends ConstClass {
   static readonly COUNTING = 'COUNTING';
 
   static readonly TURNING = 'TURNING';
+
+  /** The Lady was handed over: the phone goes back to the table. */
+  static readonly LADY_PASSED = 'LADY_PASSED';
+
+  /** The Assassin's choice is being answered. */
+  static readonly STRIKE = 'STRIKE';
 }
 
 export type TStep = TConstValue<typeof Steps>;

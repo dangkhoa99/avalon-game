@@ -1,3 +1,4 @@
+import { type TWinReason, WinReasons } from './game';
 import { Roles, type TRole } from './roles';
 import { Sides, type TSide } from './sides';
 
@@ -45,5 +46,14 @@ export class SideKeys {
   static readonly WIN_RULE: Record<TSide, string> = {
     [Sides.GOOD]: 'rules.win.good',
     [Sides.EVIL]: 'rules.win.evil',
+  };
+}
+
+export class WinReasonKeys {
+  static readonly REASON: Record<TWinReason, string> = {
+    [WinReasons.FIVE_REJECTIONS]: 'play.end.reason.fiveRejections',
+    [WinReasons.THREE_FAILED_QUESTS]: 'play.end.reason.threeFailedQuests',
+    [WinReasons.MERLIN_ASSASSINATED]: 'play.end.reason.merlinAssassinated',
+    [WinReasons.MERLIN_SURVIVED]: 'play.end.reason.merlinSurvived',
   };
 }

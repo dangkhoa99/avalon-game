@@ -13,21 +13,24 @@ const isHoldKey = (key: string): boolean => {
  * Held while a finger or a key is on the button. Anything else covers at once: covering by
  * mistake is harmless, showing by mistake is not.
  */
-export const useHold = (opts: { onOpen: () => void }) => {
-  const [isHeld, setIsHeld] = useState(false);
+export const useHold = (opts: { secretId: string }) => {
+  // The secret a hold opened: when the screen moves to another one, it is closed at once.
+  const [heldId, setHeldId] = useState('');
+  const [lookedId, setLookedId] = useState('');
+  const isHeld = heldId === opts.secretId;
   /** Set from the first release, for the empty panel that fades away. */
   const [hasCovered, setHasCovered] = useState(false);
 
   const open = () => {
-    setIsHeld(true);
-    opts.onOpen();
+    setHeldId(opts.secretId);
+    setLookedId(opts.secretId);
   };
 
   // The secret leaves the DOM inside the event handler itself.
   const cover = () => {
     if (isHeld) {
       flushSync(() => {
-        setIsHeld(false);
+        setHeldId('');
         setHasCovered(true);
       });
     }
@@ -36,7 +39,7 @@ export const useHold = (opts: { onOpen: () => void }) => {
   useEffect(() => {
     const handleLeave = () => {
       flushSync(() => {
-        setIsHeld(false);
+        setHeldId('');
       });
     };
 
@@ -92,5 +95,5 @@ export const useHold = (opts: { onOpen: () => void }) => {
     },
   };
 
-  return { isHeld, hasCovered, handlers };
+  return { isHeld, hasCovered, hasLooked: lookedId === opts.secretId, handlers };
 };

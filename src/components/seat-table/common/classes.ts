@@ -1,7 +1,22 @@
 import { cn } from '@/helpers/class-name';
+import { SeatMarks, type TSeatMark } from './types';
 
 export class SeatClasses {
-  static root(opts: { isPicked?: boolean; isMember?: boolean; isAgainst?: boolean }): string {
+  private static readonly MARKS: Record<TSeatMark, string> = {
+    [SeatMarks.OTHER]: 'border-muted text-muted-foreground',
+    [SeatMarks.NAMED]:
+      'animate-[beat_600ms_ease-in-out_300ms_2] border-primary bg-primary text-primary-foreground motion-reduce:animate-none',
+    [SeatMarks.HIT]: 'border-foreground bg-foreground text-background',
+    [SeatMarks.MISS]: 'border-dashed border-foreground bg-transparent text-foreground',
+  };
+
+  static root(opts: {
+    isPicked?: boolean;
+    isMember?: boolean;
+    isAgainst?: boolean;
+    isRefused?: boolean;
+    mark?: TSeatMark;
+  }): string {
     return cn(
       'relative flex size-full flex-col items-center justify-center rounded-[14px] border-[1.5px] border-input bg-secondary px-0.75 text-center leading-none font-bold text-secondary-foreground',
       'transition-[transform,background-color,color,border-color] duration-150',
@@ -9,6 +24,8 @@ export class SeatClasses {
       opts.isMember && 'border-primary ring-[1.5px] ring-primary ring-inset',
       opts.isAgainst && 'bg-foreground text-background',
       opts.isAgainst && !opts.isMember && 'border-foreground',
+      opts.isRefused && 'border-dashed bg-background text-muted-foreground',
+      opts.mark && this.MARKS[opts.mark],
     );
   }
 

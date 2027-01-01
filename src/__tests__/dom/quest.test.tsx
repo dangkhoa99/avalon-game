@@ -267,7 +267,7 @@ describe('quest result', () => {
   });
 
   test('a result that ends the quests leads to the table, with no role shown', () => {
-    openGame({ state: inResult({ count: 5, earlier: [1, 1], fails: 1 }) });
+    openGame({ state: inResult({ count: 5, earlier: [0, 0], fails: 0 }) });
     press('Turn the cards');
 
     for (const step of FLIP) {
@@ -276,8 +276,8 @@ describe('quest result', () => {
 
     press('Continue');
 
-    const heading = screen.getByRole('heading', { name: 'Put the phone on the table' });
+    const heading = screen.getByRole('heading', { name: 'Assassination' });
     // The public result is still sliding away; only the screen that stays is read.
-    expect(heading.closest('main')?.textContent).not.toMatch(SECRET_WORDS);
+    expect(heading.closest('main')?.textContent).not.toMatch(/Percival|Servant|Morgana|Mordred/);
   });
 });

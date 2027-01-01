@@ -6,16 +6,18 @@ import { type Phases, QuestLimits } from '@/constants';
 import { QuestRules, type TStateIn } from '@/game';
 import { useTranslation } from 'react-i18next';
 import { TableView } from '../common/table';
-import { Board } from './Board';
+import { Board, type IMenu } from './Board';
 
 interface IProps {
   game: TStateIn<typeof Phases.TEAM>;
   picked: readonly string[];
   onPick: (picked: string[]) => void;
   onVote: () => void;
+  onReview: () => void;
+  menu: IMenu;
 }
 
-export const Team: React.FC<IProps> = ({ game, picked, onPick, onVote }) => {
+export const Team: React.FC<IProps> = ({ game, picked, onPick, onVote, onReview, menu }) => {
   const { t } = useTranslation();
   const [isFull, setIsFull] = useState(false);
   const size = QuestRules.getTeamSize({ state: game });
@@ -46,10 +48,17 @@ export const Team: React.FC<IProps> = ({ game, picked, onPick, onVote }) => {
       game={game}
       title={t('play.team.title', { count: size })}
       lead={{ label: t('play.team.leader'), name: TableView.getLeaderName({ state: game }) }}
+      menu={menu}
       actions={
-        <FreshButton className="flex-1" disabled={missing > 0} onPress={onVote}>
-          {missing > 0 ? t('play.team.missing', { count: missing }) : t('play.team.vote')}
-        </FreshButton>
+        <>
+          <FreshButton variant="outline" onPress={onReview}>
+            {t('play.team.reviewRole')}
+          </FreshButton>
+
+          <FreshButton className="flex-1" disabled={missing > 0} onPress={onVote}>
+            {missing > 0 ? t('play.team.missing', { count: missing }) : t('play.team.vote')}
+          </FreshButton>
+        </>
       }
     >
       <SeatTable

@@ -71,6 +71,7 @@
   "setup.names.up": "Move {{name}} up",
   "setup.names.down": "Move {{name}} down",
   "setup.names.count": "{{count}}/10 players",
+  "setup.names.needsFix": "A name needs fixing",
   "setup.names.countMin": "{{count}}/10 players, 5 at least",
   "setup.names.next": "Choose roles",
   "setup.errors.nameEmpty": "Name missing",

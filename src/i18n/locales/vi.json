@@ -71,6 +71,7 @@
   "setup.names.up": "Đưa {{name}} lên trước",
   "setup.names.down": "Đưa {{name}} xuống sau",
   "setup.names.count": "{{count}}/10 người",
+  "setup.names.needsFix": "Có tên cần sửa",
   "setup.names.countMin": "{{count}}/10 người, ít nhất 5",
   "setup.names.next": "Chọn vai",
   "setup.errors.nameEmpty": "Chưa có tên",

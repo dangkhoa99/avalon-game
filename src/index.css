@@ -185,3 +185,31 @@ html[data-swapping-theme='dark']::view-transition-new(root) {
     transform: scale(1.25);
   }
 }
+@keyframes stone {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+@keyframes logo-seat {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.06);
+  }
+}

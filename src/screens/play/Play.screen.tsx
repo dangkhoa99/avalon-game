@@ -3,17 +3,22 @@ import React, { useState } from 'react';
 import { ScreenTransition } from '@/components/screen-transition';
 import { TablePrompt } from '@/components/table-prompt';
 import { ActionTypes, AppRoutes, Phases } from '@/constants';
-import { type TGameState } from '@/game';
+import { LadyRules, type TGameState } from '@/game';
 import { useGo } from '@/hooks';
 import { useGameStore } from '@/stores';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router-dom';
 import { Steps, type TStep } from './common/steps';
 import { TableView } from './common/table';
+import { Assassination, Strike } from './composition/Assassination';
 import { Countdown } from './composition/Countdown';
+import { End } from './composition/End';
+import { History } from './composition/History';
+import { LadyCover, LadyPick } from './composition/Lady';
 import { Quest } from './composition/Quest';
 import { Result } from './composition/Result';
 import { Reveal } from './composition/Reveal';
+import { Review } from './composition/Review';
 import { Team } from './composition/Team';
 import { Vote } from './composition/Vote';
 
@@ -23,8 +28,22 @@ const Play: React.FC<{ game: TGameState }> = ({ game }) => {
   const [step, setStep] = useState<TStep>(Steps.SAVED);
   const [picked, setPicked] = useState<string[]>([]);
 
+  const [isHistory, setIsHistory] = useState(false);
+  const [isReviewing, setIsReviewing] = useState(false);
+
   const showSaved = () => {
     setStep(Steps.SAVED);
+  };
+
+  const goHome = () => {
+    go({ to: AppRoutes.HOME, options: { replace: true } });
+  };
+
+  const menu = {
+    onLeave: goHome,
+    onHistory: () => {
+      setIsHistory(true);
+    },
   };
 
   // In seat order, so the order of the taps tells nothing.
@@ -33,6 +52,34 @@ const Play: React.FC<{ game: TGameState }> = ({ game }) => {
   });
 
   const renderStep = (): { key: string; node: React.ReactNode } => {
+    if (isHistory) {
+      return {
+        key: 'history',
+        node: (
+          <History
+            game={game}
+            onBack={() => {
+              setIsHistory(false);
+            }}
+          />
+        ),
+      };
+    }
+
+    if (isReviewing) {
+      return {
+        key: 'review',
+        node: (
+          <Review
+            game={game}
+            onClose={() => {
+              setIsReviewing(false);
+            }}
+          />
+        ),
+      };
+    }
+
     if (step === Steps.COUNTING) {
       const isFirst = game.phase === Phases.TEAM;
 
@@ -90,6 +137,29 @@ const Play: React.FC<{ game: TGameState }> = ({ game }) => {
       };
     }
 
+    if (game.phase === Phases.TEAM && step === Steps.LADY_PASSED) {
+      const holderId = LadyRules.getHolderId({ state: game }) ?? '';
+
+      return {
+        key: 'lady-passed',
+        node: (
+          <TablePrompt
+            seatCount={game.players.length}
+            text={
+              <>
+                {t('play.lady.nowHeld')}{' '}
+                <b className="text-foreground">
+                  {TableView.getName({ state: game, playerId: holderId })}
+                </b>
+              </>
+            }
+            actionLabel={t('common.continue')}
+            onAction={showSaved}
+          />
+        ),
+      };
+    }
+
     if (game.phase === Phases.TEAM) {
       return {
         key: 'team',
@@ -101,6 +171,10 @@ const Play: React.FC<{ game: TGameState }> = ({ game }) => {
             onVote={() => {
               setStep(Steps.COUNTING);
             }}
+            onReview={() => {
+              setIsReviewing(true);
+            }}
+            menu={menu}
           />
         ),
       };
@@ -148,15 +222,53 @@ const Play: React.FC<{ game: TGameState }> = ({ game }) => {
       };
     }
 
-    // The Lady, the assassination and the end come next.
+    if (game.phase === Phases.LADY) {
+      return { key: 'lady', node: <LadyPick game={game} menu={menu} /> };
+    }
+
+    if (game.phase === Phases.LADY_RESULT) {
+      return {
+        key: 'lady-cover',
+        node: (
+          <LadyCover
+            game={game}
+            onPassed={() => {
+              setStep(Steps.LADY_PASSED);
+            }}
+          />
+        ),
+      };
+    }
+
+    if (game.phase === Phases.ASSASSINATION) {
+      return {
+        key: 'assassination',
+        node: (
+          <Assassination
+            game={game}
+            menu={menu}
+            onStrike={() => {
+              setStep(Steps.STRIKE);
+            }}
+          />
+        ),
+      };
+    }
+
+    if (step === Steps.STRIKE) {
+      return { key: 'strike', node: <Strike game={game} onDone={showSaved} /> };
+    }
+
     return {
-      key: 'later',
+      key: 'end',
       node: (
-        <TablePrompt
-          seatCount={game.players.length}
-          actionLabel={t('play.end.home')}
-          onAction={() => {
-            go({ to: AppRoutes.HOME });
+        <End
+          game={game}
+          onHome={goHome}
+          onHistory={menu.onHistory}
+          onAgain={() => {
+            setPicked([]);
+            showSaved();
           }}
         />
       ),

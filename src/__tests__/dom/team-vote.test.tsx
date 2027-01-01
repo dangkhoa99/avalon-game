@@ -159,7 +159,7 @@ describe('vote', () => {
     press('See the result');
 
     expect(getGame().phase).toBe(Phases.FINISHED);
-    expect(screen.getByRole('heading', { name: 'Put the phone on the table' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Evil wins' })).toBeDefined();
   });
 
   test('a reload during the vote opens the marking with everyone approving', () => {

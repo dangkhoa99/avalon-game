@@ -6,23 +6,35 @@ import { RejectionTrack } from '@/components/rejection-track';
 import { ScreenFrame } from '@/components/screen-frame';
 import { QuestRules, type TGameState } from '@/game';
 import { TableView } from '../common/table';
+import { MenuHeader } from './MenuHeader';
+
+export interface IMenu {
+  onLeave: () => void;
+  onHistory: () => void;
+}
 
 interface IProps {
   game: TGameState;
   title: string;
   /** "Leader: name" and the like. */
   lead: { label: string; name: string };
-  actions: React.ReactNode;
+  actions?: React.ReactNode;
+  /** The public screens between quests can be left and can open the history. */
+  menu?: IMenu;
+  /** Rejections matter only while a team is being chosen. */
+  hasRejections?: boolean;
   children: React.ReactNode;
 }
 
 /** The public screens around the table: title, quests, leader, rejections, then the seats. */
-export const Board: React.FC<IProps> = ({ game, title, lead, actions, children }) => {
+export const Board: React.FC<IProps> = (props) => {
+  const { game, title, lead, actions, menu, hasRejections = true, children } = props;
+
   return (
     <ScreenFrame
       top={
         <>
-          <AppHeader title={title} />
+          {menu ? <MenuHeader title={title} menu={menu} /> : <AppHeader title={title} />}
 
           <QuestTrack {...TableView.getTrack({ state: game })} />
 
@@ -30,10 +42,12 @@ export const Board: React.FC<IProps> = ({ game, title, lead, actions, children }
             {lead.label} <b className="text-foreground">{lead.name}</b>
           </p>
 
-          <RejectionTrack count={QuestRules.getRejectedCount({ state: game })} />
+          {hasRejections ? (
+            <RejectionTrack count={QuestRules.getRejectedCount({ state: game })} />
+          ) : null}
         </>
       }
-      actions={<div className="flex gap-2">{actions}</div>}
+      actions={actions ? <div className="flex gap-2">{actions}</div> : undefined}
     >
       {children}
     </ScreenFrame>

@@ -33,6 +33,7 @@ export const Reveal: React.FC<IProps> = ({ game, onDone }) => {
   return (
     <HoldCover
       name={current.name}
+      secretId={current.id}
       seatCount={game.players.length}
       turn={game.confirmedIds.length}
       renderSecret={() => {

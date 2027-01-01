@@ -5,6 +5,7 @@ import { Crown, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SeatClasses } from '../common/classes';
 import { SeatPlaces } from '../common/geometry';
+import { type TSeatMark } from '../common/types';
 
 interface IProps {
   name: string;
@@ -14,6 +15,9 @@ interface IProps {
   isPicked?: boolean;
   isMember?: boolean;
   isAgainst?: boolean;
+  /** A line under the name, and the seat cannot be chosen; a tap still says why. */
+  refusal?: string;
+  mark?: TSeatMark;
   /** A button when set. */
   onPress?: () => void;
 }
@@ -27,14 +31,23 @@ export const Seat: React.FC<IProps> = (props) => {
   const content = (
     <>
       <span
-        className={cn(SeatClasses.name(), hasBadge && 'mt-2')}
+        className={cn(
+          SeatClasses.name(),
+          hasBadge && 'mt-2',
+          props.refusal && 'line-clamp-1 whitespace-nowrap',
+        )}
         style={{
-          '--length': SeatPlaces.getLineLength({ name }),
+          // Above a note the whole name stays on one line.
+          '--length': props.refusal ? name.length : SeatPlaces.getLineLength({ name }),
           '--room': hasBadge ? '12px' : '8px',
         }}
       >
         {name}
       </span>
+
+      {props.refusal ? (
+        <small className="text-[min(0.75rem,4cqw)] font-medium">{props.refusal}</small>
+      ) : null}
 
       {isLeader ? (
         <span aria-hidden="true" className={cn(SeatClasses.badge(), '-left-0.75')}>
@@ -64,15 +77,19 @@ export const Seat: React.FC<IProps> = (props) => {
   );
 
   if (!onPress) {
-    return <div className={SeatClasses.root(props)}>{content}</div>;
+    return <div className={SeatClasses.root({ ...props, isRefused: false })}>{content}</div>;
   }
 
   return (
     <button
       type="button"
-      aria-pressed={props.isPicked ?? props.isAgainst ?? false}
+      aria-pressed={props.refusal ? undefined : (props.isPicked ?? props.isAgainst ?? false)}
+      aria-disabled={props.refusal ? true : undefined}
       onClick={onPress}
-      className={cn(SeatClasses.root(props), 'active:scale-97 motion-reduce:active:scale-100')}
+      className={cn(
+        SeatClasses.root({ ...props, isRefused: Boolean(props.refusal) }),
+        'active:scale-97 motion-reduce:active:scale-100',
+      )}
     >
       {content}
     </button>
