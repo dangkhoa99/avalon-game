@@ -10,7 +10,7 @@ Màn hình là mặt bàn nhìn từ trên xuống. Tên nằm đúng chỗ ng�
 
 1. **Một việc, một màn, một nút chính.** Nút chính luôn nằm dưới cùng và luôn nhìn thấy. Nếu danh sách dài thì chỉ danh sách cuộn, mép dưới mờ dần để báo còn nữa.
 2. **Trả lời ngay ba câu hỏi:** đang làm gì (tiêu đề), ai cầm máy (tên cỡ 60 px ở màn che), đội trưởng là ai (tên và vương miện ở ghế).
-3. **Bí mật thì nhỏ và đều.** Chữ công khai to, chữ bí mật cỡ 14-20 px. Vai nào cũng cùng bố cục, cùng số dòng, cùng nền. Không biểu tượng vai, không màu phe.
+3. **Bí mật thì nhỏ và đều.** Chữ công khai to, chữ bí mật cỡ 14-20 px. Vai nào cũng cùng bố cục, cùng số dòng, cùng nền. Không biểu tượng vai, không màu phe; phe chỉ ghi trong một nhãn trung tính.
 4. **Sai thì sửa được.** Chạm lại để bỏ chọn, "Sửa phiếu" sau khi có kết quả, "Dừng, sửa đội" khi đang đếm, "Hoàn tác" sau khi xóa tên. Việc không lấy lại được thì hỏi trước, riêng lá bài thì phải giữ nửa giây.
 5. **Không gì nhảy chỗ.** Chọn chỉ đổi màu hoặc vòng viền. Dòng nhắc có sẵn chỗ.
 
@@ -62,7 +62,7 @@ Tương phản của các cặp đang dùng (chữ cần ít nhất 4,5):
 
 `--input` là viền của vật bấm được nên cần ít nhất 3. `--border` chỉ để trang trí.
 
-- `--side-good` và `--side-evil` chỉ dùng ở màn công khai: chọn vai, luật chơi, kết thúc. Luôn đi kèm chữ và biểu tượng. **Cấm ở màn xem vai, nộp lá và Tiên nữ hồ**, vì màu nhìn được từ bên cạnh.
+- `--side-good` và `--side-evil` chỉ dùng ở màn công khai: chọn vai, luật chơi, kết thúc. Luôn đi kèm chữ và biểu tượng. **Cấm ở màn xem vai, nộp lá và Tiên nữ hồ**: một mảng xanh hay đỏ đọc được từ bên kia bàn. Ở xem vai và Tiên nữ hồ, phe ghi trong `side-badge` kiểu trung tính.
 - Thành công là ô đặc có dấu tích, thất bại là ô viền nét đứt có dấu x. Không phân biệt chỉ bằng màu.
 - `theme-color` là `--background` của nền đang dùng.
 
@@ -125,7 +125,9 @@ Mỗi tên là một thư mục trong `src/components/`, trừ nơi ghi khác.
 | `table-prompt` | Tiêu đề, một câu, hình bàn, nút chính | "Đặt máy giữa bàn", sau mỗi lần chuyền máy |
 | `quest-card` | Lá để nộp: cao 120-220, hoa văn ngôi sao và chữ giống hệt nhau. Lá lật: rộng tối đa 68 (76), tỷ lệ 2:3 | Lá để nộp: chỉ một hình, đang giữ cũng không đổi. Lá lật: úp, thành công, thất bại |
 | `hold-progress` | Vạch 6 px hết bề ngang, nằm dưới hai lá, trên dòng nhắc | Trống, đang chạy. Chạy từ giữa ra hai bên nên không chỉ về lá nào |
-| `side-badge` | Nền đặc màu phe, chữ `--background`, biểu tượng 1,1em, bo 8 | Thiện: `Shield`. Ác: `Skull`. Có thể kèm số ("Thiện 6") hoặc "Phe Thiện" |
+| `side-badge` | Biểu tượng 1,1em, bo 8. **Hai nhãn của một cặp luôn rộng bằng nhau**: mỗi nhãn chứa sẵn chữ của nhãn kia, ẩn và cao 0, nên đúng với mọi ngôn ngữ và cỡ chữ | Thiện: `Shield`. Ác: `Skull`. **Màu** (màn công khai): nền đặc màu phe, chữ `--background`, có thể kèm số. **Trung tính** (`quiet`, màn bí mật): nền trong, viền `--border`, chữ và biểu tượng `--secret`; cùng màu, cùng rộng, cùng chỗ cho hai phe |
+| `back-to-top` | Tròn 48, `ArrowUp`, góc dưới phải vùng cuộn, lề 12 | Hiện khi `scrollTop` > 200, ở gần đầu thì ẩn bằng `visibility: hidden` nên Tab bỏ qua |
+| `round-table` | Hình bàn ở màn che, mỗi người chuyền máy một chỗ ngồi | Chỗ đã xong tô `--muted-foreground`, xem mục 5 |
 | `bottom-actions` | Nút phụ bên trái, nút chính lấy phần còn lại, cao 52 | - |
 | `segmented` | Cao 44, một viên `--foreground` bo 22 nằm dưới các nhãn | Một mục đang chọn: viên nằm dưới nhãn đó, chữ `--background`. Không mục nào (bộ vai tự chỉnh): viên ẩn. Lần đầu và khi đổi font, ngôn ngữ, cỡ máy: đo lại, đặt ngay, không chạy |
 | `list-row` | Hàng tên cao 56, công tắc 56, kẻ trên 1 px | Sửa tên, đang gõ, có lỗi, đang gõ và có lỗi, đang kéo, công tắc |
@@ -154,17 +156,21 @@ Ghế đứng yên suốt ván, không xoay theo đội trưởng, để ngườ
 
 ### Trang chủ
 
-Chưa có ván: một nút "Ván mới". Có ván lưu: "Chơi tiếp" là nút chính, kèm số người và nhiệm vụ; "Ván mới" và "Luật chơi" là hai nút phụ nằm cạnh nhau. Chưa có ván thì "Luật chơi" nằm dưới "Ván mới". Ván cũ chỉ mất khi bấm "Chia vai", và app hỏi trước. Ngôn ngữ và nền ở thanh trên.
+Chưa có ván: một nút "Ván mới". Có ván lưu: "Chơi tiếp" là nút chính, kèm số người và nhiệm vụ; "Ván mới" và "Luật chơi" là hai nút phụ nằm cạnh nhau. Chưa có ván thì "Luật chơi" nằm dưới "Ván mới". Ván cũ chỉ mất khi bấm "Chia vai", và app hỏi trước. Ngôn ngữ và nền ở thanh trên. Đổi nền bằng hình tròn lan từ nút, xem mục 7.
 
 ### Luật chơi
 
 Mở từ trang chủ, nút quay lại về trang chủ. Cả trang cuộn dưới tiêu đề. Thứ tự: lời mở đầu, các vai (theo phe), một nhiệm vụ theo bốn bước, bảng số người, thắng thua, Tiên nữ hồ, mẹo. Bảng lấy số từ `PlayerCountRules`; ô cần 2 lá Thất bại (`failsNeeded`) mang đúng nhãn "2x" của ô nhiệm vụ. Cột phe dùng biểu tượng có chữ cho trình đọc màn hình. Mọi ô ở cột đó chừa sẵn chỗ cho nhãn để số thẳng hàng.
+
+Nút `back-to-top` dùng ở đây và ở Lịch sử. Bấm thì cuộn mượt về đầu (giảm chuyển động: nhảy ngay) và focus chuyển vào vùng cuộn. Cuối vùng cuộn chừa 72 px để nút không che dòng cuối.
 
 ### Người chơi
 
 - Hai chế độ: **Tên** (sửa, xóa, thêm) và **Chỗ ngồi** (kéo bằng tay nắm, hoặc nút lên xuống). Tách ra để đủ chỗ cho nút 44 px trên máy rộng 320.
 - 5-10 người. Còn 5 thì nút xóa tắt. Đủ 10 thì **không có** nút "Thêm người", dòng "10 người, tối đa 10" là lý do; bớt một người thì nút trở lại.
 - Xóa không hỏi, dòng dưới hiện "Đã xóa Thảo, Hoàn tác" cho tới lần sửa kế tiếp.
+- **Bàn phím:** Tab và Enter đi từ tên này sang tên kế. Nút x có `tabindex="-1"`. Muốn xóa người không cần chuột: Backspace hoặc Delete khi ô đang trống. Giữ phím để xóa chữ (`repeat`) không xóa người, và bỏ qua khi `isComposing`. Xóa xong focus sang tên trước (Backspace) hoặc tên kế (Delete). Enter ở tên cuối tới "Thêm người", hoặc nút chính khi đủ 10. Còn 5 người thì không xóa được.
+- **Tên chưa kiểm tra có thể dài bất kỳ.** Mọi chỗ in nó (hàng, tab Chỗ ngồi, dòng "Đã xóa") chỉ cắt TÊN bằng dấu ba chấm trên một dòng: tên `min-width: 0`, phần chữ còn lại và nút `flex: none`. Nút luôn hiện đủ. Trong `aria-label`, tên dài quá 14 ký tự được cắt còn 14 kèm "…".
 - **Tên tối đa 14 ký tự, tính cả dấu cách**, đếm theo `NameLimits` (chữ người dùng nhìn thấy) sau khi chuẩn hóa NFC và bỏ dấu cách hai đầu. Từ 12 ký tự hiện bộ đếm "12/14". Quá 14: viền và chữ lỗi, nút chính tắt. Không dùng `maxLength`, không cắt chữ, không sửa giá trị khi đang gõ (`isComposing`), để Telex và VNI không bị phá.
 - Hàng cao 56. Số, tên, bộ đếm và nút x cùng nằm trên một đường, cách mép trên 25 px, dù có lỗi hay không. Dòng lỗi có chỗ riêng bên dưới, đặt tuyệt đối, nên không đẩy gì. Không dùng padding để tạo chỗ cho lỗi.
 - Ô đang gõ: gạch dưới 2 px `--ring`, không viền ba cạnh kia. Có lỗi: gạch 2 px `--destructive` kèm chữ. Vừa gõ vừa lỗi: gạch 4 px, nửa trên `--ring`, nửa dưới `--destructive`.
@@ -173,11 +179,13 @@ Mở từ trang chủ, nút quay lại về trang chủ. Cả trang cuộn dư�
 ### Chọn vai
 
 - "Gợi ý" và "Cơ bản" là hai bộ có sẵn. Chỉnh tay công tắc thì không bộ nào sáng. Hai dòng tóm tắt luôn nói đúng bộ sẽ chia, mở đầu bằng nhãn phe kèm số người. Mỗi vai có nhãn phe cạnh tên, mô tả không nhắc lại phe. Tiên nữ hồ không có nhãn.
+- Khi bấm công tắc, chỉ tên được thêm, bớt hoặc đổi số mới chuyển động. Nhãn phe và các tên còn lại giữ nguyên phần tử, không bao giờ mờ đi. Bấm Tiên nữ hồ không đổi gì ở tóm tắt.
 - Đổi số người thì nạp lại bộ gợi ý, trừ khi người chơi đã chỉnh tay.
 - Chỗ nhắc cố định hai dòng. **Lời nhắc** (`SetupAdvices`): chữ nhạt, biểu tượng `Info`, nút vẫn bấm được. **Lỗi** (`SetupProblems`): chữ đậm màu `--destructive`, biểu tượng `TriangleAlert`, nút tắt. Có cả hai thì hiện lỗi.
 
 ### Xem vai và xem lại vai
 
+- Nút: "Giữ / để xem" và "Thả / để che" ("Hold / to see", "Lift / to hide"), luôn ngắt dòng đúng chỗ đó bằng `\n` trong chuỗi và `white-space: pre-line`. Tiên nữ hồ dùng cùng chữ.
 - Nhấn giữ: bảng bí mật hiện dần trong 180 ms. Bàn phím: giữ Space hoặc Enter.
 - Thả ra, trượt khỏi nút (quá 12 px), chuyển app hay khóa máy: **xóa bí mật khỏi DOM ngay trong lệnh xử lý đó, trước khi chạy hiệu ứng nào**. Thay vào là một bảng trống cùng chỗ, rồi hình bàn hiện lên trên. Không bao giờ làm mờ hay trượt chính dòng chữ bí mật. Không dùng `AnimatePresence` cho bảng bí mật, vì nó giữ phần tử cũ tới hết hiệu ứng.
 - Đang mở dở mà thả: che ngay như trên, bảng trống bắt đầu từ độ mờ đang có.
@@ -185,6 +193,8 @@ Mở từ trang chủ, nút quay lại về trang chủ. Cả trang cuộn dư�
 - Thời lượng, kiểu chạy và vị trí giống nhau cho mọi vai, mọi phe. Áp dụng cho xem vai, xem lại vai và Tiên nữ hồ.
 - Danh sách có đủ mọi người còn lại theo thứ tự ngồi. Nhãn: "phe Ác", "đồng bọn", "Merlin?", "Merlin", "chưa rõ".
 - Nút "Chuyển cho ..." chỉ bật sau khi người đó đã giữ xem ít nhất một lần. Người cuối: nút là "Tiếp tục", rồi tới "Đặt máy giữa bàn" có tên đội trưởng đầu tiên.
+- Nhãn phe trung tính nằm góc phải dòng tên vai, cùng chỗ và cùng rộng cho mọi vai. Mô tả không nhắc lại phe.
+- **Một cái bàn cho cả vòng chuyền máy.** Người đang cầm máy luôn ở dưới cùng, cạnh nút. Mỗi lần chuyển, bàn xoay đúng một ghế (`360 / n` độ) tiếp từ góc đang có, luôn một chiều, không đặt lại. Ghế của người đã xong được tô, nên thấy bàn đã nhích và còn mấy người. Chỉ tên và nút thay đổi; bàn là cùng một phần tử, lúc đang giữ chỉ ẩn đi. Góc là `-360 x số người đã xong / n`, không suy ra từ hiệu ứng. Chuyển nhanh thì bàn đi tiếp từ chỗ đang xoay. Dấu trên ghế chỉ nói ai đã xem, không nói gì về vai.
 - Dòng mô tả đổi theo các vai có trong ván. Danh sách vai là công khai nên điều này không lộ gì. Mọi bản đều nằm trong khung cao đúng hai dòng:
 
 | Vai | Ván có | Ván không có |
@@ -209,7 +219,7 @@ Mở từ trang chủ, nút quay lại về trang chủ. Cả trang cuộn dư�
 
 ### Nộp lá
 
-- Màn che của từng người, chạm "Mở lá bài" (không cần giữ, vì lá chưa chọn không phải bí mật).
+- Màn che của từng người dùng cùng luật bàn xoay ở trên, mỗi người trong đội một ghế. Chạm "Mở lá bài" (không cần giữ, vì lá chưa chọn không phải bí mật).
 - **Giữ một lá nửa giây để nộp.** Không có nút xác nhận, không lấy lại được; dòng nhắc nói điều này trước khi giữ.
 - Hai lá giống hệt nhau: cỡ, màu, hoa văn, viền, kể cả lúc đang giữ. Chỉ khác chữ 18 px. Bên trái hay phải đổi ngẫu nhiên cho mỗi người, và giữ nguyên trong lượt của người đó.
 
@@ -248,7 +258,7 @@ Mở từ trang chủ, nút quay lại về trang chủ. Cả trang cuộn dư�
 ### Tiên nữ hồ
 
 - Người đã giữ: ghế nét đứt, chữ "đã giữ". Chạm vào thì giữa bàn nói lý do. Chọn xong hỏi lại một lần, vì không đổi được.
-- Màn che của người giữ, giữ nút để thấy "Linh thuộc phe ..." và lời nhắc được nói dối. Hai phe cùng bố cục và độ dài gần bằng nhau.
+- Màn che của người giữ. Giữ nút thì thấy tên người kia, nhãn phe trung tính và lời nhắc được nói dối. Hai phe cùng bố cục, nhãn cùng rộng.
 - "Trao Tiên nữ", rồi "Đặt máy giữa bàn", nói Tiên nữ đang ở chỗ ai.
 
 ### Ám sát
@@ -264,7 +274,7 @@ Mở từ trang chủ, nút quay lại về trang chủ. Cả trang cuộn dư�
 
 ### Lịch sử
 
-Mở từ màn chọn đội và các màn công khai. Nhiệm vụ mới nhất ở trên. Mỗi đội: ai dẫn, ai đi, tỷ số, ai từ chối. Tiên nữ: ai xem phe của ai. Không có lá của ai, không có phe.
+Mở từ màn chọn đội và các màn công khai, sang màn và quay lại như mọi màn khác. Nhiệm vụ mới nhất ở trên. Mỗi đội: ai dẫn, ai đi, tỷ số, ai từ chối. Tiên nữ: ai xem phe của ai. Không có lá của ai, không có phe.
 
 ### Hộp thoại
 
@@ -307,7 +317,9 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 
 | Khoảnh khắc | Chuyển động, theo thứ tự | Khi giảm chuyển động |
 | --- | --- | --- |
-| Chuyền máy | Tên mới trượt lên 16 px và rõ dần, 320 ms `out`. Cùng lúc bàn xoay từ -36° về 0, 480 ms `out` | Tên rõ dần 150 ms, bàn đứng yên |
+| Chuyền máy | Tên mới trượt lên 16 px và rõ dần, 320 ms `out`. Cùng lúc bàn xoay tiếp một ghế từ góc đang có, 480 ms `out`, và ghế vừa xong được tô, 240 ms `ease-out` | Tên rõ dần 150 ms, bàn tới góc mới ngay |
+| Đổi nền | View Transition API, 500 ms `in-out`. Sang tối: nền MỚI lớn dần từ tâm nút ra góc xa nhất (`clip-path: circle`). Sang sáng: nền CŨ nằm trên, thu nhỏ về tâm nút. Tắt mọi `transition` khác trong lúc chạy. Bấm lần nữa khi đang chạy: bỏ đoạn còn lại, chạy chiều mới; luôn theo lần bấm cuối | Đổi ngay. Trình duyệt không có API cũng vậy |
+| Nút lên đầu trang | Hiện và ẩn: rõ dần và trượt 8 px, 180 ms `ease-out` | Chỉ rõ dần |
 | Giữ để xem | Bảng bí mật rõ dần và trượt lên 10 px, 180 ms `out`. Đọc được trước 200 ms | Rõ dần 100 ms |
 | Thả ra | Chữ bí mật biến mất trong 0 ms. Bảng trống mờ đi 240 ms `ease-out`, hình bàn rõ dần và phóng từ 0,94 lên 1, 240 ms `out` | Che ngay, 0 ms |
 | Đếm 3-2-1 | Mỗi số thu từ 1,25 về 1 và rõ dần, 200 ms `ease-out`, cách nhau 1000 ms | Số rõ dần 150 ms, cùng nhịp |
@@ -319,16 +331,16 @@ Chỉ dùng `transform`, `opacity` và màu; ngoại lệ duy nhất là bề r�
 | Giữ lá để nộp | Vạch `scaleX` 0 lên 1 từ giữa, 500 ms, đều tốc độ. Thả sớm: về 0 ngay | Vạch nhảy bốn nấc, cùng 500 ms |
 | Sang màn kế | Màn mới trượt từ phải 32 px và rõ dần, 240 ms `out`. Màn cũ trượt sang trái 32 px và mờ đi, 160 ms | Rõ dần 150 ms |
 | Quay lại | Như trên, ngược chiều | Rõ dần 150 ms |
-| Mở lịch sử | Cả màn trượt từ dưới lên, 320 ms `out`. Đóng: trượt xuống 240 ms `out` | Rõ dần 150 ms |
 | Hộp thoại | Lớp phủ rõ dần 160 ms. Hộp trượt lên 12 px, phóng từ 0,96 lên 1, 200 ms `out`. Đóng: mờ đi 120 ms | Rõ dần 150 ms, đóng 120 ms |
-| Viên chọn (`segmented`) | Viên đổi vị trí và bề rộng 260 ms `out`, màu chữ đổi cùng lúc. Từ không chọn: viên hiện tại chỗ, 160 ms, không trượt. Nội dung bên dưới trượt 16 px cùng chiều và rõ dần, 200 ms | Viên tới ngay, màu chữ và nội dung đổi 150 ms |
+| Viên chọn (`segmented`) | Viên đổi vị trí và bề rộng 260 ms `out`, màu chữ đổi cùng lúc. Từ không chọn: viên hiện tại chỗ, 160 ms, không trượt. Ở màn Người chơi, danh sách bên dưới trượt 16 px cùng chiều và rõ dần, 200 ms | Viên tới ngay, màu chữ và nội dung đổi 150 ms |
 | Chọn ghế | Nền và chữ đổi màu 160 ms, nhấn thì thu còn 0,97 trong 120 ms. Số ở giữa trượt lên 8 px và rõ dần, 160 ms `out` | Chỉ đổi màu, số rõ dần 150 ms |
 | Nhiệm vụ tiến một bước | Dấu kết quả phóng từ 0,7 lên 1, 240 ms `out`. Cùng lúc vòng "đang chơi" trượt sang ô kế, 360 ms `in-out` | Dấu rõ dần 150 ms, vòng tới ngay |
 | Đổi đội trưởng | Vương miện đi thẳng từ ghế cũ sang ghế mới, 360 ms `in-out`. Tên đội trưởng rõ dần 200 ms | Vương miện tới ngay, tên rõ dần 150 ms |
 | Thêm người | Hàng mới trượt xuống 8 px và rõ dần, 200 ms `out`. Ô nhập nhận focus ngay | Rõ dần 150 ms |
 | Xóa người, hoàn tác | Hàng bị xóa trượt trái 16 px và mờ đi, 160 ms. Các hàng khác dồn lại 240 ms `out`. Danh sách đã đổi ngay khi bấm | Hàng mờ đi 150 ms, các hàng khác tới ngay |
 | Kéo đổi chỗ | Hàng đang kéo bám ngón tay. Hàng bị vượt qua nhường chỗ 180 ms `out`. Thả ra: về đúng chỗ 180 ms | Các hàng nhường chỗ ngay |
-| Tóm tắt và lời nhắc ở chọn vai | Rõ dần 160 ms | 150 ms |
+| Tóm tắt ở chọn vai | Tên mới rõ dần 160 ms, tên bị bỏ mờ đi 120 ms, số đổi rõ dần 160 ms, tên còn lại dồn chỗ 160 ms `out` mà không mờ | Tên còn lại tới ngay |
+| Lời nhắc ở chọn vai | Rõ dần 160 ms khi chữ đổi | 150 ms |
 | Công tắc, nút | Núm trượt 160 ms `ease-out`. Nhấn nút thì thu còn 0,97 trong 120 ms. Nút bật hay tắt thì đổi màu 160 ms | Chỉ đổi màu |
 
 Chuyển động không chặn thao tác: trạng thái đổi ngay khi bấm, hình chạy theo sau. Ngoại lệ là ba lúc hồi hộp (đếm phiếu, lật lá, ám sát): nút chính chờ tới khi chạy xong, còn "Dừng, sửa đội", "Sửa phiếu" và rời màn vẫn bấm được.
@@ -347,25 +359,25 @@ Khóa và nội dung để chép vào `src/i18n/locales/`. Hai file JSON phẳng
 | `play.roles.mordred` | Mordred | Mordred |
 | `play.roles.oberon` | Oberon | Oberon |
 | `play.roles.minion` | Tay sai | Minion |
-| `play.reveal.about.merlin` | Phe Thiện. Bạn thấy phe Ác, trừ Mordred. Đừng để lộ mình. | Good side. You see evil, except Mordred. Stay hidden. |
-| `play.reveal.about.percival` | Phe Thiện. Người ghi "Merlin?" là Merlin hoặc Morgana. | Good side. A player marked "Merlin?" is Merlin or Morgana. |
-| `play.reveal.about.merlin.withoutMordred` | Phe Thiện. Bạn thấy hết phe Ác. Đừng để lộ mình. | Good side. You see all of evil. Stay hidden. |
-| `play.reveal.about.percival.withoutMorgana` | Phe Thiện. Bạn biết chắc ai là Merlin. Hãy che chở. | Good side. You know for sure who Merlin is. Protect him. |
-| `play.reveal.about.morgana.withoutPercival` | Phe Ác. Ván này không có Percival để bạn đánh lừa. | Evil side. This game has no Percival for you to fool. |
-| `play.reveal.about.servant` | Phe Thiện. Hãy lắng nghe, rồi tự tìm ra ai thuộc phe Ác. | Good side. Listen closely and work out who is evil. |
-| `play.reveal.about.assassin` | Phe Ác. Cuối ván, bạn là người chỉ ra ai là Merlin. | Evil side. At the end, you name the player who is Merlin. |
-| `play.reveal.about.morgana` | Phe Ác. Với Percival, bạn trông giống như Merlin. | Evil side. To Percival you look just like Merlin. |
-| `play.reveal.about.mordred` | Phe Ác. Merlin không biết bạn thuộc phe Ác. | Evil side. Merlin does not know that you are evil. |
-| `play.reveal.about.oberon` | Phe Ác. Bạn và đồng bọn không nhận ra nhau. | Evil side. You and the other evil players are strangers. |
-| `play.reveal.about.minion` | Phe Ác. Phá nhiệm vụ mà đừng để bị lộ. | Evil side. Make quests fail without being noticed. |
+| `play.reveal.about.merlin` | Bạn thấy phe Ác, trừ Mordred. Đừng để lộ mình. | You see evil, except Mordred. Stay hidden. |
+| `play.reveal.about.percival` | Người ghi "Merlin?" là Merlin hoặc Morgana. | A player marked "Merlin?" is Merlin or Morgana. |
+| `play.reveal.about.merlin.withoutMordred` | Bạn thấy hết phe Ác. Đừng để lộ mình. | You see all of evil. Stay hidden. |
+| `play.reveal.about.percival.withoutMorgana` | Bạn biết chắc ai là Merlin. Hãy che chở. | You know for sure who Merlin is. Protect him. |
+| `play.reveal.about.morgana.withoutPercival` | Ván này không có Percival để bạn đánh lừa. | This game has no Percival for you to fool. |
+| `play.reveal.about.servant` | Hãy lắng nghe, rồi tự tìm ra ai thuộc phe Ác. | Listen closely and work out who is evil. |
+| `play.reveal.about.assassin` | Cuối ván, bạn là người chỉ ra ai là Merlin. | At the end, you name the player who is Merlin. |
+| `play.reveal.about.morgana` | Với Percival, bạn trông giống như Merlin. | To Percival you look just like Merlin. |
+| `play.reveal.about.mordred` | Merlin không biết bạn thuộc phe Ác. | Merlin does not know that you are evil. |
+| `play.reveal.about.oberon` | Bạn và đồng bọn không nhận ra nhau. | You and the other evil players are strangers. |
+| `play.reveal.about.minion` | Phá nhiệm vụ mà đừng để bị lộ. | Make quests fail without being noticed. |
 | `play.reveal.known.evil` | phe Ác | is evil |
 | `play.reveal.known.merlinOrMorgana` | Merlin? | Merlin? |
 | `play.reveal.known.merlin` | Merlin | Merlin |
 | `play.reveal.known.fellowEvil` | đồng bọn | my ally |
 | `play.reveal.known.unknown` | chưa rõ | unknown |
 | `play.cover.passTo` | Đưa máy cho | Pass the phone to |
-| `play.cover.hold` | Giữ để xem vai | Hold to see role |
-| `play.cover.release` | Thả ra để che | Let go to hide |
+| `play.cover.hold` | Giữ<br>để xem | Hold<br>to see |
+| `play.cover.release` | Thả<br>để che | Lift<br>to hide |
 | `play.cover.next` | Chuyển cho {{name}} | Pass to {{name}} |
 | `play.team.title` | Chọn {{count}} người | Pick {{count}} players |
 | `play.team.leader` | Đội trưởng: | Leader: |
@@ -480,9 +492,6 @@ Khóa và nội dung để chép vào `src/i18n/locales/`. Hai file JSON phẳng
 | `play.lady.look` | Xem phe | See the side |
 | `play.lady.confirmTitle` | Xem phe của {{name}}? | See the side of {{name}}? |
 | `play.lady.confirmText` | Xem xong, Tiên nữ sẽ sang tay {{name}}. | After that, {{name}} holds the Lady. |
-| `play.lady.hold` | Giữ để xem phe | Hold to see side |
-| `play.lady.good` | thuộc phe Thiện | is on the Good side |
-| `play.lady.evil` | thuộc phe Ác | is on the Evil side |
 | `play.lady.mayLie` | Khi kể lại, bạn có thể nói thật hoặc nói dối. | When you tell the table, you may lie or tell the truth. |
 | `play.lady.passOn` | Trao Tiên nữ | Hand her over |
 | `play.lady.nowHeld` | Tiên nữ giờ ở chỗ | The Lady is now with |
@@ -570,3 +579,4 @@ Khóa và nội dung để chép vào `src/i18n/locales/`. Hai file JSON phẳng
 | `rules.tips.evil` | Phe Ác có thể nộp Thành công để được tin, rồi phá sau. | Evil can play Success to earn trust, and strike later. |
 | `play.quest.holdHint` | Giữ một lá nửa giây để nộp. Nộp rồi không lấy lại được. | Hold a card for half a second to play it. You cannot take it back. |
 | `play.quest.holdEarly` | Chưa nộp lá nào. Hãy giữ đủ nửa giây. | Nothing played yet. Hold for the full half second. |
+| `common.toTop` | Lên đầu trang | Back to top |

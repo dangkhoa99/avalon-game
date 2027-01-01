@@ -9,7 +9,8 @@
       href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap"
     />
     <style>
-      :root {
+      :root,
+      .phone[data-theme='dark'] {
         --background: #10201c;
         --foreground: #edf3ea;
         --muted-foreground: #a3b9ae;
@@ -30,7 +31,8 @@
         --side-good: #9fd0f2;
         --side-evil: #ffab98;
       }
-      :root[data-theme='light'] {
+      :root[data-theme='light'],
+      .phone[data-theme='light'] {
         --background: #e6ede3;
         --foreground: #13261f;
         --muted-foreground: #40594e;
@@ -205,30 +207,6 @@
           margin-block: calc(50cqh - 450px);
         }
       }
-      @container phone (orientation:landscape) and (max-height:520px) {
-        .screen {
-          max-width: 860px;
-          grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
-          gap: 8px 20px;
-        }
-        .screen > .body {
-          grid-area: 1/2/3/3;
-        }
-        .ring {
-          top: 8px !important;
-        }
-        .cover .disc,
-        .kill .disc {
-          bottom: 0;
-          top: auto;
-          height: min(100%, 100cqw);
-          translate: -50%;
-        }
-        .screen > .acts,
-        .screen > .cover-acts {
-          align-self: end;
-        }
-      }
       .top,
       .acts,
       .cover-acts {
@@ -236,6 +214,17 @@
       }
       .body {
         container: body/size;
+      }
+      .screen > .top {
+        grid-area: 1/1;
+      }
+      .screen > .body,
+      .screen > .to-top {
+        grid-area: 2/1;
+      }
+      .screen > .acts,
+      .screen > .cover-acts {
+        grid-area: 3/1;
       }
       .top {
         display: flex;
@@ -720,6 +709,38 @@
       @container phone (min-height:760px) {
         .bar h1 {
           font-size: min(calc(28px * var(--ts)), 9.4cqi);
+        }
+      }
+      @container phone (orientation:landscape) and (max-height:520px) {
+        .screen {
+          max-width: 860px;
+          grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
+          gap: 8px 20px;
+        }
+        .screen > .top {
+          grid-area: 1/1;
+        }
+        .screen > .acts,
+        .screen > .cover-acts {
+          grid-area: 2/1;
+        }
+        .screen > .body,
+        .screen > .to-top {
+          grid-area: 1/2/3/3;
+        }
+        .ring {
+          top: 8px !important;
+        }
+        .cover .disc,
+        .kill .disc {
+          bottom: 0;
+          top: auto;
+          height: min(100%, 100cqw);
+          translate: -50%;
+        }
+        .screen > .acts,
+        .screen > .cover-acts {
+          align-self: end;
         }
       }
       .replay {
@@ -1488,11 +1509,6 @@
           transform: translateY(16px);
         }
       }
-      @keyframes turn {
-        from {
-          transform: rotate(-36deg);
-        }
-      }
       @keyframes pop {
         from {
           opacity: 0;
@@ -1532,12 +1548,7 @@
           transform: scale(1.06);
         }
       }
-      .cover.enter h1 b {
-        animation: rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      }
-      .cover.enter .spin {
-        animation: turn 480ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-      }
+
       .digit {
         animation: digit 200ms ease-out backwards;
       }
@@ -1594,7 +1605,6 @@
       [data-motion='reduced']
         .phone
         :is(
-          .cover.enter h1 b,
           .digit,
           .vote-result.enter .badge.r,
           .vote-result.enter .center,
@@ -1649,7 +1659,7 @@
         display: none;
       }
       .field:not(:has(.counter:empty)) input {
-        padding-right: calc(46px * var(--ts));
+        padding-right: calc(54px * var(--ts));
       }
       .field.bad .counter {
         color: var(--destructive);
@@ -1978,10 +1988,6 @@
         inset: 0;
         pointer-events: none;
       }
-      .phone > .ghost:first-child + .screen {
-        position: relative;
-        z-index: 1;
-      }
       .disc {
         transform-origin: 50% 50%;
       }
@@ -1996,6 +2002,177 @@
       }
       .msg.three {
         min-height: 3.7em;
+      }
+
+      /* theme circle */
+      .phone {
+        color-scheme: dark;
+      }
+      :root[data-theme='light'] .phone:not([data-theme='dark']),
+      .phone[data-theme='light'] {
+        color-scheme: light;
+      }
+      [data-swapping-theme] {
+        view-transition-name: none;
+      }
+      [data-swapping-theme] * {
+        transition: none !important;
+      }
+      .phone.swapping {
+        view-transition-name: theme-phone;
+      }
+      ::view-transition {
+        pointer-events: none;
+      }
+      ::view-transition-group(theme-phone),
+      ::view-transition-image-pair(theme-phone),
+      ::view-transition-old(theme-phone),
+      ::view-transition-new(theme-phone) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      [data-swapping-theme='light']::view-transition-old(theme-phone) {
+        z-index: 1;
+      }
+      [data-swapping-theme='dark']::view-transition-new(theme-phone) {
+        z-index: 1;
+      }
+
+      /* back to top */
+      .to-top {
+        align-self: end;
+        justify-self: end;
+        margin: 0 2px 10px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--foreground);
+        color: var(--background);
+        z-index: 2;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition:
+          opacity 180ms ease-out,
+          transform 180ms ease-out,
+          visibility 0s 180ms;
+      }
+      .to-top.on {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-delay: 0s;
+      }
+      .to-top svg {
+        width: 24px;
+        height: 24px;
+      }
+      .has-top {
+        padding-bottom: 72px;
+      }
+      [data-motion='reduced'] .phone .to-top {
+        transform: none;
+        transition-property: opacity, visibility;
+      }
+
+      .msg .link {
+        flex: none;
+      }
+      .said {
+        display: flex;
+        gap: 0.3em;
+        min-width: 0;
+      }
+      .said > span {
+        flex: none;
+      }
+      .said b {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 700;
+      }
+      .msg.one {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      /* equal badges: the other label is laid out at no height, so it only gives its width */
+      .side-badge:not([data-other=''])::after {
+        content: attr(data-other);
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+      }
+      .side-badge:not([data-other='']) {
+        display: inline-grid;
+        grid-template-columns: auto 1fr;
+        gap: 0 4px;
+        align-items: center;
+      }
+      .side-badge:not([data-other=''])::after {
+        grid-column: 2;
+      }
+      .side-badge.quiet {
+        background: none;
+        color: inherit;
+        border: 1px solid var(--border);
+        padding: 1px 8px 1px 6px;
+        font-size: min(var(--sm), 4.8cqw);
+      }
+      .slab > .role:first-child {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .slab.lady > .role:first-child {
+        display: block;
+      }
+      .slab.lady .quiet {
+        align-self: center;
+        font-size: var(--lg);
+        padding: 4px 14px 4px 10px;
+      }
+      .items {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        line-height: 1.25;
+      }
+      .item {
+        display: inline-block;
+        white-space: nowrap;
+        margin-right: 0.28em;
+      }
+      .item:not(:last-of-type)::after {
+        content: ',';
+      }
+      .item-gone {
+        position: absolute;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .hold span {
+        white-space: pre-line;
+      }
+      .spot {
+        fill: var(--secondary);
+        stroke: var(--input);
+        stroke-width: 2;
+        transition: fill 240ms ease-out;
+      }
+      .spot.done {
+        fill: var(--muted-foreground);
+      }
+      .spin {
+        transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      [data-motion='reduced'] .phone .spin {
+        transition: none;
       }
     </style>
   </head>
@@ -2058,58 +2235,58 @@
         ['play.roles.minion', 'Tay sai', 'Minion'],
         [
           'play.reveal.about.merlin',
-          'Phe Thiện. Bạn thấy phe Ác, trừ Mordred. Đừng để lộ mình.',
-          'Good side. You see evil, except Mordred. Stay hidden.',
+          'Bạn thấy phe Ác, trừ Mordred. Đừng để lộ mình.',
+          'You see evil, except Mordred. Stay hidden.',
         ],
         [
           'play.reveal.about.percival',
-          'Phe Thiện. Người ghi "Merlin?" là Merlin hoặc Morgana.',
-          'Good side. A player marked "Merlin?" is Merlin or Morgana.',
+          'Người ghi "Merlin?" là Merlin hoặc Morgana.',
+          'A player marked "Merlin?" is Merlin or Morgana.',
         ],
         [
           'play.reveal.about.merlin.withoutMordred',
-          'Phe Thiện. Bạn thấy hết phe Ác. Đừng để lộ mình.',
-          'Good side. You see all of evil. Stay hidden.',
+          'Bạn thấy hết phe Ác. Đừng để lộ mình.',
+          'You see all of evil. Stay hidden.',
         ],
         [
           'play.reveal.about.percival.withoutMorgana',
-          'Phe Thiện. Bạn biết chắc ai là Merlin. Hãy che chở.',
-          'Good side. You know for sure who Merlin is. Protect him.',
+          'Bạn biết chắc ai là Merlin. Hãy che chở.',
+          'You know for sure who Merlin is. Protect him.',
         ],
         [
           'play.reveal.about.morgana.withoutPercival',
-          'Phe Ác. Ván này không có Percival để bạn đánh lừa.',
-          'Evil side. This game has no Percival for you to fool.',
+          'Ván này không có Percival để bạn đánh lừa.',
+          'This game has no Percival for you to fool.',
         ],
         [
           'play.reveal.about.servant',
-          'Phe Thiện. Hãy lắng nghe, rồi tự tìm ra ai thuộc phe Ác.',
-          'Good side. Listen closely and work out who is evil.',
+          'Hãy lắng nghe, rồi tự tìm ra ai thuộc phe Ác.',
+          'Listen closely and work out who is evil.',
         ],
         [
           'play.reveal.about.assassin',
-          'Phe Ác. Cuối ván, bạn là người chỉ ra ai là Merlin.',
-          'Evil side. At the end, you name the player who is Merlin.',
+          'Cuối ván, bạn là người chỉ ra ai là Merlin.',
+          'At the end, you name the player who is Merlin.',
         ],
         [
           'play.reveal.about.morgana',
-          'Phe Ác. Với Percival, bạn trông giống như Merlin.',
-          'Evil side. To Percival you look just like Merlin.',
+          'Với Percival, bạn trông giống như Merlin.',
+          'To Percival you look just like Merlin.',
         ],
         [
           'play.reveal.about.mordred',
-          'Phe Ác. Merlin không biết bạn thuộc phe Ác.',
-          'Evil side. Merlin does not know that you are evil.',
+          'Merlin không biết bạn thuộc phe Ác.',
+          'Merlin does not know that you are evil.',
         ],
         [
           'play.reveal.about.oberon',
-          'Phe Ác. Bạn và đồng bọn không nhận ra nhau.',
-          'Evil side. You and the other evil players are strangers.',
+          'Bạn và đồng bọn không nhận ra nhau.',
+          'You and the other evil players are strangers.',
         ],
         [
           'play.reveal.about.minion',
-          'Phe Ác. Phá nhiệm vụ mà đừng để bị lộ.',
-          'Evil side. Make quests fail without being noticed.',
+          'Phá nhiệm vụ mà đừng để bị lộ.',
+          'Make quests fail without being noticed.',
         ],
         ['play.reveal.known.evil', 'phe Ác', 'is evil'],
         ['play.reveal.known.merlinOrMorgana', 'Merlin?', 'Merlin?'],
@@ -2117,8 +2294,8 @@
         ['play.reveal.known.fellowEvil', 'đồng bọn', 'my ally'],
         ['play.reveal.known.unknown', 'chưa rõ', 'unknown'],
         ['play.cover.passTo', 'Đưa máy cho', 'Pass the phone to'],
-        ['play.cover.hold', 'Giữ để xem vai', 'Hold to see role'],
-        ['play.cover.release', 'Thả ra để che', 'Let go to hide'],
+        ['play.cover.hold', 'Giữ\nđể xem', 'Hold\nto see'],
+        ['play.cover.release', 'Thả\nđể che', 'Lift\nto hide'],
         ['play.cover.next', 'Chuyển cho {{name}}', 'Pass to {{name}}'],
         ['play.team.title', 'Chọn {{count}} người', 'Pick {{count}} players'],
         ['play.team.leader', 'Đội trưởng:', 'Leader:'],
@@ -2281,9 +2458,6 @@
           'Xem xong, Tiên nữ sẽ sang tay {{name}}.',
           'After that, {{name}} holds the Lady.',
         ],
-        ['play.lady.hold', 'Giữ để xem phe', 'Hold to see side'],
-        ['play.lady.good', 'thuộc phe Thiện', 'is on the Good side'],
-        ['play.lady.evil', 'thuộc phe Ác', 'is on the Evil side'],
         [
           'play.lady.mayLie',
           'Khi kể lại, bạn có thể nói thật hoặc nói dối.',
@@ -2519,6 +2693,7 @@
           'Chưa nộp lá nào. Hãy giữ đủ nửa giây.',
           'Nothing played yet. Hold for the full half second.',
         ],
+        ['common.toTop', 'Lên đầu trang', 'Back to top'],
       ];
       const ICONS = {
         x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -2804,32 +2979,25 @@
         g.className = 'ghost';
         g.inert = true;
         g.append(old);
-        p.innerHTML = s.draw();
+        p.innerHTML = s.draw(p);
         p.dataset.cur = id;
         const now = p.querySelector('.screen');
         p.append(g);
-        if (kind === 'up') p.prepend(g);
         const gone = (frames, ms) => {
           const a = anim(g, frames, ms, { fill: 'forwards' });
           a ? (a.onfinish = () => g.remove()) : g.remove();
         };
-        if (kind === 'up') {
-          anim(now, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 320);
-          if (calm()) anim(now, [{ opacity: 0 }, { opacity: 1 }], 150);
-          gone([{ opacity: 1 }, { opacity: 1 }], 320);
-        } else if (kind === 'down')
-          gone(
-            calm()
-              ? [{ opacity: 1 }, { opacity: 0 }]
-              : [
-                  { opacity: 1, transform: 'none' },
-                  { opacity: 1, transform: 'translateY(100%)' },
-                ],
-            240,
+        if (kind === 'pass') {
+          const b = now.querySelector('h1 b');
+          anim(
+            b,
+            [
+              { opacity: 0, transform: 'translateY(16px)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            320,
           );
-        else if (kind === 'pass') {
-          now.classList.add('enter');
-          gone([{ opacity: 1 }, { opacity: 0 }], 120);
+          g.remove();
         } else {
           const d = kind === 'back' ? -1 : 1;
           anim(
@@ -2865,16 +3033,14 @@
         rules: { [LEFT]: ['home', 'back'] },
         names: { [LEFT]: ['home', 'back'], [MAIN]: ['roles', 'fwd'] },
         roles: { [LEFT]: ['names', 'back'], [MAIN]: ['cover', 'fwd'] },
-        cover: { '.pass': ['pass', 'pass'] },
-        pass: { '.pass': ['reveal-done', 'fwd'] },
         'reveal-done': { [MAIN]: ['team-10', 'fwd'] },
         'team-10': {
-          [RIGHT]: ['history', 'up'],
+          [RIGHT]: ['history', 'fwd'],
           [MAIN]: ['vote-count', 'fwd'],
           '.acts .outline': ['review', 'fwd'],
           [LEFT]: 'leave',
         },
-        history: { [LEFT]: ['team-10', 'down'] },
+        history: { [LEFT]: ['team-10', 'back'] },
         'quest-cover': { '.hold': ['pick', 'fwd'] },
         review: { [LEFT]: ['team-10', 'back'] },
       };
@@ -2886,6 +3052,10 @@
       const navigate = (p, e) => {
         const b = e.target.closest('button');
         if (!b || b.disabled) return;
+        if (b.matches('.theme-btn')) {
+          swapTheme(p, b);
+          return;
+        }
         if (b.closest('.overlay')) {
           if (b.matches('.outline')) closeDialog(p);
           else if (p.dataset.cur === 'team-10') go(p, 'home-saved', 'back');
@@ -2907,6 +3077,88 @@
             else go(p, ...to);
             return;
           }
+      };
+
+      /* theme: a circle from the button. In the app the named element is the root, here it is one phone */
+      const themeOf = (p) => p.dataset.want ?? p.dataset.theme ?? ctx.theme;
+      const themeLook = (b, theme) => {
+        b.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+        b.setAttribute(
+          'aria-label',
+          TEXT.find((x) => x[0] === (theme === 'dark' ? 'theme.toLight' : 'theme.toDark'))[
+            ctx.lang === 'vi' ? 1 : 2
+          ],
+        );
+      };
+      let swap = null,
+        swapSpot = null;
+      // While the circle runs the page under it cannot be hit: a tap lands on the root. A tap on the button's place still counts.
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (!swap || e.target.closest?.('.theme-btn')) return;
+          const s = swapSpot;
+          if (
+            e.clientX >= s.left &&
+            e.clientX <= s.right &&
+            e.clientY >= s.top &&
+            e.clientY <= s.bottom
+          ) {
+            e.stopPropagation();
+            swapTheme(s.p, s.p.querySelector('.theme-btn'));
+          }
+        },
+        true,
+      );
+      const swapTheme = (p, b) => {
+        const want = themeOf(p) === 'dark' ? 'light' : 'dark';
+        p.dataset.want = want;
+        // Always applies the latest wish, so a second tap can never leave the wrong theme.
+        const apply = () => {
+          p.dataset.theme = p.dataset.want;
+          const button = p.querySelector('.theme-btn');
+          if (button) themeLook(button, p.dataset.want);
+        };
+        swap?.skipTransition();
+        if (calm() || !document.startViewTransition) {
+          root.dataset.swappingTheme = want;
+          apply();
+          void getComputedStyle(b).color;
+          delete root.dataset.swappingTheme;
+          return;
+        }
+        const box = p.getBoundingClientRect(),
+          r = b.getBoundingClientRect(),
+          x = r.left + r.width / 2 - box.left,
+          y = r.top + r.height / 2 - box.top,
+          far = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+        p.classList.add('swapping');
+        root.dataset.swappingTheme = want;
+        let circle = null;
+        const mine = (swap = document.startViewTransition(apply));
+        swapSpot = { p, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        mine.ready
+          .then(() => {
+            const small = `circle(0px at ${x}px ${y}px)`,
+              full = `circle(${far}px at ${x}px ${y}px)`;
+            circle = root.animate(
+              { clipPath: want === 'dark' ? [small, full] : [full, small] },
+              {
+                duration: 500,
+                easing: 'cubic-bezier(.5,0,.2,1)',
+                fill: 'both',
+                pseudoElement: `::view-transition-${want === 'dark' ? 'new' : 'old'}(theme-phone)`,
+              },
+            );
+          })
+          .catch(() => {});
+        mine.finished.finally(() => {
+          circle?.cancel();
+          if (swap !== mine) return;
+          swap = null;
+          delete root.dataset.swappingTheme;
+          p.classList.remove('swapping');
+        });
       };
 
       const screen = (group, id, title, draw, live, play) =>
@@ -2955,13 +3207,16 @@
         screen('team', 'team-' + n, `Chọn đội, ${n} người`, s.draw, s.live);
       }
       /* ---- cover ---- */
-      const disc = (n) => {
+      // One table for the whole pass-around. `turn` people are done: their seats are filled and the table has turned that many seats.
+      // The current player is always at the bottom, next to the button. The angle only ever goes one way.
+      const spinTo = (n, turn) => `rotate(${(-360 * turn) / n}deg)`;
+      const disc = (n, turn = 0) => {
         const at = (r, i, o = 0.5) => {
           const a = (i / n + o) * 2 * Math.PI;
           return [Math.sin(a) * r, -Math.cos(a) * r].map((v) => v.toFixed(1));
         };
         const a = [...Array(n).keys()];
-        return `<div class="disc"><svg viewBox="-170 -170 340 340" aria-hidden="true"><g class="spin"><circle r="150" fill="var(--card)" stroke="var(--border)" stroke-width="3"/><g fill="none" stroke="var(--border)" stroke-width="2">${a
+        return `<div class="disc" data-n="${n}"><svg viewBox="-170 -170 340 340" aria-hidden="true"><g class="spin" style="transform:${spinTo(n, turn)}"><circle r="150" fill="var(--card)" stroke="var(--border)" stroke-width="3"/><g fill="none" stroke="var(--border)" stroke-width="2">${a
           .map((i) => {
             const [x, y] = at(54, i, 0.5 + 0.5 / n),
               [u, v] = at(132, i, 0.5 + 0.5 / n);
@@ -2971,10 +3226,15 @@
             '',
           )}<circle r="54"/><circle r="132"/></g><g fill="var(--border)">${[0, 1, 2, 3, 4].map((i) => `<path transform="rotate(${i * 72})" d="M0-46L9-19 0-6-9-19z"/>`).join('')}</g>${a
           .map((i) => {
-            const [x, y] = at(158, i);
-            return `<circle cx="${x}" cy="${y}" r="9" fill="var(--secondary)" stroke="var(--input)" stroke-width="2"/>`;
+            const [x, y] = at(157, i);
+            return `<circle class="spot${i < turn ? ' done' : ''}" cx="${x}" cy="${y}" r="11"/>`;
           })
           .join('')}</g></svg></div>`;
+      };
+      const turnTable = (el, turn) => {
+        const d = el.querySelector('.disc');
+        d.querySelector('.spin').style.transform = spinTo(+d.dataset.n, turn);
+        d.querySelectorAll('.spot').forEach((s, i) => s.classList.toggle('done', i < turn));
       };
       const cover = ({ name, stage, hold, next, nextOn, down }) =>
         `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(name.length, 4)}">${esc(name)}</b></h1></div><div class="body"><div class="stage">${stage}</div></div><div class="cover-acts"><button type="button" class="hold${down ? ' down' : ''}"><span>${hold}</span></button>${btn('outline', next, nextOn ? '' : 'disabled').replace('btn outline', 'btn outline pass')}</div></div>`;
@@ -3005,8 +3265,11 @@
             (k === 'merlinOrMorgana' && !roles.includes('morgana') ? 'merlin' : k),
         );
       };
+      // Neutral on purpose: same colors, width and place for both sides. Only the icon and the words differ.
+      const quietSide = (evil) =>
+        `<span class="side-badge quiet" data-other="${t(evil ? 'play.end.goodSide' : 'play.end.evilSide')}">${icon(evil ? 'skull' : 'shield')}<span>${t(evil ? 'play.end.evilSide' : 'play.end.goodSide')}</span></span>`;
       const slab = (i, roles, n) =>
-        `<div class="slab"><p class="role">${t('play.roles.' + roles[i])}</p><p class="what">${about(roles[i], roles)}</p><ul>${names(
+        `<div class="slab"><p class="role"><span>${t('play.roles.' + roles[i])}</span>${quietSide(EVIL.includes(roles[i]))}</p><p class="what">${about(roles[i], roles)}</p><ul>${names(
           n,
         )
           .map((name, j) =>
@@ -3014,84 +3277,122 @@
           )
           .join('')}</ul></div>`;
       // Opening may animate; covering removes the secret first, in the same task, then brings the cover back over an empty panel.
+      // The table is never redrawn here: it is hidden while the panel is open and comes back at the angle it had.
       const OPEN_MS = 180,
         COVER_MS = 240;
-      const holdLive =
-        (secret, closed, label = 'play.cover.hold') =>
-        (el) => {
-          const h = el.querySelector('.hold'),
-            st = el.querySelector('.stage'),
-            p = el.querySelector('.pass');
-          let opening = null;
-          const set = (on) => {
-            if (on === h.classList.contains('down')) return;
-            h.classList.toggle('down', on);
-            h.firstChild.textContent = TEXT.find(
-              (x) => x[0] === (on ? 'play.cover.release' : label),
-            )[ctx.lang === 'vi' ? 1 : 2];
-            if (on) {
-              st.innerHTML = secret();
-              p.disabled = false;
-              opening = anim(
-                st.firstChild,
-                [
-                  { opacity: 0, transform: 'translateY(10px)' },
-                  { opacity: 1, transform: 'none' },
-                ],
-                calm() ? 100 : OPEN_MS,
-              );
-              return;
-            }
-            const panel = st.firstChild,
-              seen = getComputedStyle(panel).opacity,
-              empty = document.createElement('div');
-            empty.className = panel.className;
-            opening?.cancel();
-            st.innerHTML = closed();
-            if (calm()) return;
-            st.prepend(empty);
-            empty.animate([{ opacity: seen }, { opacity: 0 }], {
-              duration: COVER_MS,
-              easing: 'ease-out',
-              fill: 'forwards',
-            }).onfinish = () => empty.remove();
-            st.querySelector('.disc').animate(
+      const holdLive = (secret) => (el) => {
+        const h = el.querySelector('.hold'),
+          st = el.querySelector('.stage'),
+          p = el.querySelector('.pass'),
+          table = st.querySelector('.disc');
+        let opening = null,
+          panel = null;
+        const set = (on) => {
+          if (on === h.classList.contains('down')) return;
+          h.classList.toggle('down', on);
+          h.firstChild.textContent = TEXT.find(
+            (x) => x[0] === (on ? 'play.cover.release' : 'play.cover.hold'),
+          )[ctx.lang === 'vi' ? 1 : 2];
+          if (on) {
+            st.querySelectorAll('.slab').forEach((e) => e.remove());
+            table.getAnimations().forEach((a) => a.cancel());
+            table.style.opacity = 0;
+            st.insertAdjacentHTML('beforeend', secret());
+            panel = st.lastElementChild;
+            p.disabled = false;
+            opening = anim(
+              panel,
               [
-                { opacity: 0, transform: 'scale(.94)' },
+                { opacity: 0, transform: 'translateY(10px)' },
                 { opacity: 1, transform: 'none' },
               ],
-              { duration: COVER_MS, easing: OUT },
+              calm() ? 100 : OPEN_MS,
             );
-          };
-          const inside = (e) => {
-            const r = h.getBoundingClientRect();
-            return (
-              e.clientX >= r.left - 12 &&
-              e.clientX <= r.right + 12 &&
-              e.clientY >= r.top - 12 &&
-              e.clientY <= r.bottom + 12
-            );
-          };
-          h.onpointerdown = (e) => {
-            if (e.button) return;
-            h.setPointerCapture(e.pointerId);
-            set(true);
-          };
-          h.onpointermove = (e) => {
-            if (h.classList.contains('down') && !inside(e)) set(false);
-          };
-          for (const k of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
-            h.addEventListener(k, () => set(false));
-          h.onkeydown = (e) => {
-            if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
-              e.preventDefault();
-              set(true);
-            }
-          };
-          h.onkeyup = () => set(false);
-          h.oncontextmenu = (e) => e.preventDefault();
-          document.addEventListener('visibilitychange', () => set(false));
+            return;
+          }
+          const seen = getComputedStyle(panel).opacity,
+            empty = document.createElement('div');
+          empty.className = panel.className;
+          panel.remove();
+          opening?.cancel();
+          panel = null;
+          table.style.opacity = '';
+          if (calm()) return;
+          st.append(empty);
+          empty.animate([{ opacity: seen }, { opacity: 0 }], {
+            duration: COVER_MS,
+            easing: 'ease-out',
+            fill: 'forwards',
+          }).onfinish = () => empty.remove();
+          table.animate(
+            [
+              { opacity: 0, transform: 'scale(.94)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: COVER_MS, easing: OUT },
+          );
         };
+        const inside = (e) => {
+          const r = h.getBoundingClientRect();
+          return (
+            e.clientX >= r.left - 12 &&
+            e.clientX <= r.right + 12 &&
+            e.clientY >= r.top - 12 &&
+            e.clientY <= r.bottom + 12
+          );
+        };
+        h.onpointerdown = (e) => {
+          if (e.button) return;
+          h.setPointerCapture(e.pointerId);
+          set(true);
+        };
+        h.onpointermove = (e) => {
+          if (h.classList.contains('down') && !inside(e)) set(false);
+        };
+        for (const k of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
+          h.addEventListener(k, () => set(false));
+        h.onkeydown = (e) => {
+          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+            e.preventDefault();
+            set(true);
+          }
+        };
+        h.onkeyup = () => set(false);
+        h.oncontextmenu = (e) => e.preventDefault();
+        document.addEventListener('visibilitychange', () => set(false));
+      };
+      // Passing on changes the name and the buttons in place; the table stays and turns one seat.
+      const showName = (b, name) => {
+        b.textContent = name;
+        b.style.setProperty('--len', Math.max(name.length, 4));
+        anim(
+          b,
+          [
+            { opacity: 0, transform: 'translateY(16px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          320,
+        );
+      };
+      const passLabel = (i, n) =>
+        i < n - 1 ? t('play.cover.next', { name: names(n)[i + 1] }) : t('common.continue');
+      const revealFlow = (start, n) => (el) => {
+        let i = start;
+        holdLive(() => slab(i, ROLE, n))(el);
+        const p = el.querySelector('.pass');
+        p.onclick = () => {
+          if (i === n - 1) {
+            go(el, 'reveal-done', 'fwd');
+            return;
+          }
+          i += 1;
+          turnTable(el, i);
+          showName(el.querySelector('h1 b'), names(n)[i]);
+          p.innerHTML = passLabel(i, n);
+          el.querySelector('.hold').focus({ preventScroll: true });
+          p.disabled = true;
+        };
+      };
       const revealCover = (id, title, i, n = 10) =>
         screen(
           'reveal',
@@ -3100,15 +3401,12 @@
           () =>
             cover({
               name: names(n)[i],
-              stage: disc(n),
+              stage: disc(n, i),
               hold: t('play.cover.hold'),
-              next: t('play.cover.next', { name: names(n)[(i + 1) % n] }),
+              next: passLabel(i, n),
               nextOn: false,
             }),
-          holdLive(
-            () => slab(i, ROLE, n),
-            () => disc(n),
-          ),
+          revealFlow(i, n),
         );
       const holding = (id, title, i, n = 10, roles = ROLE) =>
         screen('reveal', id, title, () =>
@@ -3121,7 +3419,7 @@
             down: true,
           }),
         );
-      revealCover('cover', 'Màn che, giữ nút để thử', 0);
+      revealCover('cover', 'Màn che: giữ, thả, rồi chuyển máy (bấm thử)', 0);
       revealCover('cover-long', 'Màn che, tên dài', 2);
       holding('hold-merlin', 'Đang giữ: Merlin', 0);
       holding('hold-percival', 'Đang giữ: Percival', 3);
@@ -3166,13 +3464,21 @@
           if (el.isConnected) f();
         }, ms);
       /* ---- side badge: public screens only, never on the reveal, a quest card or the Lady ---- */
-      const side = (k, label) =>
-        `<span class="side-badge ${k}">${icon(k === 'good' ? 'shield' : 'skull')}${label ?? t('side.' + k)}</span>`;
+      // `other` is the label of the other side: it is laid out unseen, so a pair always has one width, in any language and text size.
+      const side = (k, label, other) =>
+        `<span class="side-badge ${k}" data-other="${other ?? (label ? '' : t(k === 'good' ? 'side.evil' : 'side.good'))}">${icon(k === 'good' ? 'shield' : 'skull')}<span>${label ?? t('side.' + k)}</span></span>`;
       /* ---- home ---- */
-      const home = (saved) => () => {
+      const themeBtn = (p) => {
+        const dark = (p ? themeOf(p) : ctx.theme) === 'dark';
+        return iconBtn(dark ? 'sun' : 'moon', dark ? 'theme.toLight' : 'theme.toDark').replace(
+          'icon-btn',
+          'icon-btn theme-btn',
+        );
+      };
+      const home = (saved) => (p) => {
         const rules = `<button type="button" class="btn outline" data-go="rules">${t('home.rules')}</button>`;
         return wrap(
-          `<div class="top"><header class="bar home-bar">${seg(t('language.label'), ['Tiếng Việt', 'English'], ctx.lang === 'vi' ? 0 : 1)}${iconBtn(ctx.theme === 'dark' ? 'sun' : 'moon', ctx.theme === 'dark' ? 'theme.toLight' : 'theme.toDark')}</header></div>`,
+          `<div class="top"><header class="bar home-bar">${seg(t('language.label'), ['Tiếng Việt', 'English'], ctx.lang === 'vi' ? 0 : 1)}${themeBtn(p)}</header></div>`,
           `<div class="body home"><div class="emblem">${ICON_ART}</div><h1>${t('app.title')}</h1><p>${t('app.tagline')}</p></div>`,
           `<div class="acts col">${saved ? `<button type="button" class="btn primary">${t('home.continue')}<small>${t('home.saved', { count: 7, quest: 3 })}</small></button><div class="pair">${btn('outline', t('home.newGame'), 'data-go="new"')}${rules}</div>` : btn('primary', t('home.newGame')) + rules}</div>`,
         );
@@ -3225,7 +3531,7 @@
       const rules = () =>
         wrap(
           `<div class="top">${bar(t('rules.title'), back(), none)}</div>`,
-          `<div class="body scroll rules" tabindex="0" role="region" aria-label="${t('rules.title')}"><p class="intro-text">${t('rules.intro')}</p>${ruleSection('rules.roles.title', ruleRoles('good', ['merlin', 'percival', 'servant']) + ruleRoles('evil', ['assassin', 'morgana', 'mordred', 'oberon', 'minion']))}${ruleSection('rules.quest.title', ruleSteps())}${ruleSection('rules.table.title', ruleTable())}${ruleSection('rules.win.title', `<ul class="wins"><li>${side('good', t('play.end.good'))}<span>${t('rules.win.good')}</span></li><li>${side('evil', t('play.end.evil'))}<span>${t('rules.win.evil')}</span></li></ul>` + plain(['rules.win.fails', 'rules.win.rejected', 'rules.win.assassin']))}${ruleSection('rules.lady.title', plain(['rules.lady.holder', 'rules.lady.look', 'rules.lady.pass']))}${ruleSection('rules.tips.title', plain(['rules.tips.talk', 'rules.tips.votes', 'rules.tips.merlin', 'rules.tips.evil']))}</div>`,
+          `<div class="body scroll rules has-top" tabindex="0" role="region" aria-label="${t('rules.title')}"><p class="intro-text">${t('rules.intro')}</p>${ruleSection('rules.roles.title', ruleRoles('good', ['merlin', 'percival', 'servant']) + ruleRoles('evil', ['assassin', 'morgana', 'mordred', 'oberon', 'minion']))}${ruleSection('rules.quest.title', ruleSteps())}${ruleSection('rules.table.title', ruleTable())}${ruleSection('rules.win.title', `<ul class="wins"><li>${side('good', t('play.end.good'))}<span>${t('rules.win.good')}</span></li><li>${side('evil', t('play.end.evil'))}<span>${t('rules.win.evil')}</span></li></ul>` + plain(['rules.win.fails', 'rules.win.rejected', 'rules.win.assassin']))}${ruleSection('rules.lady.title', plain(['rules.lady.holder', 'rules.lady.look', 'rules.lady.pass']))}${ruleSection('rules.tips.title', plain(['rules.tips.talk', 'rules.tips.votes', 'rules.tips.merlin', 'rules.tips.evil']))}</div><button type="button" class="to-top" aria-label="${t('common.toTop')}">${icon('arrow-up')}</button>`,
           '',
         );
       const scrolled = (sel) => (el) => {
@@ -3262,17 +3568,30 @@
           e = problemOf(s.list, i),
           name = esc(p.name || i + 1);
         return s.mode
-          ? `<li class="row" data-key="${p.key}"><button type="button" class="icon-btn grip" aria-label="${t('setup.names.drag', { name: p.name })}">${icon('grip-vertical')}</button><span class="who">${name}</span><button type="button" class="icon-btn up" aria-label="${t('setup.names.up', { name: p.name })}"${i ? '' : ' disabled'}>${icon('arrow-up')}</button><button type="button" class="icon-btn down" aria-label="${t('setup.names.down', { name: p.name })}"${i < s.list.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}</button></li>`
-          : `<li class="row" data-key="${p.key}"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}${s.focus === i ? ' focus' : ''}"><input name="player-${i}" value="${esc(p.name)}" autocomplete="off" spellcheck="false" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}><span class="counter" aria-hidden="true">${fieldNote(p.name)}</span><span class="err">${e ? t(e) : ''}</span></span><button type="button" class="icon-btn remove" aria-label="${t('setup.names.remove', { name: p.name || i + 1 })}"${s.list.length === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
+          ? `<li class="row" data-key="${p.key}"><button type="button" class="icon-btn grip" aria-label="${t('setup.names.drag', { name: spoken(p.name, i) })}">${icon('grip-vertical')}</button><span class="who">${name}</span><button type="button" class="icon-btn up" aria-label="${t('setup.names.up', { name: spoken(p.name, i) })}"${i ? '' : ' disabled'}>${icon('arrow-up')}</button><button type="button" class="icon-btn down" aria-label="${t('setup.names.down', { name: spoken(p.name, i) })}"${i < s.list.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}</button></li>`
+          : `<li class="row" data-key="${p.key}"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}${s.focus === i ? ' focus' : ''}"><input name="player-${i}" value="${esc(p.name)}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}><span class="counter" aria-hidden="true">${fieldNote(p.name)}</span><span class="err">${e ? t(e) : ''}</span></span><button type="button" class="icon-btn remove" aria-label="${t('setup.names.remove', { name: spoken(p.name, i) })}" tabindex="-1"${s.list.length === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
       };
       const nameList = (s) =>
         s.list.map((_, i) => nameRow(s, i)).join('') +
         (!s.mode && s.list.length < 10
           ? `<li data-key="add"><button type="button" class="add">${icon('plus')}${t('setup.names.add')}</button></li>`
           : '');
+      // A name that was never checked can be any length: on screen only the NAME is cut, in labels it is shortened.
+      const spoken = (s, i) => {
+        const g = [...s.trim()];
+        return g.length === 0
+          ? String(i + 1)
+          : g.length > MAX
+            ? g.slice(0, MAX).join('') + '…'
+            : s.trim();
+      };
+      const withName = (key, name) => {
+        const [before, after] = t(key, { name: '\u0000' }).split('\u0000');
+        return `<span class="said">${before ? `<span>${before}</span>` : ''}<b>${esc(name)}</b>${after ? `<span>${after}</span>` : ''}</span>`;
+      };
       const nameLine = (s) =>
         s.removed
-          ? `${t('setup.names.removed', { name: s.removed.player.name || s.removed.at + 1 })} <button type="button" class="link">${t('common.undo')}</button>`
+          ? `${withName('setup.names.removed', s.removed.player.name.trim() || String(s.removed.at + 1))}<button type="button" class="link">${t('common.undo')}</button>`
           : s.list.length === 5
             ? t('setup.names.countMin')
             : t('setup.names.count', { count: s.list.length });
@@ -3358,43 +3677,68 @@
             inputs[inputs.length - 1].focus({ preventScroll: true });
             ol.scrollTop = ol.scrollHeight;
           }
-          if (b.matches('.remove')) {
-            const i = indexOf(b),
-              li = b.closest('li'),
-              g = li.cloneNode(true),
-              w = li.offsetWidth;
-            g.removeAttribute('data-key');
-            g.inert = true;
-            g.classList.add('leaving');
-            g.style.cssText = `top:${li.offsetTop}px;width:${w}px`;
-            reflow(ol, () => {
-              const [player] = s.list.splice(i, 1);
-              s.removed = { player, at: i };
-              s.focus = undefined;
-              paint();
-            });
-            ol.append(g);
-            const a = anim(
-              g,
-              [
-                { opacity: 1, transform: 'none' },
-                { opacity: 0, transform: 'translateX(-16px)' },
-              ],
-              160,
-              { fill: 'forwards' },
-            );
-            a ? (a.onfinish = () => g.remove()) : g.remove();
-          }
+          if (b.matches('.remove')) removeAt(indexOf(b));
           if (b.matches('.up')) swap(indexOf(b), indexOf(b) - 1);
           if (b.matches('.down')) swap(indexOf(b), indexOf(b) + 1);
+        };
+        const removeAt = (i) => {
+          const li = ol.children[i],
+            g = li.cloneNode(true),
+            w = li.offsetWidth;
+          g.removeAttribute('data-key');
+          g.inert = true;
+          g.classList.add('leaving');
+          g.style.cssText = `top:${li.offsetTop}px;width:${w}px`;
+          reflow(ol, () => {
+            const [player] = s.list.splice(i, 1);
+            s.removed = { player, at: i };
+            s.focus = undefined;
+            paint();
+          });
+          ol.append(g);
+          const a = anim(
+            g,
+            [
+              { opacity: 1, transform: 'none' },
+              { opacity: 0, transform: 'translateX(-16px)' },
+            ],
+            160,
+            { fill: 'forwards' },
+          );
+          a ? (a.onfinish = () => g.remove()) : g.remove();
+        };
+        // Without a pointer: Backspace or Delete in an empty name removes that player. A key held down to clear the text does not.
+        ol.onkeydown = (e) => {
+          if (!e.target.matches('input') || e.isComposing) return;
+          const i = indexOf(e.target),
+            inputs = () => [...ol.querySelectorAll('.row:not(.leaving) input')];
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (e.repeat) return;
+            (inputs()[i + 1] ?? ol.querySelector('.add') ?? (main.disabled ? null : main))?.focus();
+          }
+          if (
+            (e.key === 'Backspace' || e.key === 'Delete') &&
+            !e.repeat &&
+            e.target.value === '' &&
+            s.list.length > 5
+          ) {
+            e.preventDefault();
+            removeAt(i);
+            const list = inputs();
+            list[Math.min(e.key === 'Delete' ? i : Math.max(i - 1, 0), list.length - 1)].focus();
+          }
         };
         line.onclick = (e) => {
           if (!e.target.closest('.link')) return;
           reflow(ol, () => {
-            s.list.splice(s.removed.at, 0, s.removed.player);
+            const at = s.removed.at;
+            s.list.splice(at, 0, s.removed.player);
             s.removed = null;
             paint();
+            line.dataset.at = at;
           });
+          ol.querySelectorAll('.row:not(.leaving) input')[+line.dataset.at]?.focus();
         };
         el.querySelector('.seg').onclick = (e) => {
           const b = e.target.closest('button');
@@ -3474,6 +3818,15 @@
         ...players(9)(),
         removed: { at: 9, player: { key: '9', name: 'Thảo', touched: true } },
       }));
+      nameScreen('names-100', 'Vừa xóa tên 100 ký tự: nút hoàn tác vẫn đủ', () => ({
+        ...players(9, { with: { 3: 'Nguyenhoang'.repeat(10).slice(0, 100) } })(),
+        removed: { at: 9, player: { key: '9', name: 'Phuonguyen'.repeat(10), touched: true } },
+      }));
+      nameScreen(
+        'seats-100',
+        'Đổi chỗ với tên 100 ký tự',
+        players(7, { mode: 1, with: { 1: 'Nguyenhoang'.repeat(10).slice(0, 100) } }),
+      );
       nameScreen('seats', 'Đổi chỗ: kéo tay nắm hoặc bấm mũi tên', players(10, { mode: 1 }));
       /* ---- roles ---- */
       const GOOD = { 5: 3, 6: 4, 7: 4, 8: 5, 9: 6, 10: 6 };
@@ -3505,16 +3858,83 @@
           return ['advice', t('setup.advice.percivalNeedsEvil')];
         return null;
       };
+      const roleItems = (s) => {
+        const places = s.n - GOOD[s.n],
+          on = (r) => s.on.includes(r),
+          evil = OPTIONAL.filter((x) => x !== 'percival' && on(x)),
+          servants = GOOD[s.n] - 1 - (on('percival') ? 1 : 0),
+          minions = places - 1 - evil.length;
+        return {
+          good: [['merlin'], ...(on('percival') ? [['percival']] : []), ['servant', servants]],
+          evil: [
+            ['assassin'],
+            ...evil.map((r) => [r]),
+            ...(minions > 0 ? [['minion', minions]] : []),
+          ],
+        };
+      };
+      const roleItem = ([r, n]) =>
+        `<span class="item" data-item="${r}">${t('play.roles.' + r)}${n ? ` <span class="times">x${n}</span>` : ''}</span>`;
       const roleSum = (s) => {
-        const r = (k) => t('play.roles.' + k),
-          places = s.n - GOOD[s.n],
-          g = [r('merlin')],
-          e = [r('assassin')];
-        if (s.on.includes('percival')) g.push(r('percival'));
-        g.push(`${r('servant')} x${GOOD[s.n] - g.length}`);
-        e.push(...OPTIONAL.filter((x) => x !== 'percival' && s.on.includes(x)).map(r));
-        if (places > e.length) e.push(`${r('minion')} x${places - e.length}`);
-        return `<p>${side('good', `${t('side.good')} ${GOOD[s.n]}`)}<span>${g.join(', ')}</span></p><p>${side('evil', `${t('side.evil')} ${places}`)}<span>${e.join(', ')}</span></p>`;
+        const places = s.n - GOOD[s.n],
+          items = roleItems(s),
+          g = `${t('side.good')} ${GOOD[s.n]}`,
+          e = `${t('side.evil')} ${places}`;
+        return `<p>${side('good', g, e)}<span class="items" data-side="good">${items.good.map(roleItem).join('')}</span></p><p>${side('evil', e, g)}<span class="items" data-side="evil">${items.evil.map(roleItem).join('')}</span></p>`;
+      };
+      // Changes only what changed: names that stay keep their node and never fade, they just move over.
+      const updateSum = (sum, s) => {
+        const want = roleItems(s);
+        for (const box of sum.querySelectorAll('.items')) {
+          const list = want[box.dataset.side],
+            old = new Map([...box.querySelectorAll('.item')].map((e) => [e.dataset.item, e])),
+            was = new Map([...old].map(([k, e]) => [k, e.getBoundingClientRect()])),
+            base = box.getBoundingClientRect();
+          for (const [k, e] of old)
+            if (!list.some((x) => x[0] === k)) {
+              const r = was.get(k);
+              e.remove();
+              const g = e.cloneNode(true);
+              g.className = 'item-gone';
+              g.style.cssText = `left:${r.left - base.left}px;top:${r.top - base.top}px`;
+              box.append(g);
+              const a = anim(g, [{ opacity: 1 }, { opacity: 0 }], 120, { fill: 'forwards' });
+              a ? (a.onfinish = () => g.remove()) : g.remove();
+            }
+          const fresh = [];
+          list.forEach((x, i) => {
+            let e = old.get(x[0]);
+            if (!e) {
+              const d = document.createElement('template');
+              d.innerHTML = roleItem(x);
+              e = d.content.firstChild;
+              fresh.push(e);
+            } else if (x[1]) {
+              const c = e.querySelector('.times');
+              if (c.textContent !== 'x' + x[1]) {
+                c.textContent = 'x' + x[1];
+                anim(c, [{ opacity: 0.3 }, { opacity: 1 }], 160);
+              }
+            }
+            if (box.children[i] !== e) box.insertBefore(e, box.children[i] ?? null);
+          });
+          for (const e of fresh) anim(e, [{ opacity: 0 }, { opacity: 1 }], 160);
+          for (const e of box.querySelectorAll('.item'))
+            if (was.has(e.dataset.item)) {
+              e.getAnimations().forEach((a) => a.cancel());
+              const r = was.get(e.dataset.item),
+                n = e.getBoundingClientRect();
+              if (Math.abs(r.left - n.left) + Math.abs(r.top - n.top) > 1)
+                anim(
+                  e,
+                  [
+                    { transform: `translate(${r.left - n.left}px,${r.top - n.top}px)` },
+                    { transform: 'none' },
+                  ],
+                  160,
+                );
+            }
+        }
       };
       const noteHtml = (n) =>
         n ? icon(n[0] === 'error' ? 'triangle-alert' : 'info') + `<span>${n[1]}</span>` : '';
@@ -3532,16 +3952,12 @@
           g = el.querySelector('.seg'),
           sum = el.querySelector('.sum'),
           msg = el.querySelector('.msg');
-        const paint = (dir) => {
+        const paint = () => {
           el.querySelectorAll('[role=switch]').forEach((b) => {
             const k = b.dataset.role;
             b.setAttribute('aria-checked', k === 'lady' ? s.lady : s.on.includes(k));
           });
-          const html = roleSum(s);
-          if (sum.innerHTML !== html) {
-            sum.innerHTML = html;
-            dir ? slideIn(sum, dir) : anim(sum, [{ opacity: 0.4 }, { opacity: 1 }], 160);
-          }
+          updateSum(sum, s);
           const n = roleNote(s),
             was = msg.textContent;
           msg.className = `msg two ${n?.[0] ?? ''}`;
@@ -3556,7 +3972,7 @@
               if (k === 'lady') s.lady = !s.lady;
               else s.on = s.on.includes(k) ? s.on.filter((x) => x !== k) : [...s.on, k];
               pickTab(g, presetOf(s));
-              paint(0);
+              paint();
             }),
         );
         g.onclick = (e) => {
@@ -3565,9 +3981,9 @@
           const i = b.nextElementSibling?.matches('button') ? 0 : 1,
             same = b.getAttribute('aria-pressed') === 'true';
           if (same) return;
-          const dir = pickTab(g, i);
+          pickTab(g, i);
           s.on = [...[SUGGESTED[s.n], []][i]];
-          paint(dir);
+          paint();
         };
       };
       const roleScreen = (id, title, n, on, lady) => {
@@ -3590,19 +4006,36 @@
       screen(
         'reveal',
         'pass',
-        'Khoảnh khắc: chuyền máy cho người kế',
+        'Khoảnh khắc: ba lần chuyền máy, bàn xoay từng ghế',
         () =>
           cover({
-            name: names(10)[1],
+            name: names(10)[0],
             stage: disc(10),
             hold: t('play.cover.hold'),
-            next: t('play.cover.next', { name: names(10)[2] }),
+            next: passLabel(0, 10),
+            nextOn: false,
           }),
-        holdLive(
-          () => slab(1, ROLE, 10),
-          () => disc(10),
-        ),
-        enter,
+        revealFlow(0, 10),
+        (el) =>
+          [0, 1, 2].forEach((k) =>
+            wait(
+              700 + k * 1700,
+              () => {
+                const h = el.querySelector('.hold'),
+                  key = (type) => h.dispatchEvent(new KeyboardEvent(type, { key: ' ' }));
+                key('keydown');
+                wait(
+                  700,
+                  () => {
+                    key('keyup');
+                    el.querySelector('.pass').click();
+                  },
+                  el,
+                );
+              },
+              el,
+            ),
+          ),
       );
       screen('reveal', 'reveal-done', 'Mọi người đã xem vai', () =>
         prompt(
@@ -3634,10 +4067,7 @@
             next: t('common.continue'),
             nextOn: false,
           }),
-        holdLive(
-          () => slab(6, ROLE, 10),
-          () => disc(10),
-        ),
+        holdLive(() => slab(6, ROLE, 10)),
       );
       screen('reveal', 'review-hold', 'Xem lại vai: đang giữ', () =>
         cover({
@@ -3788,16 +4218,42 @@
         enter,
       );
       /* ---- quest ---- */
-      const qcover = (who = 1, turn = 1) =>
-        `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(names(10)[who].length, 4)}">${esc(names(10)[who])}</b></h1><p class="lead">${t('play.quest.progress', { n: 4, index: turn, count: 5 })}</p></div><div class="body"><div class="stage">${disc(10)}</div></div><div class="cover-acts"><button type="button" class="hold tap"><span>${t('play.quest.open')}</span></button></div></div>`;
-      screen('quest', 'quest-cover', 'Màn che của từng người (bấm thử)', () => qcover());
+      // The team passes the phone: the table has one seat per member and turns one seat after each card.
+      const QTEAM = [1, 2, 4, 7, 9],
+        turnOf = (p) => p?._turn ?? 0;
+      const qcover = (p, turn = turnOf(p), shown = turn) => {
+        const name = names(10)[QTEAM[turn]];
+        return `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(name.length, 4)}">${esc(name)}</b></h1><p class="lead">${t('play.quest.progress', { n: 4, index: turn + 1, count: 5 })}</p></div><div class="body"><div class="stage">${disc(5, shown)}</div></div><div class="cover-acts"><button type="button" class="hold tap"><span>${t('play.quest.open')}</span></button></div></div>`;
+      };
+      const nextMember = (p) => {
+        if (turnOf(p) === QTEAM.length - 1) {
+          p._turn = 0;
+          go(p, 'quest-done', 'fwd');
+          return;
+        }
+        p._turn = turnOf(p) + 1;
+        go(p, 'quest-cover', 'pass');
+        const spin = p.querySelector('.spin');
+        spin.style.transition = 'none';
+        turnTable(p, p._turn - 1);
+        void spin.getBoundingClientRect();
+        spin.style.transition = '';
+        turnTable(p, p._turn);
+      };
+      screen('quest', 'quest-cover', 'Màn che của từng người (bấm thử cả đội)', qcover);
       // Hold a card to play it. The progress line sits apart from the cards and grows from its middle, so it points at neither.
       const HOLD_MS = 500,
-        ORDER = ['fail', 'success'];
-      const choose = (msg, down) => () =>
+        ORDERS = [
+          ['fail', 'success'],
+          ['success', 'fail'],
+          ['success', 'fail'],
+          ['fail', 'success'],
+          ['success', 'fail'],
+        ];
+      const choose = (msg, down) => (p) =>
         wrap(
-          `<div class="top"><h1 class="mid-title">${t('play.quest.title')}</h1><p class="lead"><b>${esc(names(10)[1])}</b></p></div>`,
-          `<div class="body pick">${ORDER.map((k) => `<button type="button" class="qcard" data-k="${k}"><span class="pat">${STAR}</span><span>${t('play.cards.' + k)}</span></button>`).join('')}</div>`,
+          `<div class="top"><h1 class="mid-title">${t('play.quest.title')}</h1><p class="lead"><b>${esc(names(10)[QTEAM[turnOf(p)]])}</b></p></div>`,
+          `<div class="body pick">${ORDERS[turnOf(p)].map((k) => `<button type="button" class="qcard" data-k="${k}"><span class="pat">${STAR}</span><span>${t('play.cards.' + k)}</span></button>`).join('')}</div>`,
           `<div class="acts col"><div class="holdbar" aria-hidden="true"><i${down ? ' style="transform:scaleX(.6)"' : ''}></i></div><p class="msg three" role="status">${t(msg)}</p></div>`,
         );
       const pickLive = (side) => (el) => {
@@ -3832,7 +4288,7 @@
             timer: setTimeout(() => {
               end();
               if (card.dataset.k === 'fail' && side === 'good') say('play.quest.refused');
-              else go(el, 'quest-next', 'pass');
+              else nextMember(el);
             }, HOLD_MS),
           };
           return true;
@@ -3906,7 +4362,7 @@
         choose('play.quest.refused'),
         pickLive('good'),
       );
-      screen('quest', 'quest-next', 'Đã nộp: sang màn che của người kế', () => qcover(2, 2));
+      screen('quest', 'quest-next', 'Đã nộp: sang màn che của người kế', (p) => qcover(p, 1));
       screen('quest', 'quest-done', 'Cả đội đã nộp lá', () =>
         prompt(t('play.table.place'), t('play.quest.allPlayed'), t('play.quest.turn')),
       );
@@ -4042,12 +4498,12 @@
           ),
       );
       const ladySlab = (k) =>
-        `<div class="slab lady"><p class="role">${esc(names()[6])}</p><p class="role">${t('play.lady.' + k)}</p><p class="what">${t('play.lady.mayLie')}</p></div>`;
+        `<div class="slab lady"><p class="role">${esc(names()[6])}</p>${quietSide(k === 'evil')}<p class="what">${t('play.lady.mayLie')}</p></div>`;
       const ladyCover = (k) => () =>
         cover({
           name: names()[4],
           stage: k ? ladySlab(k) : disc(10),
-          hold: t(k ? 'play.cover.release' : 'play.lady.hold'),
+          hold: t(k ? 'play.cover.release' : 'play.cover.hold'),
           next: t('play.lady.passOn'),
           nextOn: !!k,
           down: !!k,
@@ -4057,11 +4513,7 @@
         'lady-cover',
         'Màn che của người giữ, giữ nút để thử',
         ladyCover(null),
-        holdLive(
-          () => ladySlab('good'),
-          () => disc(10),
-          'play.lady.hold',
-        ),
+        holdLive(() => ladySlab('good')),
       );
       screen('lady', 'lady-good', 'Đang giữ: phe Thiện', ladyCover('good'));
       screen('lady', 'lady-evil', 'Đang giữ: phe Ác', ladyCover('evil'));
@@ -4256,7 +4708,7 @@
       screen('history', 'history', 'Lịch sử, mở từ màn chọn đội', () =>
         wrap(
           `<div class="top">${bar(t('play.history.title'), back(), none)}</div>`,
-          `<div class="body scroll hist">${H.map(
+          `<div class="body scroll hist has-top" tabindex="0" role="region" aria-label="${t('play.history.title')}">${H.map(
             ([q, r, tries, lady]) =>
               `<section><h2>${t('play.history.quest', { n: q + 1 })}, <span>${r ? t(r[0] ? 'play.history.success' : 'play.history.fail', { fails: r[1] }) : t('play.history.now')}</span></h2><ol>${[
                 ...tries.entries(),
@@ -4269,9 +4721,18 @@
                 .join(
                   '',
                 )}</ol>${lady ? `<p class="lady-use">${icon('droplets')}<span>${t('play.history.lady', { holder: names()[lady[0]], target: names()[lady[1]] })}</span></p>` : ''}</section>`,
-          ).join('')}</div>`,
+          ).join(
+            '',
+          )}</div><button type="button" class="to-top" aria-label="${t('common.toTop')}">${icon('arrow-up')}</button>`,
           '',
         ),
+      );
+      screen(
+        'history',
+        'history-end',
+        'Đã cuộn: có nút lên đầu trang',
+        S.find((x) => x.id === 'history').draw,
+        scrolled('end'),
       );
       screen('history', 'history-empty', 'Chưa có gì', () =>
         wrap(
@@ -4351,9 +4812,9 @@
         [700, (el) => go(el, 'names', 'fwd')],
         [1900, (el) => go(el, 'home', 'back')],
       ]);
-      auto('m-history', 'Mở và đóng lịch sử', 'team-10', [
-        [700, (el) => go(el, 'history', 'up')],
-        [2100, (el) => go(el, 'team-10', 'down')],
+      auto('m-history', 'Mở lịch sử rồi quay lại, như mọi màn', 'team-10', [
+        [700, (el) => go(el, 'history', 'fwd')],
+        [2100, (el) => go(el, 'team-10', 'back')],
       ]);
       auto('m-dialog', 'Mở và đóng hộp thoại', 'team-10', [
         [
@@ -4416,9 +4877,17 @@
 
       const root = document.documentElement;
       const moreMark = (e) => {
-        const f = () =>
+        const up = e.parentElement.querySelector('.to-top');
+        const f = () => {
           e.classList.toggle('more', e.scrollTop + e.clientHeight < e.scrollHeight - 4);
+          up?.classList.toggle('on', e.scrollTop > 200);
+        };
         e.onscroll = f;
+        if (up)
+          up.onclick = () => {
+            e.focus({ preventScroll: true });
+            e.scrollTo({ top: 0, behavior: calm() ? 'instant' : 'smooth' });
+          };
         requestAnimationFrame(f);
       };
       const phone = (s) => {
@@ -4428,7 +4897,7 @@
         p.dataset.cur = s.id;
         p.addEventListener('click', (e) => navigate(p, e));
         p.setAttribute('aria-label', s.title);
-        p.innerHTML = s.draw();
+        p.innerHTML = s.draw(p);
         s.live?.(p);
         s.play?.(p);
         wire(p);
