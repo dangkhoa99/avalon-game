@@ -34,7 +34,7 @@ export const SetupNamesScreen: React.FC = () => {
         <>
           <AppHeader title={t('setup.names.title')} onBack={back} />
 
-          <p className="truncate text-center leading-tight text-muted-foreground">
+          <p className="truncate text-center leading-tight text-muted-foreground big:text-balance big:whitespace-normal">
             {t('setup.names.hint')}
           </p>
 

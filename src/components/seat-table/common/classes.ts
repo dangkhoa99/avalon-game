@@ -43,7 +43,8 @@ export class SeatClasses {
     return cn(
       'absolute -top-3 grid size-5 place-items-center rounded-full',
       'bg-foreground text-background ring-2 ring-background',
-      'big:-top-[calc(12px*var(--k))] big:size-[calc(22px*var(--k))] big:[&>svg]:size-[calc(14px*var(--k))]',
+      'big:-top-[calc(var(--badge)*0.55)] big:size-(--badge) big:[--badge:min(22px*var(--k),var(--seat)*0.4)]',
+      'big:[&>svg]:size-[calc(var(--badge)*0.65)]',
     );
   }
 }

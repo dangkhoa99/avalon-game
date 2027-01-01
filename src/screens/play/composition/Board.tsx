@@ -38,7 +38,7 @@ export const Board: React.FC<IProps> = (props) => {
 
           <QuestTrack {...TableView.getTrack({ state: game })} />
 
-          <p className="truncate text-center leading-tight text-muted-foreground tall:text-lg big:text-[length:min(var(--text-lg),6.2cqi)]">
+          <p className="truncate text-center leading-tight text-muted-foreground tall:text-lg big:text-[length:min(var(--text-lg),6.2cqi)] big:text-balance big:whitespace-normal">
             {lead.label}{' '}
             <b className="text-foreground big:text-[length:min(var(--text-xl),6.8cqi)]">
               {lead.name}

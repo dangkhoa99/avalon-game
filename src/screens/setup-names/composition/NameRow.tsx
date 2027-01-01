@@ -33,7 +33,7 @@ export const NameRow: React.FC<IProps> = (props) => {
       data-seat={seat.id}
       className="flex min-h-14 items-center pb-1.5 big:min-h-[calc(var(--line)+6px)]"
     >
-      <span className="w-7 flex-none text-center font-extrabold text-muted-foreground lining-nums">
+      <span className="w-7 flex-none text-center font-extrabold text-muted-foreground lining-nums big:w-[max(28px,2.4ch)]">
         {index + 1}
       </span>
 
