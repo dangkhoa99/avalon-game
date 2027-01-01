@@ -14,10 +14,10 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | A2 | 5 người, bộ cơ bản | NV 1, 3 thất bại; NV 2, 4, 5 thành công. Sát thủ chỉ Người hầu | Chơi đủ 5 NV, phe Thiện thắng | chưa chạy |
 | A3 | 6 người, bộ gợi ý | NV 1, 2, 3 đều có 1 lá B | Phe Ác thắng ngay sau NV 3, không có ám sát | chưa chạy |
 | A4 | 7 người, bộ gợi ý | NV 1: năm đội bị bác bỏ | Phe Ác thắng ngay sau lần thứ 5, chưa ai nộp lá | chưa chạy |
-| A5 | 7 người, Tiên nữ | Thắng thua 2-2 tới NV 5, NV 5 thành công. Sát thủ chỉ Percival | Tiên nữ tới đúng 3 lần, phe Thiện thắng | chưa chạy |
+| A5 | 7 người, bộ gợi ý, Tiên nữ | NV 1-5 lần lượt T, B, T, B (2 lá B), T. Sát thủ chỉ Percival | Tiên nữ tới đúng 3 lần, phe Thiện thắng | chưa chạy |
 | A6 | 8 người, bộ gợi ý | NV 1, 2 thành công, NV 3 thất bại, NV 4 có đúng 1 lá B | NV 4 thành công, tới ám sát | chưa chạy |
-| A7 | 9 người, Tiên nữ | NV 1, 2 thất bại, NV 3 thành công, NV 4 có 2 lá B | NV 4 thất bại, phe Ác thắng, không tới Tiên nữ lần 3 | chưa chạy |
-| A8 | 10 người, bộ gợi ý, Tiên nữ | Hòa 2-2, NV 5 thất bại | Phe Ác thắng ở NV 5, không có ám sát | chưa chạy |
+| A7 | 9 người, bộ gợi ý, Tiên nữ | NV 1, 2 thất bại, NV 3 thành công, NV 4 có 2 lá B | NV 4 thất bại, phe Ác thắng, không tới Tiên nữ lần 3 | chưa chạy |
+| A8 | 10 người, bộ gợi ý, Tiên nữ | Tỷ số 2-2 sau NV 4, NV 5 thất bại | Phe Ác thắng ở NV 5, không có ám sát | chưa chạy |
 
 ## B. Số người, chia vai, ai thấy ai
 
@@ -29,10 +29,13 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | B4 | Merlin, ván không có Mordred | Thấy hết phe Ác | chưa chạy |
 | B5 | Percival, ván có Morgana | Hai người ghi "Merlin?", không biết ai là ai | chưa chạy |
 | B6 | Percival, ván không có Morgana | Một người ghi "Merlin" | chưa chạy |
-| B7 | Sát thủ, Morgana, Mordred, Tay sai, ván có Oberon | Thấy nhau, không thấy Oberon | chưa chạy |
+| B7 | 10 người: (a) Sát thủ, Morgana, Mordred, Oberon; (b) Sát thủ, 2 Tay sai, Oberon | Sát thủ, Morgana, Mordred, Tay sai thấy nhau, không thấy Oberon | chưa chạy |
 | B8 | Oberon và Người hầu | Mọi người đều "chưa rõ" | chưa chạy |
-| B9 | 5 người, bật ba vai Ác tùy chọn | Báo lỗi quá nhiều vai Ác, không chia được | chưa chạy |
+| B9 | 5 người bật Morgana, rồi bật thêm Mordred. 7 người bật Morgana, Mordred, Oberon | Một vai Ác tùy chọn ở 5 người thì chia được; hai vai (và ba vai ở 7 người) báo lỗi quá nhiều vai Ác, không chia được | chưa chạy |
 | B10 | Morgana không có Percival; 5 người có Percival mà không có Mordred hay Morgana | Chỉ nhắc, vẫn chia được | chưa chạy |
+| B11 | Chia nhiều ván cùng một nhóm | Đội trưởng đầu tiên ngẫu nhiên, không luôn là một người | chưa chạy |
+| B12 | Bộ "Gợi ý" và "Cơ bản" ở 5-10 người | Đúng bảng bộ vai ở PLAN mục 2; Cơ bản chỉ có Merlin, Sát thủ, Người hầu, Tay sai | chưa chạy |
+| B13 | Câu mô tả vai khi ván thiếu Mordred, Morgana hoặc Percival | Đúng bảng ở DESIGN mục 5, Xem vai | chưa chạy |
 
 ## C. Chọn đội và bỏ phiếu
 
@@ -64,12 +67,13 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 
 | Mã | Kịch bản | Mong đợi | Trạng thái |
 | --- | --- | --- | --- |
-| E1 | Người giữ đầu tiên | Người ngồi bên phải đội trưởng đầu tiên, tức là người ngay trước trong thứ tự ngồi | chưa chạy |
+| E1 | Người giữ đầu tiên, gồm trường hợp đội trưởng đầu tiên là người đầu danh sách | Người ngồi bên phải đội trưởng đầu tiên, tức là người ngay trước trong thứ tự ngồi; đội trưởng ở đầu danh sách thì người giữ ở cuối | chưa chạy |
 | E2 | Sau NV 1, 2, 3, 4 | Không tới sau NV 1, có tới sau NV 2, 3, 4 | chưa chạy |
 | E3 | Ván kết thúc hoặc tới ám sát sau NV 3 hoặc 4 | Không tới Tiên nữ nữa | chưa chạy |
 | E4 | Chọn chính mình, chọn người đã từng giữ | Đều bị từ chối, có nói lý do | chưa chạy |
 | E5 | Xem một người phe Thiện, một người phe Ác, và Mordred | Chỉ thấy phe, không thấy vai. Mordred là phe Ác | chưa chạy |
 | E6 | Sau khi xem | Người bị xem giữ tiếp; lịch sử ghi ai xem ai, không ghi kết quả | chưa chạy |
+| E7 | Ván không bật Tiên nữ | Không bao giờ tới Tiên nữ | chưa chạy |
 
 ## F. Ám sát
 
@@ -77,7 +81,7 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | --- | --- | --- | --- |
 | F1 | Chỉ đúng Merlin | Phe Ác thắng | chưa chạy |
 | F2 | Chỉ Percival hoặc Người hầu | Phe Thiện thắng | chưa chạy |
-| F3 | Chỉ một đồng bọn | App vẫn nhận, tính là đoán sai, phe Thiện thắng. App không tự lộ người đó là phe Ác trước khi chốt | chưa chạy |
+| F3 | Chỉ một đồng bọn | App vẫn nhận, tính là đoán sai, phe Thiện thắng (khác sách, xem PLAN mục 1). App không tự lộ người đó là phe Ác trước khi chốt | chưa chạy |
 | F4 | Sát thủ chỉ chính mình | Bị từ chối | chưa chạy |
 
 ## G. Không lộ bí mật
@@ -92,19 +96,24 @@ Ký hiệu: T = lá Thành công, B = lá Thất bại, NV = nhiệm vụ. Tỷ 
 | G6 | So màn xem vai của mọi vai | Cùng bố cục, cùng chiều cao, không màu phe | chưa chạy |
 | G7 | Lịch sử khi ván chưa xong | Không có vai, phe, hay ai nộp lá nào | chưa chạy |
 | G8 | Xem lại vai giữa lúc đang chọn đội | Đi qua màn che, đội đang chọn còn nguyên | chưa chạy |
+| G9 | Lá để nộp của nhiều người và nhiều lượt | Hai lá giống hệt nhau, chỉ khác chữ; bên trái hay phải ngẫu nhiên từng người; phe Thiện bị từ chối cùng kiểu dòng nhắc | chưa chạy |
+| G10 | Xem phe một người Thiện và một người Ác | Cùng bố cục, cùng vị trí chữ, không màu, không biểu tượng | chưa chạy |
 
 ## H. Ngoài luật: tạo ván, lưu, hiển thị
 
 | Mã | Kịch bản | Mong đợi | Trạng thái |
 | --- | --- | --- | --- |
-| H1 | Tên trống, trùng khác hoa thường, 14 và 15 ký tự | Chỉ 14 ký tự là hợp lệ; lỗi nói đúng lý do | chưa chạy |
+| H1 | Tên trống, trùng khác hoa thường, 14 và 15 ký tự | 14 ký tự hợp lệ; 15 ký tự, trống, trùng đều bị chặn, lỗi nói đúng lý do | chưa chạy |
 | H2 | Thêm tới 10, xóa về 5, hoàn tác | Không vượt giới hạn, hoàn tác đúng người đúng chỗ | chưa chạy |
-| H3 | Đổi chỗ ngồi rồi chia vai | Đội trưởng và Tiên nữ đi theo thứ tự mới | chưa chạy |
+| H3 | Đổi chỗ ngồi rồi chia vai | Ghế quanh bàn, đội trưởng kế tiếp và người giữ Tiên nữ đầu tiên theo thứ tự mới | chưa chạy |
 | H4 | Rời ván, chơi tiếp, tạo ván mới khi có ván lưu | Chơi tiếp đúng chỗ; ván cũ chỉ mất sau khi xác nhận | chưa chạy |
 | H5 | Chơi lại cùng nhóm | Giữ tên, chỗ ngồi, bộ vai; vai chia lại; không còn gì của ván trước | chưa chạy |
 | H6 | Tắt mạng, mở lại bản build và chơi | Mở và chơi được | chưa chạy |
 | H7 | 10 người, tên 14 ký tự, 320x568 và 390x844, chữ 130%, hai nền, hai ngôn ngữ | Không tràn, không mất nút, đổi ngôn ngữ giữa ván không hỏng gì | chưa chạy |
 | H8 | Bật giảm chuyển động, chơi một nhiệm vụ | Chơi được, không kẹt ở đếm phiếu, lật lá, ám sát | chưa chạy |
+| H9 | Màn kết thúc của cả bốn cách | Đúng phe thắng, lý do, vai từng người, lá từng người ở mỗi NV, người bị Sát thủ chọn | chưa chạy |
+| H10 | Lịch sử giữa ván | Đúng đội trưởng, đội, tỷ số, người từ chối của từng đội; NV mới nhất ở trên | chưa chạy |
+| H11 | Trang Luật chơi | Bảng số người và nhãn "2x" đúng PLAN mục 1; nút lên đầu trang đúng DESIGN | chưa chạy |
 
 ## Kết quả
 

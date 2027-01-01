@@ -62,6 +62,10 @@ Merlin và Sát thủ luôn có mặt. Các vai khác bật/tắt được, ch�
 | Người ám sát      | Cả phe Ác xử lý                    | Vai Sát thủ chốt          |
 | Vai và bài bổ sung | Hơn 10 vai riêng, 5 bản mở rộng    | Các vai ở bảng trên       |
 
+### Chỗ app khác sách luật
+
+Sách nói Sát thủ chỉ một người **phe Thiện**. App nhận cả khi chỉ trúng đồng bọn và tính là đoán sai: nếu từ chối thì app đã tự lộ người đó, ví dụ Oberon, là phe Ác. Chỉ chính mình thì bị từ chối.
+
 ## 2. Thiết kế cho một máy chuyền tay
 
 Yêu cầu khó nhất là **không lộ bí mật** qua màn hình, thao tác hoặc thời gian cầm máy.
@@ -69,7 +73,7 @@ Yêu cầu khó nhất là **không lộ bí mật** qua màn hình, thao tác h
 | Bước         | Cách làm                                                                                                     | Chống lộ                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nhập tên     | Nhập theo **chiều kim đồng hồ** quanh bàn, kéo thả để đổi chỗ. Tên tối đa 14 ký tự, không trống, không trùng; báo lỗi ngay lúc nhập                                                | Thứ tự ngồi quyết định đội trưởng kế tiếp và người giữ Tiên nữ đầu tiên                                                                         |
-| Xem vai      | Màn che "Đưa máy cho An" → giữ nút để xem vai và những người mình thấy → thả ra là che → chuyển người kế     | Mọi vai cùng bố cục, không đổi màu nền theo phe. Hai ứng viên của Percival xếp ngẫu nhiên                                                       |
+| Xem vai      | Màn che "Đưa máy cho An" → giữ nút để xem vai và những người mình thấy → thả ra là che → chuyển người kế     | Mọi vai cùng bố cục, không đổi màu nền theo phe. Danh sách theo thứ tự ngồi, hai ứng viên của Percival cùng một nhãn                                                       |
 | Chọn đội     | Máy để giữa bàn, chạm tên để chọn đủ số người                                                                | Công khai                                                                                                                                       |
 | Bỏ phiếu     | App đếm 3-2-1, cả bàn cùng giơ ngón cái; sau đó chạm vào ai từ chối                                          | Không chuyền máy để bỏ phiếu: 10 người × tối đa 5 lần là quá chậm, mà phiếu vốn công khai                                                       |
 | Đi nhiệm vụ  | Chuyền máy trong đội, mỗi người có màn che riêng rồi chọn lá và xác nhận                                     | Ai cũng thấy đủ hai lá, vị trí đổi ngẫu nhiên mỗi lượt. Phe Thiện chọn Thất bại thì bị từ chối bằng dòng chữ nhỏ, không khóa nút sẵn             |
