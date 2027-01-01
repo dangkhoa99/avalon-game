@@ -1,0 +1,76 @@
+import { ConstClass, type TConstValue } from '@/common';
+import { Roles, type TOptionalRole } from './roles';
+
+export interface IPlayerCountRule {
+  good: number;
+  evil: number;
+  /** One entry per quest. */
+  teamSizes: readonly number[];
+  /** Fail cards that make each quest fail. */
+  failsNeeded: readonly number[];
+  defaultRoles: readonly TOptionalRole[];
+}
+
+export class PlayerCountRules {
+  static readonly BY_PLAYER_COUNT: Partial<Record<number, IPlayerCountRule>> = {
+    5: {
+      good: 3,
+      evil: 2,
+      teamSizes: [2, 3, 2, 3, 3],
+      failsNeeded: [1, 1, 1, 1, 1],
+      defaultRoles: [Roles.PERCIVAL, Roles.MORGANA],
+    },
+    6: {
+      good: 4,
+      evil: 2,
+      teamSizes: [2, 3, 4, 3, 4],
+      failsNeeded: [1, 1, 1, 1, 1],
+      defaultRoles: [Roles.PERCIVAL, Roles.MORGANA],
+    },
+    7: {
+      good: 4,
+      evil: 3,
+      teamSizes: [2, 3, 3, 4, 4],
+      failsNeeded: [1, 1, 1, 2, 1],
+      defaultRoles: [Roles.PERCIVAL, Roles.MORGANA, Roles.MORDRED],
+    },
+    8: {
+      good: 5,
+      evil: 3,
+      teamSizes: [3, 4, 4, 5, 5],
+      failsNeeded: [1, 1, 1, 2, 1],
+      defaultRoles: [Roles.PERCIVAL, Roles.MORGANA, Roles.MORDRED],
+    },
+    9: {
+      good: 6,
+      evil: 3,
+      teamSizes: [3, 4, 4, 5, 5],
+      failsNeeded: [1, 1, 1, 2, 1],
+      defaultRoles: [Roles.PERCIVAL, Roles.MORGANA, Roles.MORDRED],
+    },
+    10: {
+      good: 6,
+      evil: 4,
+      teamSizes: [3, 4, 4, 5, 5],
+      failsNeeded: [1, 1, 1, 2, 1],
+      defaultRoles: [Roles.PERCIVAL, Roles.MORGANA, Roles.MORDRED, Roles.OBERON],
+    },
+  };
+}
+
+export class SetupProblems extends ConstClass {
+  static readonly PLAYER_COUNT = 'PLAYER_COUNT';
+  static readonly TOO_MANY_EVIL_ROLES = 'TOO_MANY_EVIL_ROLES';
+  static readonly MORGANA_WITHOUT_PERCIVAL = 'MORGANA_WITHOUT_PERCIVAL';
+  static readonly PERCIVAL_NEEDS_MORDRED_OR_MORGANA = 'PERCIVAL_NEEDS_MORDRED_OR_MORGANA';
+}
+
+export type TSetupProblem = TConstValue<typeof SetupProblems>;
+
+export class KnowledgeReasons extends ConstClass {
+  static readonly EVIL = 'EVIL';
+  static readonly MERLIN_OR_MORGANA = 'MERLIN_OR_MORGANA';
+  static readonly FELLOW_EVIL = 'FELLOW_EVIL';
+}
+
+export type TKnowledgeReason = TConstValue<typeof KnowledgeReasons>;
