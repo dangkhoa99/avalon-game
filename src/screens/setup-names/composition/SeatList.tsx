@@ -24,6 +24,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { ArrowDown, ArrowUp, GripVertical } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
+import { SeatAnnouncements } from '../common/announcements';
 
 const SLIDE = { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' };
 
@@ -36,7 +37,11 @@ interface IRowProps {
 
 const SeatRow: React.FC<IRowProps> = ({ seat, index, isLast, onStep }) => {
   const { t } = useTranslation();
-  const sortable = useSortable({ id: seat.id, transition: SLIDE });
+  const sortable = useSortable({
+    id: seat.id,
+    transition: SLIDE,
+    attributes: { roleDescription: t('setup.names.dragRole') },
+  });
   const name = NameCheck.getSpoken({ name: seat.name, index });
 
   return (
@@ -93,6 +98,7 @@ const SeatRow: React.FC<IRowProps> = ({ seat, index, isLast, onStep }) => {
 };
 
 export const SeatList: React.FC<{ seats: readonly IDraftSeat[] }> = ({ seats }) => {
+  const { t } = useTranslation();
   const list = useRef<HTMLOListElement>(null);
   const moveSeat = useSetupStore((state) => {
     return state.moveSeat;
@@ -131,6 +137,10 @@ export const SeatList: React.FC<{ seats: readonly IDraftSeat[] }> = ({ seats }) 
       collisionDetection={closestCenter}
       modifiers={[restrictToVerticalAxis, restrictToParentElement]}
       onDragEnd={handleDragEnd}
+      accessibility={{
+        announcements: SeatAnnouncements.build({ seats, t }),
+        screenReaderInstructions: { draggable: t('setup.names.dragHelp') },
+      }}
     >
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
         <ol ref={list}>
