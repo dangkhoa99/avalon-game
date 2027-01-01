@@ -109,3 +109,16 @@ export class QuestLimits {
   /** This many rejected teams in one quest and Evil wins. */
   static readonly MAX_REJECTIONS = 5;
 }
+
+export class NameProblems extends ConstClass {
+  static readonly EMPTY = 'EMPTY';
+  static readonly TOO_LONG = 'TOO_LONG';
+  static readonly DUPLICATE = 'DUPLICATE';
+}
+
+export type TNameProblem = TConstValue<typeof NameProblems>;
+
+export class NameLimits {
+  /** Graphemes, spaces included. */
+  static readonly MAX_LENGTH = 14;
+}

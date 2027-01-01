@@ -2,6 +2,7 @@ export * from './assassination-rules';
 export * from './game-creator';
 export * from './game-engine';
 export * from './lady-rules';
+export * from './name-rules';
 export * from './player-knowledge';
 export * from './quest-rules';
 export * from './role-dealer';
