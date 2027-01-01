@@ -214,7 +214,6 @@ Nút `back-to-top` dùng ở đây và ở Lịch sử:
 ### Chọn vai
 
 - "Gợi ý" và "Cơ bản" là hai bộ có sẵn. Chỉnh tay công tắc thì không bộ nào sáng. Hai dòng tóm tắt luôn nói đúng bộ sẽ chia, mỗi dòng gồm dấu phe, "Thiện 6" đậm, rồi các vai. Các vai của hai dòng bắt đầu cùng một chỗ vì chung một lưới. Ở danh sách, dấu phe là một cột bên trái tên, dòng nhỏ mở đầu bằng tên phe: "Ác. Giống Merlin trong mắt Percival". Tiên nữ hồ không thuộc phe nào: cột dấu để trống, chữ vẫn thẳng hàng.
-- Chờ chủ chọn: bản vẽ có thêm "Nhãn phe: cách B", hai thẻ cạnh nhau có đầu thẻ màu phe. Chưa chọn thì làm theo dấu tròn.
 - Khi bấm công tắc, chỉ tên được thêm, bớt hoặc đổi số mới chuyển động. Dấu phe, tên phe và các tên còn lại giữ nguyên phần tử, không bao giờ mờ đi. Bấm Tiên nữ hồ không đổi gì ở tóm tắt.
 - Đổi số người thì nạp lại bộ gợi ý, trừ khi người chơi đã chỉnh tay.
 - Chỗ nhắc cố định hai dòng. **Lời nhắc** (`SetupAdvices`): chữ nhạt, biểu tượng `Info`, nút vẫn bấm được. **Lỗi** (`SetupProblems`): chữ đậm màu `--destructive`, biểu tượng `TriangleAlert`, nút tắt. Có cả hai thì hiện lỗi.

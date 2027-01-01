@@ -1848,53 +1848,6 @@
         min-height: 2.4em;
         padding-top: max(0px, (26px - 1.2em)/2);
       }
-      .sum.cards {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      .cards .sum-side {
-        display: block;
-        border-radius: 14px;
-        border: 1.5px solid;
-        overflow: hidden;
-      }
-      .cards .good {
-        border-color: var(--side-good);
-      }
-      .cards .evil {
-        border-color: var(--side-evil);
-      }
-      .cards .sum-name {
-        justify-content: center;
-        gap: 6px;
-        height: 30px;
-        color: var(--background);
-      }
-      .cards .sum-name svg {
-        width: 16px;
-        height: 16px;
-        stroke-width: 2.5;
-      }
-      .cards .good .sum-name {
-        background: var(--side-good);
-      }
-      .cards .evil .sum-name {
-        background: var(--side-evil);
-      }
-      .cards .items {
-        display: grid;
-        justify-items: center;
-        align-content: start;
-        padding: 5px 4px 6px;
-        min-height: calc(4 * 1.25em + 11px);
-        line-height: 1.25;
-      }
-      .cards .item {
-        margin: 0;
-      }
-      .cards .item::after {
-        display: none;
-      }
       .pair {
         display: flex;
         gap: 8px;
@@ -4215,12 +4168,12 @@
       };
       const roleItem = ([r, n]) =>
         `<span class="item" data-item="${r}">${t('play.roles.' + r)}${n ? ` <span class="times">x${n}</span>` : ''}</span>`;
-      const roleSum = (s, cards) => {
+      const roleSum = (s) => {
         const items = roleItems(s);
         return ['good', 'evil']
           .map(
             (k) =>
-              `<div class="sum-side ${k}"><p class="sum-name">${cards ? icon(k === 'good' ? 'shield' : 'skull') : seal(k)}<b>${t('side.' + k)} ${k === 'good' ? GOOD[s.n] : s.n - GOOD[s.n]}</b></p><div class="items" data-side="${k}">${items[k].map(roleItem).join('')}</div></div>`,
+              `<div class="sum-side ${k}"><p class="sum-name">${seal(k)}<b>${t('side.' + k)} ${k === 'good' ? GOOD[s.n] : s.n - GOOD[s.n]}</b></p><div class="items" data-side="${k}">${items[k].map(roleItem).join('')}</div></div>`,
           )
           .join('');
       };
@@ -4280,11 +4233,11 @@
       };
       const noteHtml = (n) =>
         n ? icon(n[0] === 'error' ? 'triangle-alert' : 'info') + `<span>${n[1]}</span>` : '';
-      const roleDraw = (make, cards) => () => {
+      const roleDraw = (make) => () => {
         const s = make(),
           n = roleNote(s);
         return wrap(
-          `<div class="top">${bar(t('setup.roles.title'), back(), none)}${seg(t('setup.roles.preset'), [t('setup.roles.suggested'), t('setup.roles.basic')], presetOf(s))}<div class="sum${cards ? ' cards' : ''}">${roleSum(s, cards)}</div></div>`,
+          `<div class="top">${bar(t('setup.roles.title'), back(), none)}${seg(t('setup.roles.preset'), [t('setup.roles.suggested'), t('setup.roles.basic')], presetOf(s))}<div class="sum">${roleSum(s)}</div></div>`,
           `<ul class="body scroll rows">${[...OPTIONAL, 'lady'].map((k) => `<li><button type="button" role="switch" class="switch-row" data-role="${k}" aria-checked="${k === 'lady' ? s.lady : s.on.includes(k)}">${k === 'lady' ? '<span class="seal-gap"></span>' : seal(k === 'percival' ? 'good' : 'evil')}<span><b>${k === 'lady' ? t('setup.roles.lady') : t('play.roles.' + k)}</b><small>${k === 'lady' ? t('setup.roles.ladyAbout') : t('setup.roles.about.' + k)}</small></span><i class="switch"></i></button></li>`).join('')}</ul>`,
           `<div class="acts col"><p class="msg two ${n?.[0] ?? ''}" role="status">${noteHtml(n)}</p>${btn('primary', t('setup.roles.start'), n?.[0] === 'error' ? 'disabled' : '')}</div>`,
         );
@@ -4323,19 +4276,11 @@
           paint();
         });
       };
-      const roleScreen = (id, title, n, on, lady, cards) => {
+      const roleScreen = (id, title, n, on, lady) => {
         const make = () => ({ n, on: [...on], lady });
-        screen('setup', id, title, roleDraw(make, cards), roleLive(make));
+        screen('setup', id, title, roleDraw(make), roleLive(make));
       };
       roleScreen('roles', 'Vai gợi ý, 10 người (bấm thử)', 10, SUGGESTED[10], true);
-      roleScreen(
-        'roles-b',
-        'Nhãn phe: cách B (để so sánh, bấm thử)',
-        10,
-        SUGGESTED[10],
-        true,
-        true,
-      );
       roleScreen('roles-basic', 'Bộ cơ bản, 7 người', 7, [], false);
       roleScreen(
         'roles-advice',
