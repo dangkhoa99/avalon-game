@@ -25,7 +25,7 @@ export const SetupRolesScreen: React.FC = () => {
   const hasMore = useMoreBelow({ target: scroller });
   const { toggleRole, toggleLady } = useSetupStore.getState();
 
-  // Opened directly, or after a reload: the names come first.
+  // Reached without names that can be dealt to: the names come first.
   if (!NameCheck.isReady({ names: setup.names })) {
     return <Navigate to={AppRoutes.SETUP} replace />;
   }
