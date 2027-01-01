@@ -41,7 +41,7 @@ A bug fix starts the same way: first a test that reproduces the bug. Pure stylin
 
 ## Required for this game
 
-- **Rules:** every row of the team size table, and both sides of each limit (4 and 5 rejections, 1 and 2 Fail cards on quest 4 with 6 and 7 players).
+- **Rules:** every row of the team size table, and both sides of each limit (the 4th team voted on and the 5th going without a vote, 1 and 2 Fail cards on quest 4 with 6 and 7 players).
 - **Wrong actions:** each action sent in a wrong phase, or by a player who may not act, is refused and leaves the state unchanged.
 - **Secrets:** `PlayerKnowledge` is tested for every role. Every screen that is passed around has a DOM test proving that the cover, and the page after a reload, contain no role, side or quest card. Search the whole `document.body`, accessible names included.
 - **Whole games:** seeded random games with 5 to 10 players always end with one winner.

@@ -2,12 +2,7 @@
 
 **Mục tiêu:** cả nhóm ngồi cùng bàn, chơi bằng **một máy chuyền tay**, không cần mạng, không tài khoản. App thay cho thẻ bài, người dẫn và bảng nhiệm vụ; thảo luận vẫn diễn ra ngoài đời.
 
-Nguồn:
-
-- [avalon-game.com: luật](https://avalon-game.com/vi/wiki/rules/), [vai](https://avalon-game.com/vi/wiki/roles/), [mở rộng](https://avalon-game.com/vi/wiki/expansions/) (bản online, có luật riêng của nền tảng).
-- UltraBoardGames, chép lại luật bản in: [luật cơ bản](https://www.ultraboardgames.com/avalon/game-rules.php), [vai tùy chọn](https://www.ultraboardgames.com/avalon/optional-character-cards.php), [luật tùy chọn](https://www.ultraboardgames.com/avalon/optional-rules.php).
-
-Chưa đọc được PDF chính thức của nhà phát hành. Hai nguồn trên khớp nhau ở mọi con số trong mục 1.
+Nguồn luật: **avalon-game.com** ([luật](https://avalon-game.com/vi/wiki/rules/), [vai](https://avalon-game.com/vi/wiki/roles/), [mở rộng](https://avalon-game.com/vi/wiki/expansions/)). Chủ dự án chốt: luật theo trang này, kể cả chỗ khác với bản in. Không tự thêm hay đổi luật.
 
 ## 1. Luật chơi
 
@@ -27,14 +22,18 @@ Chưa đọc được PDF chính thức của nhà phát hành. Hai nguồn trê
 ### Vòng chơi
 
 1. **Chọn đội:** đội trưởng (người đầu tiên ngẫu nhiên) chọn đúng số người theo bảng, được chọn cả mình.
-2. **Bỏ phiếu:** mọi người cùng bỏ phiếu công khai. Phải quá nửa đồng ý, hòa là bác bỏ. Bị bác bỏ thì người kế tiếp theo chiều kim đồng hồ làm đội trưởng, vẫn nhiệm vụ đó. **Bị bác bỏ 5 lần trong cùng một nhiệm vụ thì phe Ác thắng.**
+2. **Bỏ phiếu:** mọi người cùng bỏ phiếu công khai. Phải quá nửa đồng ý, hòa là bác bỏ. Bị bác bỏ thì người kế tiếp theo chiều kim đồng hồ làm đội trưởng, vẫn nhiệm vụ đó. **Sau 4 lần bác bỏ trong cùng một nhiệm vụ, đội thứ 5 đi luôn, không bỏ phiếu.**
 3. **Nhiệm vụ:** từng người trong đội bí mật chọn lá. Phe Thiện bắt buộc Thành công, phe Ác chọn lá nào cũng được. Chỉ công bố số lá Thất bại.
 4. Đội trưởng chuyển sang người kế tiếp, số lần bác bỏ về 0.
 
 ### Kết thúc
 
 - 3 nhiệm vụ thất bại: phe Ác thắng ngay.
-- 3 nhiệm vụ thành công: phe Ác bàn nhau, **Sát thủ** chỉ một người phe Thiện. Đúng Merlin thì phe Ác thắng, sai thì phe Thiện thắng.
+- 3 nhiệm vụ thành công: sang Ám sát. App công khai vai của mọi người phe Ác, cả Oberon. Phe Ác bàn nhau rồi chọn **một** trong hai:
+  - chỉ một người là Merlin;
+  - khi có Cặp tình nhân: chỉ hai người là Tristan và Isolde, phải đúng cả hai.
+
+  Đúng thì phe Ác thắng, sai thì phe Thiện thắng.
 
 ### Vai trong phiên bản đầu
 
@@ -42,14 +41,14 @@ Chưa đọc được PDF chính thức của nhà phát hành. Hai nguồn trê
 | --------- | ----- | ----------------------------------------------------- |
 | Merlin    | Thiện | Mọi người phe Ác, trừ Mordred (không biết vai cụ thể) |
 | Percival  | Thiện | Merlin và Morgana, không biết ai là ai                |
-| Người hầu | Thiện | Không gì cả                                           |
-| Sát thủ   | Ác    | Đồng bọn, trừ Oberon                                  |
+| Tristan, Isolde | Thiện | Nhau. Luôn đi thành cặp |
+| Người hầu | Thiện | Không gì cả |
 | Morgana   | Ác    | Đồng bọn, trừ Oberon; hiện như Merlin với Percival    |
 | Mordred   | Ác    | Đồng bọn, trừ Oberon; ẩn với Merlin                   |
 | Oberon    | Ác    | Không gì cả; đồng bọn không biết, Merlin vẫn thấy     |
 | Tay sai   | Ác    | Đồng bọn, trừ Oberon                                  |
 
-Merlin và Sát thủ luôn có mặt. Các vai khác bật/tắt được, chỗ trống lấp bằng Người hầu và Tay sai.
+Merlin luôn có mặt. Không có vai Sát thủ riêng: cả phe Ác cùng ám sát. Các vai khác bật/tắt được, chỗ trống lấp bằng Người hầu và Tay sai.
 
 ### Tiên nữ hồ (tùy chọn, hợp với 7 người trở lên)
 
@@ -57,13 +56,9 @@ Merlin và Sát thủ luôn có mặt. Các vai khác bật/tắt được, ch�
 - Sau nhiệm vụ 2, 3, 4 (nếu ván chưa kết thúc), người giữ xem **phe** của một người, rồi chuyển Tiên nữ cho người đó.
 - Không được xem người đã từng giữ. Người giữ được nói dối về kết quả.
 
-### Chỗ trang web khác bản in
+### Chưa đưa vào
 
-| Điểm              | avalon-game.com                    | Bản in (**chọn**)         |
-| ----------------- | ---------------------------------- | ------------------------- |
-| Bác bỏ liên tiếp  | Đội thứ 5 thường đi luôn, khỏi vote | Lần bác bỏ thứ 5: Ác thắng |
-| Người ám sát      | Cả phe Ác xử lý                    | Vai Sát thủ chốt          |
-| Vai và bài bổ sung | Hơn 10 vai riêng, 5 bản mở rộng    | Các vai ở bảng trên       |
+Các vai và bản mở rộng khác của trang web (Lancelot, Guinevere, Giáo sĩ, Kẻ gây rối, Kẻ lừa lọc, Phù thủy, Excalibur, Thẻ âm mưu, Tiên nữ biển, Người đặt bẫy...) để sau, khi bản đầu đã chơi ổn.
 
 ## 2. Thiết kế cho một máy chuyền tay
 
@@ -74,11 +69,12 @@ Yêu cầu khó nhất là **không lộ bí mật** qua màn hình, thao tác h
 | Nhập tên     | Nhập theo **chiều kim đồng hồ** quanh bàn, kéo thả để đổi chỗ                                                | Thứ tự ngồi quyết định đội trưởng kế tiếp và người giữ Tiên nữ đầu tiên                                                                         |
 | Xem vai      | Màn che "Đưa máy cho An" → giữ nút để xem vai và những người mình thấy → thả ra là che → chuyển người kế     | Mọi vai cùng bố cục, không đổi màu nền theo phe. Hai ứng viên của Percival xếp ngẫu nhiên                                                       |
 | Chọn đội     | Máy để giữa bàn, chạm tên để chọn đủ số người                                                                | Công khai                                                                                                                                       |
-| Bỏ phiếu     | App đếm 3-2-1, cả bàn cùng giơ ngón cái; sau đó chạm vào ai từ chối                                          | Không chuyền máy để bỏ phiếu: 10 người × tối đa 5 lần là quá chậm, mà phiếu vốn công khai                                                       |
+| Bỏ phiếu     | App đếm 3-2-1, cả bàn cùng giơ ngón cái; sau đó chạm vào ai từ chối                                          | Không chuyền máy để bỏ phiếu: 10 người × tối đa 4 lần là quá chậm, mà phiếu vốn công khai                                                       |
+| Đội thứ 5 | Bỏ qua bước bỏ phiếu, báo rõ đội này đi luôn | Công khai |
 | Đi nhiệm vụ  | Chuyền máy trong đội, mỗi người có màn che riêng rồi chọn lá và xác nhận                                     | Ai cũng thấy đủ hai lá, vị trí đổi ngẫu nhiên mỗi lượt. Phe Thiện chọn Thất bại thì bị từ chối bằng dòng chữ nhỏ, không khóa nút sẵn             |
 | Kết quả      | Lật từng lá, đã xáo                                                                                          | Chỉ hiện số lá Thất bại. Ai bỏ lá nào chỉ hiện sau khi ván kết thúc                                                                             |
 | Tiên nữ hồ   | Chọn người công khai → màn che → người giữ xem phe                                                           | Nhắc rằng kết quả được nói dối                                                                                                                  |
-| Ám sát       | Phe Ác lộ diện và bàn công khai, Sát thủ chạm mục tiêu rồi xác nhận                                          | App không tự công bố vai trước khi chốt                                                                                                         |
+| Ám sát | App hiện vai của phe Ác cho cả bàn. Phe Ác bàn công khai, chọn kiểu ám sát, chạm mục tiêu rồi xác nhận | Người phe Ác đã lộ nên không chọn được; không gợi ý gì về phe Thiện |
 | Quên vai     | Nút "Xem lại vai" ở màn chọn đội, qua màn che của đúng người đó                                              | Cả bàn biết ai xem lại, không biết nội dung                                                                                                     |
 | Tải lại trang | Ván lưu IndexedDB sau mỗi hành động đã xác nhận                                                             | Mở lại luôn về màn che, không bao giờ về thẳng màn bí mật                                                                                       |
 
@@ -86,22 +82,24 @@ App không chống được người cố tình mở máy xem trộm hoặc đ�
 
 ### Bộ vai mặc định (chỉnh tay được)
 
-| Người | Phe Thiện                     | Phe Ác                            |
-| ----- | ----------------------------- | --------------------------------- |
-| 5     | Merlin, Percival, 1 Người hầu | Sát thủ, Morgana                  |
-| 6     | Merlin, Percival, 2 Người hầu | Sát thủ, Morgana                  |
-| 7     | Merlin, Percival, 2 Người hầu | Sát thủ, Morgana, Mordred         |
-| 8     | Merlin, Percival, 3 Người hầu | Sát thủ, Morgana, Mordred         |
-| 9     | Merlin, Percival, 4 Người hầu | Sát thủ, Morgana, Mordred         |
-| 10    | Merlin, Percival, 4 Người hầu | Sát thủ, Morgana, Mordred, Oberon |
+Lấy nguyên từ mục "Thiết lập vai được đề xuất" của trang web.
 
-Dựa trên gợi ý của trang web, đổi Tay sai (5–6 người: Mordred) thành Sát thủ và cặp Tristan/Isolde thành Người hầu. Độ cân bằng **chưa kiểm chứng**, cần chơi thử. Nút "Cơ bản" chỉ dùng Merlin, Sát thủ, Người hầu, Tay sai cho nhóm mới.
+| Người | Phe Thiện | Phe Ác | Tiên nữ hồ |
+| ----- | --------- | ------ | ---------- |
+| 5 | Merlin, Percival, 1 Người hầu | Mordred, Morgana | Tắt |
+| 6 | Merlin, Percival, 2 Người hầu | Mordred, Morgana | Tắt |
+| 7 | Merlin, Percival, 2 Người hầu | Mordred, Morgana, 1 Tay sai | Bật |
+| 8 | Merlin, Percival, 3 Người hầu | Mordred, Morgana, 1 Tay sai | Bật |
+| 9 | Merlin, Percival, Tristan, Isolde, 2 Người hầu | Mordred, Morgana, 1 Tay sai | Tắt |
+| 10 | Merlin, Percival, Tristan, Isolde, 2 Người hầu | Mordred, Morgana, Oberon, 1 Tay sai | Bật |
+
+Nút "Cơ bản" chỉ dùng Merlin, Người hầu và Tay sai, cho nhóm mới.
 
 Kiểm tra khi chỉnh tay:
 
 - Số vai đặc biệt mỗi phe không vượt số chỗ của phe đó.
 - Morgana cần Percival, vì không có Percival thì khả năng của Morgana vô dụng.
-- 5 người có Percival thì phải có Mordred hoặc Morgana (khuyến nghị của bản in).
+- Tristan và Isolde bật, tắt cùng nhau.
 
 ## 3. Engine
 
@@ -112,8 +110,8 @@ stateDiagram-v2
   [*] --> reveal
   reveal --> team: mọi người đã xem vai
   team --> vote: đủ người
-  vote --> team: bác bỏ lần 1-4
-  vote --> finished: bác bỏ lần 5
+  vote --> team: bác bỏ
+  team --> quest: đội thứ 5, không bỏ phiếu
   vote --> quest: quá nửa đồng ý
   quest --> questResult: cả đội đã nộp
   questResult --> team: chơi tiếp
@@ -137,11 +135,11 @@ Mọi phase viết test trước, theo [rules/testing.md](rules/testing.md): lu�
 | Phase | Nội dung                                                                                                          | Kiểm chứng                                                                                                                                                   |
 | ----- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 0 ✅  | Khung project, i18n, theme, PWA, test                                                                               | Đã xong                                                                                                                                                      |
-| 1     | **Engine:** bảng số người, chia vai, `PlayerKnowledge`, reducer đủ các pha, gồm cả Tiên nữ hồ                            | Test `PlayerKnowledge` cho từng vai; hòa phiếu; bác bỏ lần 5; NV 4 với 1 và 2 lá Thất bại ở 6 và 7 người; ám sát đúng/sai; mô phỏng ván ngẫu nhiên 5-10 người luôn kết thúc |
+| 1     | **Engine:** bảng số người, chia vai, `PlayerKnowledge`, reducer đủ các pha, gồm cả Tiên nữ hồ                            | Test `PlayerKnowledge` cho từng vai; hòa phiếu; đội thứ 5 đi luôn; NV 4 với 1 và 2 lá Thất bại ở 6 và 7 người; ám sát đúng/sai; mô phỏng ván ngẫu nhiên 5-10 người luôn kết thúc |
 | 2     | **UI chơi được trọn ván:** `/setup` (tên, chỗ ngồi, vai), `/play` (mọi màn ở mục 2), lưu và tiếp tục ván           | Chơi hết ván 5 và 7 người trên viewport điện thoại; tải lại ở từng pha không lộ bí mật và không mất ván                                                      |
 | 3     | Bảng lịch sử đội và phiếu, màn tổng kết lộ vai, chơi lại cùng nhóm                                                | Lịch sử không lộ lá của ai khi ván chưa xong                                                                                                                 |
 | 4     | Trang `/rules` và `/settings`, đồng hồ thảo luận, âm thanh, hoạt ảnh, a11y                                         | Tắt mạng vẫn mở và chơi được; đủ EN/VI                                                                                                                       |
-| 5     | Chơi thử với nhóm thật, chỉnh bộ vai mặc định. Sau đó mới cân nhắc Lancelot, Excalibur, Tristan/Isolde             | Phản hồi sau khi chơi                                                                                                                                        |
+| 5     | Chơi thử với nhóm thật, chỉnh bộ vai mặc định. Sau đó mới cân nhắc Lancelot, Excalibur             | Phản hồi sau khi chơi                                                                                                                                        |
 
 Làm Tiên nữ hồ trong engine từ Phase 1 vì nó thêm một pha vào luồng; chèn sau sẽ phải sửa lại máy trạng thái.
 
