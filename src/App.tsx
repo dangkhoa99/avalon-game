@@ -1,18 +1,63 @@
 import React from 'react';
 
+import { ScreenTransition } from '@/components/screen-transition';
 import { AppRoutes } from '@/constants';
 import { useTheme } from '@/hooks';
 import { HomeScreen } from '@/screens/home';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { PlayScreen } from '@/screens/play';
+import { RulesScreen } from '@/screens/rules';
+import { SetupNamesScreen } from '@/screens/setup-names';
+import { SetupRolesScreen } from '@/screens/setup-roles';
+import { useGameStore } from '@/stores';
+import { MotionConfig } from 'motion/react';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from 'react-router-dom';
+
+const Screens: React.FC = () => {
+  const location = useLocation();
+  const navigation = useNavigationType();
+  const isHydrated = useGameStore((state) => {
+    return state.isHydrated;
+  });
+
+  // Nothing may show "no saved game" before it was read.
+  if (!isHydrated) {
+    return null;
+  }
+
+  return (
+    <ScreenTransition screenKey={location.pathname} isBack={navigation === 'POP'}>
+      <Routes location={location}>
+        <Route path={AppRoutes.HOME} element={<HomeScreen />} />
+
+        <Route path={AppRoutes.RULES} element={<RulesScreen />} />
+
+        <Route path={AppRoutes.SETUP} element={<SetupNamesScreen />} />
+
+        <Route path={AppRoutes.ROLES} element={<SetupRolesScreen />} />
+
+        <Route path={AppRoutes.PLAY} element={<PlayScreen />} />
+
+        <Route path="*" element={<Navigate to={AppRoutes.HOME} replace />} />
+      </Routes>
+    </ScreenTransition>
+  );
+};
 
 export const App: React.FC = () => {
   useTheme();
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path={AppRoutes.HOME} element={<HomeScreen />} />
-      </Routes>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Screens />
+      </BrowserRouter>
+    </MotionConfig>
   );
 };
