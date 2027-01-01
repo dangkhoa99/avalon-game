@@ -27,8 +27,9 @@ export const useNameList = () => {
   // The field focused on entry: leaving it untouched is no mistake of the player.
   const autoFocused = useRef('');
 
-  // A layout effect runs inside the tap that opened the screen.
+  // A layout effect runs inside the tap that opened the screen, and before its first paint.
   useLayoutEffect(() => {
+    useSetupStore.getState().untouchEmptySeats();
     const entered = useSetupStore.getState().seats;
     const isNew = entered.every((seat) => {
       return NameRules.clean(seat) === '';

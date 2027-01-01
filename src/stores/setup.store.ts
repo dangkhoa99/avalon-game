@@ -1,5 +1,5 @@
 import { PlayerCountRules, type TOptionalRole } from '@/constants';
-import { type ISeat, RoleSetup } from '@/game';
+import { type ISeat, NameRules, RoleSetup } from '@/game';
 import { create } from 'zustand';
 
 export interface IDraftSeat extends ISeat {
@@ -21,6 +21,8 @@ interface ISetupStore extends ISetupDraft {
   undoRemove: () => string | null;
   renameSeat: (opts: { id: string; name: string }) => void;
   touchSeat: (opts: { id: string }) => void;
+  /** A new visit of the names: no empty name is held against the player yet. */
+  untouchEmptySeats: () => void;
   moveSeat: (opts: { id: string; index: number }) => void;
   setRoles: (opts: { roles: readonly TOptionalRole[] | null }) => void;
   toggleRole: (opts: { role: TOptionalRole }) => void;
@@ -109,6 +111,18 @@ export const useSetupStore = create<ISetupStore>()((set, get) => {
     },
     touchSeat: (opts) => {
       updateSeat({ id: opts.id, change: { isTouched: true } });
+    },
+    untouchEmptySeats: () => {
+      const untouch = (seat: IDraftSeat) => {
+        return NameRules.clean(seat) === '' ? { ...seat, isTouched: false } : seat;
+      };
+
+      const { seats, removed } = get();
+
+      set({
+        seats: seats.map(untouch),
+        removed: removed && { ...removed, seat: untouch(removed.seat) },
+      });
     },
     moveSeat: (opts) => {
       const { seats } = get();
