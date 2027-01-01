@@ -30,7 +30,7 @@
   }
 }
 @custom-variant short {
-  @container phone (max-height: 600px) and (width < 700px) {
+  @container phone (max-height: 600px) and ((width < 700px) or (height <= 520px)) {
     @slot;
   }
 }
