@@ -851,43 +851,89 @@
         align-self: stretch;
         border: 1.5px solid var(--input);
         border-radius: 24px;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        transition:
+          --pill-x 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          --pill-w 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          --pill-in 120ms ease-out;
       }
-      .seg button {
-        position: relative;
+      .seg button,
+      .over span {
+        display: grid;
+        place-items: center;
         flex: 1;
         min-height: 44px;
         min-width: 44px;
         padding: 0 14px;
-        border-radius: 22px;
         font-weight: 700;
-        color: var(--muted-foreground);
         line-height: 1.1;
         white-space: nowrap;
-        transition: color 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
-      .seg button[aria-pressed='true'] {
-        color: var(--background);
+      .seg button {
+        color: var(--muted-foreground);
+        border-radius: 22px;
+        touch-action: pan-y;
+      }
+      @property --pill-x {
+        syntax: '<length>';
+        inherits: true;
+        initial-value: 0px;
+      }
+      @property --pill-w {
+        syntax: '<length>';
+        inherits: true;
+        initial-value: 0px;
+      }
+      @property --pill-in {
+        syntax: '<length>';
+        inherits: true;
+        initial-value: 0px;
       }
       .pill {
         position: absolute;
         left: 0;
-        top: 0;
-        bottom: 0;
+        top: var(--pill-in);
+        bottom: var(--pill-in);
+        width: calc(var(--pill-w) - 2 * var(--pill-in));
+        transform: translateX(calc(var(--pill-x) + var(--pill-in)));
         border-radius: 22px;
         background: var(--foreground);
-        transition:
-          transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          width 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          opacity 160ms ease-out;
+        pointer-events: none;
+        transition: opacity 160ms ease-out;
       }
-      .pill.jump {
+      .over {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        color: var(--background);
+        pointer-events: none;
+        clip-path: inset(
+          var(--pill-in) calc(100% - var(--pill-x) - var(--pill-w) + var(--pill-in)) var(--pill-in)
+            calc(var(--pill-x) + var(--pill-in)) round 22px
+        );
+        transition: opacity 160ms ease-out;
+      }
+      .seg.pressed {
+        --pill-in: 3px;
+      }
+      .seg.dragging {
+        transition: --pill-in 120ms ease-out;
+        cursor: grabbing;
+      }
+      .seg.still,
+      .seg.still * {
         transition: none;
+      }
+      .seg.off :is(.pill, .over) {
+        opacity: 0;
       }
       /* home */
       .home-bar {
         justify-content: space-between;
       }
-      .home-bar .seg button {
+      .home-bar .seg :is(button, .over span) {
         flex: auto;
       }
       .home {
@@ -1028,21 +1074,46 @@
         touch-action: none;
         color: var(--muted-foreground);
       }
+      .name-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+      }
+      .name-line {
+        min-width: 0;
+        font-size: var(--base);
+        line-height: 1.2;
+        font-variant-numeric: lining-nums;
+      }
+      .name-line .link {
+        max-width: 100%;
+        padding: 0;
+        text-align: left;
+        display: flex;
+        align-items: center;
+      }
       .add {
         display: flex;
         align-items: center;
-        gap: 10px;
-        min-height: 52px;
-        width: 100%;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 16px 0 12px;
+        border-radius: 22px;
+        border: 1.5px solid var(--input);
         font-weight: 800;
         color: var(--primary);
-        padding-left: 2px;
+        white-space: nowrap;
+        touch-action: manipulation;
       }
       .add svg {
-        width: 24px;
+        width: 20px;
+        height: 20px;
+        stroke-width: 3;
       }
-      .add:disabled {
-        color: var(--muted-foreground);
+      .add.away {
+        visibility: hidden;
       }
       .sum {
         font-size: var(--sm);
@@ -1061,7 +1132,7 @@
         text-align: left;
         padding: 4px 2px;
       }
-      .switch-row > span {
+      .switch-row > span:not(.seal, .seal-gap) {
         flex: 1;
         min-width: 0;
       }
@@ -1725,60 +1796,104 @@
       }
 
       /* side badge */
-      .side-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
+      .seal {
+        display: inline-grid;
+        place-items: center;
         flex: none;
-        border-radius: 8px;
-        padding: 2px 8px 2px 6px;
-        font:
-          700 var(--sm)/1.3 'Alegreya Sans',
-          sans-serif;
-        font-variant-numeric: lining-nums;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
         color: var(--background);
-        white-space: nowrap;
       }
-      .side-badge.good {
+      .seal svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.5;
+      }
+      .seal.good {
         background: var(--side-good);
       }
-      .side-badge.evil {
+      .seal.evil {
         background: var(--side-evil);
       }
-      .side-badge svg {
-        width: 1.1em;
-        height: 1.1em;
-        stroke-width: 2.5;
+      .side-name {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .seal-gap {
         flex: none;
+        width: 26px;
       }
       .sum {
         min-height: 0;
         display: grid;
-        gap: 6px;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 4px 10px;
+        line-height: 1.2;
       }
-      .sum p {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        min-height: 2.5em;
+      .sum-side {
+        display: contents;
       }
-      .sum p + p {
-        margin-top: 0;
-      }
-      .sum p > span:last-child {
-        padding-top: 2px;
-      }
-      .role-name {
+      .sum-name {
         display: flex;
         align-items: center;
         gap: 8px;
-      }
-      .role-name .side-badge {
-        font-size: min(var(--sm), 16px);
-        padding-block: 0;
-      }
-      .side h2 .side-badge {
+        height: 26px;
+        white-space: nowrap;
         font-size: var(--base);
+        font-variant-numeric: lining-nums;
+      }
+      .sum .items {
+        min-height: 2.4em;
+        padding-top: max(0px, (26px - 1.2em)/2);
+      }
+      .sum.cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .cards .sum-side {
+        display: block;
+        border-radius: 14px;
+        border: 1.5px solid;
+        overflow: hidden;
+      }
+      .cards .good {
+        border-color: var(--side-good);
+      }
+      .cards .evil {
+        border-color: var(--side-evil);
+      }
+      .cards .sum-name {
+        justify-content: center;
+        gap: 6px;
+        height: 30px;
+        color: var(--background);
+      }
+      .cards .sum-name svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.5;
+      }
+      .cards .good .sum-name {
+        background: var(--side-good);
+      }
+      .cards .evil .sum-name {
+        background: var(--side-evil);
+      }
+      .cards .items {
+        display: grid;
+        justify-items: center;
+        align-content: start;
+        padding: 5px 4px 6px;
+        min-height: calc(4 * 1.25em + 11px);
+        line-height: 1.25;
+      }
+      .cards .item {
+        margin: 0;
+      }
+      .cards .item::after {
+        display: none;
       }
       .pair {
         display: flex;
@@ -1997,8 +2112,8 @@
       [data-motion='reduced'] .phone :is(.btn, .icon-btn, .seat):active {
         transform: none;
       }
-      [data-motion='reduced'] .pill {
-        transition: opacity 150ms ease-out;
+      [data-motion='reduced'] .phone .seg {
+        transition: none;
       }
       .msg.three {
         min-height: 3.7em;
@@ -2072,6 +2187,11 @@
       .has-top {
         padding-bottom: 72px;
       }
+      .rules h3 {
+        font:
+          700 var(--lg)/1.2 'Alegreya Sans',
+          sans-serif;
+      }
       [data-motion='reduced'] .phone .to-top {
         transform: none;
         transition-property: opacity, visibility;
@@ -2100,42 +2220,42 @@
         max-width: 100%;
       }
 
-      /* equal badges: the other label is laid out at no height, so it only gives its width */
-      .side-badge:not([data-other=''])::after {
-        content: attr(data-other);
-        height: 0;
-        overflow: hidden;
-        visibility: hidden;
+      .slab {
+        --row: min(var(--base),5.4cqw);
       }
-      .side-badge:not([data-other='']) {
-        display: inline-grid;
-        grid-template-columns: auto 1fr;
-        gap: 0 4px;
-        align-items: center;
-      }
-      .side-badge:not([data-other=''])::after {
-        grid-column: 2;
-      }
-      .side-badge.quiet {
-        background: none;
-        color: inherit;
-        border: 1px solid var(--border);
-        padding: 1px 8px 1px 6px;
-        font-size: min(var(--sm), 4.8cqw);
+      .slab ul {
+        font-size: var(--row);
       }
       .slab > .role:first-child {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         justify-content: space-between;
         gap: 8px;
+      }
+      .side-word {
+        flex: none;
+        width: 4.6em;
+        font:
+          400 var(--row)/1.2 'Alegreya Sans',
+          sans-serif;
+        white-space: nowrap;
+      }
+      .slab.lady {
+        text-align: left;
+        padding-inline: 24px;
       }
       .slab.lady > .role:first-child {
         display: block;
       }
-      .slab.lady .quiet {
-        align-self: center;
+      .slab.lady .side-word {
+        width: auto;
         font-size: var(--lg);
-        padding: 4px 14px 4px 10px;
+        line-height: 1.3;
+      }
+      @container phone (min-height:760px) {
+        .slab {
+          --row: min(var(--xl),6.4cqw);
+        }
       }
       .items {
         position: relative;
@@ -2173,6 +2293,18 @@
       }
       [data-motion='reduced'] .phone .spin {
         transition: none;
+      }
+
+      .side h2 .side-name {
+        font: inherit;
+      }
+      .wins .side-name {
+        font-weight: 700;
+        font-size: var(--lg);
+      }
+      .link .said {
+        gap: 0;
+        white-space: pre;
       }
     </style>
   </head>
@@ -2336,7 +2468,6 @@
         ['theme.toDark', 'Chuyển sang giao diện tối', 'Switch to the dark theme'],
         ['common.back', 'Quay lại', 'Back'],
         ['common.cancel', 'Để sau', 'Not now'],
-        ['common.undo', 'Hoàn tác', 'Undo'],
         ['common.continue', 'Tiếp tục', 'Continue'],
         ['setup.names.title', 'Người chơi', 'Players'],
         ['setup.names.hint', 'Theo chiều kim đồng hồ quanh bàn', 'Clockwise around the table'],
@@ -2345,13 +2476,16 @@
         ['setup.names.mode', 'Việc đang làm', 'What to change'],
         ['setup.names.input', 'Tên người số {{n}}', 'Name of player {{n}}'],
         ['setup.names.remove', 'Xóa {{name}}', 'Remove {{name}}'],
-        ['setup.names.removed', 'Đã xóa {{name}}', 'Removed {{name}}'],
-        ['setup.names.add', 'Thêm người', 'Add a player'],
+        ['setup.names.add', 'Thêm', 'Add'],
         ['setup.names.drag', 'Kéo {{name}} đến chỗ khác', 'Drag {{name}} to another seat'],
         ['setup.names.up', 'Đưa {{name}} lên trước', 'Move {{name}} up'],
         ['setup.names.down', 'Đưa {{name}} xuống sau', 'Move {{name}} down'],
-        ['setup.names.count', '{{count}} người, tối đa 10', '{{count}} players, 10 at most'],
-        ['setup.names.countMin', 'Cần ít nhất 5 người', 'At least 5 players'],
+        ['setup.names.count', '{{count}}/10 người', '{{count}}/10 players'],
+        [
+          'setup.names.countMin',
+          '{{count}}/10 người, ít nhất 5',
+          '{{count}}/10 players, 5 at least',
+        ],
         ['setup.names.next', 'Chọn vai', 'Choose roles'],
         ['setup.errors.nameEmpty', 'Chưa có tên', 'Name missing'],
         ['setup.errors.nameTaken', 'Trùng tên người khác', 'Name already used'],
@@ -2376,14 +2510,22 @@
         ['setup.roles.preset', 'Bộ vai', 'Role set'],
         ['setup.roles.suggested', 'Gợi ý', 'Suggested'],
         ['setup.roles.basic', 'Cơ bản', 'Basic'],
-        ['setup.roles.about.percival', 'Thấy Merlin và Morgana', 'Sees Merlin and Morgana'],
+        [
+          'setup.roles.about.percival',
+          'Thiện. Thấy Merlin và Morgana',
+          'Good. Sees Merlin and Morgana',
+        ],
         [
           'setup.roles.about.morgana',
-          'Giống Merlin trong mắt Percival',
-          'Looks like Merlin to Percival',
+          'Ác. Giống Merlin trong mắt Percival',
+          'Evil. Looks like Merlin to Percival',
         ],
-        ['setup.roles.about.mordred', 'Merlin không thấy', 'Hidden from Merlin'],
-        ['setup.roles.about.oberon', 'Không biết đồng bọn', 'A stranger to the other evil players'],
+        ['setup.roles.about.mordred', 'Ác. Merlin không thấy', 'Evil. Hidden from Merlin'],
+        [
+          'setup.roles.about.oberon',
+          'Ác. Không biết đồng bọn',
+          'Evil. A stranger to the other evil players',
+        ],
         ['setup.roles.lady', 'Tiên nữ hồ', 'Lady of the Lake'],
         [
           'setup.roles.ladyAbout',
@@ -2694,6 +2836,9 @@
           'Nothing played yet. Hold for the full half second.',
         ],
         ['common.toTop', 'Lên đầu trang', 'Back to top'],
+        ['setup.names.addLabel', 'Thêm người', 'Add a player'],
+        ['setup.names.full', 'Đủ 10 người', 'All 10 players'],
+        ['setup.names.undo', 'Hoàn tác xóa {{name}}', 'Undo removing {{name}}'],
       ];
       const ICONS = {
         x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -2913,26 +3058,32 @@
           { easing: 'cubic-bezier(.5,0,.2,1)' },
         );
       };
-      /* segmented control: one pill under the labels */
+      /* segmented control: one pill. Its place is two numbers, --pill-x and --pill-w, and everything follows them: the pill and the clip of a
+   second label layer in the selected color. So the text over the pill is right at every moment, halfway too. */
+      const segItems = (g) => [...g.querySelectorAll('button')];
+      const chosen = (g) => segItems(g).findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+      const setPill = (g, x, w) => {
+        g.style.setProperty('--pill-x', x + 'px');
+        g.style.setProperty('--pill-w', w + 'px');
+      };
+      const pillX = (g) => parseFloat(getComputedStyle(g).getPropertyValue('--pill-x')) || 0;
       const placePill = (g, how) => {
-        const pill = g.querySelector('.pill'),
-          on = g.querySelector('[aria-pressed=true]');
-        const jump = how === 'jump' || pill.dataset.off === '1';
-        pill.classList.toggle('jump', jump);
-        if (on) {
-          pill.style.width = on.offsetWidth + 'px';
-          pill.style.transform = `translateX(${on.offsetLeft}px)`;
+        if (g.classList.contains('dragging')) return;
+        const on = segItems(g)[chosen(g)],
+          jump = how === 'jump' || g.classList.contains('off');
+        if (jump) g.classList.add('still');
+        if (on) setPill(g, on.offsetLeft, on.offsetWidth);
+        if (jump) {
+          void getComputedStyle(g).getPropertyValue('--pill-x');
+          void g.offsetWidth;
+          g.classList.remove('still');
         }
-        if (jump) void pill.offsetWidth;
-        pill.classList.remove('jump');
-        pill.dataset.off = on ? '' : '1';
-        pill.style.opacity = on ? 1 : 0;
+        g.classList.toggle('off', !on);
       };
       const pickTab = (g, index) => {
-        const b = [...g.querySelectorAll('button')],
-          was = b.findIndex((x) => x.getAttribute('aria-pressed') === 'true');
+        const was = chosen(g);
         if (was === index) return 0;
-        b.forEach((x, i) => x.setAttribute('aria-pressed', i === index));
+        segItems(g).forEach((x, i) => x.setAttribute('aria-pressed', i === index));
         placePill(g);
         return was < 0 || index < 0 ? 0 : Math.sign(index - was);
       };
@@ -2940,6 +3091,169 @@
         el
           .querySelectorAll('.seg')
           .forEach((g) => new ResizeObserver(() => placePill(g, 'jump')).observe(g));
+      const DRAG_FROM = 6,
+        GLIDE_MS = 160;
+      // `choose(index)` runs once per change: on a tap, or when a drag is let go over another item.
+      const segmented = (g, choose) => {
+        let press = null,
+          swallow = false;
+        const rects = () => segItems(g).map((b) => ({ x: b.offsetLeft, w: b.offsetWidth }));
+        // The width goes from one item's to the next one's as the pill moves between them.
+        const widthAt = (r, x) => {
+          const i = Math.max(
+              0,
+              r.findLastIndex((q) => q.x <= x),
+            ),
+            a = r[i],
+            b = r[i + 1];
+          return b ? a.w + ((b.w - a.w) * (x - a.x)) / (b.x - a.x) : a.w;
+        };
+        const follow = () => {
+          const p = press;
+          if (!p?.drag) return;
+          const r = p.rects,
+            clamp = (v) => Math.min(Math.max(v, r[0].x), r.at(-1).x),
+            want = clamp(p.at - p.grab);
+          p.want = want;
+          const k = calm() ? 1 : Math.min(1, (performance.now() - p.since) / GLIDE_MS),
+            x = clamp(want + p.lag * (1 - k) * (1 - k));
+          setPill(g, x, widthAt(r, x));
+          if (k < 1) {
+            cancelAnimationFrame(p.frame);
+            p.frame = requestAnimationFrame(follow);
+          }
+        };
+        const finish = (index) => {
+          const p = press;
+          if (!p) return;
+          press = null;
+          cancelAnimationFrame(p.frame);
+          document.removeEventListener('keydown', escape, true);
+          g.classList.remove('pressed');
+          if (!p.drag) return;
+          swallow = true;
+          if (g.hasPointerCapture(p.id)) g.releasePointerCapture(p.id);
+          void pillX(g);
+          g.classList.remove('dragging');
+          if (index >= 0 && index !== p.was) {
+            choose(index, g);
+            return;
+          }
+          const back = segItems(g)[p.was];
+          back ? setPill(g, back.offsetLeft, back.offsetWidth) : g.classList.add('off');
+        };
+        const cancel = () => {
+          if (press) {
+            swallow = true;
+            finish(-1);
+          }
+        };
+        const escape = (e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            cancel();
+          }
+        };
+        g.addEventListener('pointerdown', (e) => {
+          if (press) {
+            if (e.pointerId !== press.id) cancel();
+            return;
+          }
+          if (e.button || !e.isPrimary) return;
+          swallow = false;
+          press = {
+            id: e.pointerId,
+            x0: e.clientX,
+            at: 0,
+            was: chosen(g),
+            over: segItems(g).indexOf(e.target.closest('button')),
+            drag: false,
+          };
+          if (press.was >= 0) g.classList.add('pressed');
+          document.addEventListener('keydown', escape, true);
+        });
+        // A second finger anywhere ends the drag.
+        document.addEventListener(
+          'pointerdown',
+          (e) => {
+            if (press && e.pointerId !== press.id) cancel();
+          },
+          true,
+        );
+        const move = (e) => {
+          const p = press;
+          if (!p || e.pointerId !== p.id) return;
+          if (!p.drag) {
+            if (Math.abs(e.clientX - p.x0) < DRAG_FROM) return;
+            const left = g.getBoundingClientRect().left + g.clientLeft,
+              r = rects(),
+              x = pillX(g),
+              start = p.x0 - left;
+            p.drag = true;
+            p.left = left;
+            p.rects = r;
+            p.since = performance.now();
+            p.at = e.clientX - left;
+            const w = p.was >= 0 ? widthAt(r, x) : 0,
+              onPill = p.was >= 0 && start >= x && start <= x + w;
+            p.grab = onPill ? start - x : r[Math.max(0, p.over)].w / 2;
+            p.lag =
+              p.was < 0 || onPill ? 0 : x - Math.min(Math.max(p.at - p.grab, r[0].x), r.at(-1).x);
+            g.classList.add('dragging', 'pressed');
+            g.classList.remove('off');
+            g.setPointerCapture(e.pointerId);
+          }
+          p.at = e.clientX - p.left;
+          follow();
+        };
+        g.addEventListener('pointermove', move);
+        g.addEventListener('pointerup', (e) => {
+          const p = press;
+          if (!p || e.pointerId !== p.id) return;
+          if (!p.drag) {
+            finish(-1);
+            return;
+          }
+          p.at = e.clientX - p.left;
+          follow();
+          const c = p.want + widthAt(p.rects, p.want) / 2;
+          let best = 0;
+          p.rects.forEach((q, i) => {
+            const b = p.rects[best];
+            if (Math.abs(q.x + q.w / 2 - c) < Math.abs(b.x + b.w / 2 - c)) best = i;
+          });
+          finish(best);
+        });
+        for (const k of ['pointercancel', 'lostpointercapture'])
+          g.addEventListener(k, (e) => {
+            if (press?.id === e.pointerId && !(k === 'lostpointercapture' && e.target !== g))
+              cancel();
+          });
+        // ^ A finger is first captured by the element under it. Taking the capture over makes THAT element lose it, and the event bubbles up here.
+        g.addEventListener(
+          'click',
+          (e) => {
+            if (swallow) {
+              swallow = false;
+              e.stopPropagation();
+              e.preventDefault();
+              return;
+            }
+            const i = segItems(g).indexOf(e.target.closest('button'));
+            if (i >= 0 && i !== chosen(g)) choose(i, g);
+          },
+          true,
+        );
+        // touch-action leaves vertical panning to the browser. Once a drag has begun it must not turn into a scroll.
+        g.addEventListener(
+          'touchmove',
+          (e) => {
+            if (press?.drag && e.cancelable) e.preventDefault();
+          },
+          { passive: false },
+        );
+        g.addEventListener('dragstart', (e) => e.preventDefault());
+      };
       const slideIn = (el, dir) =>
         anim(
           el,
@@ -3265,9 +3579,10 @@
             (k === 'merlinOrMorgana' && !roles.includes('morgana') ? 'merlin' : k),
         );
       };
-      // Neutral on purpose: same colors, width and place for both sides. Only the icon and the words differ.
+      // Words only, no icon and no box: a shape can be read from the side. Same color, size and weight for both sides,
+      // in a slot of fixed width whose left edge is that of the label column below, so nothing moves with the side.
       const quietSide = (evil) =>
-        `<span class="side-badge quiet" data-other="${t(evil ? 'play.end.goodSide' : 'play.end.evilSide')}">${icon(evil ? 'skull' : 'shield')}<span>${t(evil ? 'play.end.evilSide' : 'play.end.goodSide')}</span></span>`;
+        `<span class="side-word">${t(evil ? 'play.end.evilSide' : 'play.end.goodSide')}</span>`;
       const slab = (i, roles, n) =>
         `<div class="slab"><p class="role"><span>${t('play.roles.' + roles[i])}</span>${quietSide(EVIL.includes(roles[i]))}</p><p class="what">${about(roles[i], roles)}</p><ul>${names(
           n,
@@ -3349,8 +3664,12 @@
         h.onpointermove = (e) => {
           if (h.classList.contains('down') && !inside(e)) set(false);
         };
-        for (const k of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
+        for (const k of ['pointerup', 'pointercancel', 'blur'])
           h.addEventListener(k, () => set(false));
+        // Only its own: a finger is first captured by the text inside, and that loss bubbles up here as soon as the button takes over.
+        h.addEventListener('lostpointercapture', (e) => {
+          if (e.target === h) set(false);
+        });
         h.onkeydown = (e) => {
           if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
             e.preventDefault();
@@ -3361,6 +3680,7 @@
         h.oncontextmenu = (e) => e.preventDefault();
         document.addEventListener('visibilitychange', () => set(false));
       };
+      // Focus moves only for a real press (isTrusted): a demo playing in one frame must never take it from another.
       // Passing on changes the name and the buttons in place; the table stays and turns one seat.
       const showName = (b, name) => {
         b.textContent = name;
@@ -3380,7 +3700,7 @@
         let i = start;
         holdLive(() => slab(i, ROLE, n))(el);
         const p = el.querySelector('.pass');
-        p.onclick = () => {
+        p.onclick = (e) => {
           if (i === n - 1) {
             go(el, 'reveal-done', 'fwd');
             return;
@@ -3389,7 +3709,7 @@
           turnTable(el, i);
           showName(el.querySelector('h1 b'), names(n)[i]);
           p.innerHTML = passLabel(i, n);
-          el.querySelector('.hold').focus({ preventScroll: true });
+          if (e.isTrusted) el.querySelector('.hold').focus({ preventScroll: true });
           p.disabled = true;
         };
       };
@@ -3448,25 +3768,32 @@
       const dialog = (title, text, no, yes, kind = 'primary') =>
         `<div class="overlay"><div class="dialog" role="group" aria-labelledby="dt"><h2 id="dt">${title}</h2><p>${text}</p><div class="acts">${btn('outline', no)}${btn(kind, yes)}</div></div></div>`;
       const seg = (label, items, on) =>
-        `<div class="seg" role="group" aria-label="${label}"><i class="pill"></i>${items.map((x, i) => `<button type="button" aria-pressed="${i === on}">${x}</button>`).join('')}</div>`;
+        `<div class="seg${on < 0 ? ' off' : ''}" role="group" aria-label="${label}">${items.map((x, i) => `<button type="button" aria-pressed="${i === on}">${x}</button>`).join('')}<i class="pill"></i><span class="over" aria-hidden="true">${items.map((x) => `<span>${x}</span>`).join('')}</span></div>`;
       const segLive = (el) =>
-        el.querySelectorAll('.seg').forEach(
-          (g) =>
-            (g.onclick = (e) => {
-              const b = e.target.closest('button');
-              if (b) pickTab(g, [...g.querySelectorAll('button')].indexOf(b));
-            }),
-        );
+        segmented(el.querySelector('.seg'), (i, g) => {
+          pickTab(g, i);
+          const en = i === 1;
+          // Only this phone's home screen changes language here; the switch on top of the page changes them all.
+          const keep = ctx.lang;
+          ctx.lang = en ? 'en' : 'vi';
+          const s = S.find((x) => x.id === el.dataset.cur),
+            d = document.createElement('div');
+          d.innerHTML = s.draw(el);
+          ctx.lang = keep;
+          for (const part of ['.body', '.acts'])
+            el.querySelector('.screen>' + part).replaceWith(d.querySelector(part));
+        });
       const prompt = (title, text, main, n = 10) =>
         `<div class="screen cover prompt"><div class="top"><h1>${title}</h1><p class="lead wrap">${text}</p></div><div class="body"><div class="stage">${disc(n)}</div></div><div class="acts">${btn('primary', main)}</div></div>`;
       const wait = (ms, f, el) =>
         setTimeout(() => {
           if (el.isConnected) f();
         }, ms);
-      /* ---- side badge: public screens only, never on the reveal, a quest card or the Lady ---- */
-      // `other` is the label of the other side: it is laid out unseen, so a pair always has one width, in any language and text size.
-      const side = (k, label, other) =>
-        `<span class="side-badge ${k}" data-other="${other ?? (label ? '' : t(k === 'good' ? 'side.evil' : 'side.good'))}">${icon(k === 'good' ? 'shield' : 'skull')}<span>${label ?? t('side.' + k)}</span></span>`;
+      /* ---- side seal: public screens only. One size for both sides, icon only; the side is always named in words beside it ---- */
+      const seal = (k) =>
+        `<span class="seal ${k}">${icon(k === 'good' ? 'shield' : 'skull')}</span>`;
+      const sideName = (k, label) =>
+        `<span class="side-name">${seal(k)}<span>${label}</span></span>`;
       /* ---- home ---- */
       const themeBtn = (p) => {
         const dark = (p ? themeOf(p) : ctx.theme) === 'dark';
@@ -3511,9 +3838,9 @@
       );
       /* ---- rules ---- */
       const ruleRoles = (k, list) =>
-        `${side(k, t('play.end.' + k + 'Side'))}<ul class="defs">${list.map((r) => `<li><b>${t('play.roles.' + r)}</b><span>${t('rules.roles.' + r)}</span></li>`).join('')}</ul>`;
+        `<h3>${sideName(k, t('play.end.' + k + 'Side'))}</h3><ul class="defs">${list.map((r) => `<li><b>${t('play.roles.' + r)}</b><span>${t('rules.roles.' + r)}</span></li>`).join('')}</ul>`;
       const ruleTable = () =>
-        `<table><thead><tr><th scope="col">${t('rules.table.players')}</th><th scope="col" class="good">${icon('shield')}<span class="sr">${t('side.good')}</span></th><th scope="col" class="evil">${icon('skull')}<span class="sr">${t('side.evil')}</span></th>${[1, 2, 3, 4, 5].map((n) => `<th scope="col">${t('play.track.quest', { n })}</th>`).join('')}</tr></thead><tbody>${Object.entries(
+        `<table><thead><tr><th scope="col">${t('rules.table.players')}</th><th scope="col" class="good">${t('side.good')}</th><th scope="col" class="evil">${t('side.evil')}</th>${[1, 2, 3, 4, 5].map((n) => `<th scope="col">${t('play.track.quest', { n })}</th>`).join('')}</tr></thead><tbody>${Object.entries(
           SIZES,
         )
           .map(
@@ -3531,18 +3858,23 @@
       const rules = () =>
         wrap(
           `<div class="top">${bar(t('rules.title'), back(), none)}</div>`,
-          `<div class="body scroll rules has-top" tabindex="0" role="region" aria-label="${t('rules.title')}"><p class="intro-text">${t('rules.intro')}</p>${ruleSection('rules.roles.title', ruleRoles('good', ['merlin', 'percival', 'servant']) + ruleRoles('evil', ['assassin', 'morgana', 'mordred', 'oberon', 'minion']))}${ruleSection('rules.quest.title', ruleSteps())}${ruleSection('rules.table.title', ruleTable())}${ruleSection('rules.win.title', `<ul class="wins"><li>${side('good', t('play.end.good'))}<span>${t('rules.win.good')}</span></li><li>${side('evil', t('play.end.evil'))}<span>${t('rules.win.evil')}</span></li></ul>` + plain(['rules.win.fails', 'rules.win.rejected', 'rules.win.assassin']))}${ruleSection('rules.lady.title', plain(['rules.lady.holder', 'rules.lady.look', 'rules.lady.pass']))}${ruleSection('rules.tips.title', plain(['rules.tips.talk', 'rules.tips.votes', 'rules.tips.merlin', 'rules.tips.evil']))}</div><button type="button" class="to-top" aria-label="${t('common.toTop')}">${icon('arrow-up')}</button>`,
+          `<div class="body scroll rules has-top" tabindex="0" role="region" aria-label="${t('rules.title')}"><p class="intro-text">${t('rules.intro')}</p>${ruleSection('rules.roles.title', ruleRoles('good', ['merlin', 'percival', 'servant']) + ruleRoles('evil', ['assassin', 'morgana', 'mordred', 'oberon', 'minion']))}${ruleSection('rules.quest.title', ruleSteps())}${ruleSection('rules.table.title', ruleTable())}${ruleSection('rules.win.title', `<ul class="wins"><li>${sideName('good', t('play.end.good'))}<span>${t('rules.win.good')}</span></li><li>${sideName('evil', t('play.end.evil'))}<span>${t('rules.win.evil')}</span></li></ul>` + plain(['rules.win.fails', 'rules.win.rejected', 'rules.win.assassin']))}${ruleSection('rules.lady.title', plain(['rules.lady.holder', 'rules.lady.look', 'rules.lady.pass']))}${ruleSection('rules.tips.title', plain(['rules.tips.talk', 'rules.tips.votes', 'rules.tips.merlin', 'rules.tips.evil']))}</div><button type="button" class="to-top" aria-label="${t('common.toTop')}">${icon('arrow-up')}</button>`,
           '',
         );
+      // Scrolls past the place and back up to it, so the button is there for the real reason.
       const scrolled = (sel) => (el) => {
-        const f = () => {
-          const b = el.querySelector('.scroll');
-          b.scrollTop =
+        const b = el.querySelector('.scroll'),
+          next = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        next().then(() => {
+          const to =
             sel === 'end'
-              ? b.scrollHeight
+              ? b.scrollHeight - b.clientHeight - 40
               : b.querySelectorAll('section')[sel].offsetTop - b.offsetTop - 4;
-        };
-        requestAnimationFrame(f);
+          b.scrollTop = to + 40;
+          return next().then(() => {
+            b.scrollTop = to;
+          });
+        });
       };
       screen('rules', 'rules', 'Luật chơi, đầu trang', rules);
       screen('rules', 'rules-quest', 'Đã cuộn: một nhiệm vụ', rules, scrolled(1));
@@ -3571,11 +3903,7 @@
           ? `<li class="row" data-key="${p.key}"><button type="button" class="icon-btn grip" aria-label="${t('setup.names.drag', { name: spoken(p.name, i) })}">${icon('grip-vertical')}</button><span class="who">${name}</span><button type="button" class="icon-btn up" aria-label="${t('setup.names.up', { name: spoken(p.name, i) })}"${i ? '' : ' disabled'}>${icon('arrow-up')}</button><button type="button" class="icon-btn down" aria-label="${t('setup.names.down', { name: spoken(p.name, i) })}"${i < s.list.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}</button></li>`
           : `<li class="row" data-key="${p.key}"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}${s.focus === i ? ' focus' : ''}"><input name="player-${i}" value="${esc(p.name)}" autocomplete="off" spellcheck="false" enterkeyhint="next" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}><span class="counter" aria-hidden="true">${fieldNote(p.name)}</span><span class="err">${e ? t(e) : ''}</span></span><button type="button" class="icon-btn remove" aria-label="${t('setup.names.remove', { name: spoken(p.name, i) })}" tabindex="-1"${s.list.length === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
       };
-      const nameList = (s) =>
-        s.list.map((_, i) => nameRow(s, i)).join('') +
-        (!s.mode && s.list.length < 10
-          ? `<li data-key="add"><button type="button" class="add">${icon('plus')}${t('setup.names.add')}</button></li>`
-          : '');
+      const nameList = (s) => s.list.map((_, i) => nameRow(s, i)).join('');
       // A name that was never checked can be any length: on screen only the NAME is cut, in labels it is shortened.
       const spoken = (s, i) => {
         const g = [...s.trim()];
@@ -3591,27 +3919,32 @@
       };
       const nameLine = (s) =>
         s.removed
-          ? `${withName('setup.names.removed', s.removed.player.name.trim() || String(s.removed.at + 1))}<button type="button" class="link">${t('common.undo')}</button>`
-          : s.list.length === 5
-            ? t('setup.names.countMin')
-            : t('setup.names.count', { count: s.list.length });
+          ? `<button type="button" class="link">${withName('setup.names.undo', s.removed.player.name.trim() || String(s.removed.at + 1))}</button>`
+          : `<span>${s.list.length === 10 ? t('setup.names.full') : t(s.list.length === 5 ? 'setup.names.countMin' : 'setup.names.count', { count: s.list.length })}</span>`;
+      const canAdd = (s) => !s.mode && s.list.length < 10;
       const nameOk = (s) => s.list.every((p, i) => p.name.trim() && !problemOf(s.list, i));
       const nameDraw = (make) => () => {
         const s = make();
         return wrap(
           `<div class="top">${bar(t('setup.names.title'), back(), none)}<p class="lead">${t('setup.names.hint')}</p>${seg(t('setup.names.mode'), [t('setup.names.modeNames'), t('setup.names.modeSeats')], s.mode)}</div>`,
           `<ol class="body scroll rows">${nameList(s)}</ol>`,
-          `<div class="acts col"><p class="msg one" role="status">${nameLine(s)}</p>${btn('primary', t('setup.names.next'), nameOk(s) ? '' : 'disabled')}</div>`,
+          `<div class="acts col"><div class="name-bar"><div class="name-line" role="status">${nameLine(s)}</div><button type="button" class="add${canAdd(s) ? '' : ' away'}" aria-label="${t('setup.names.addLabel')}">${icon('plus')}${t('setup.names.add')}</button></div>${btn('primary', t('setup.names.next'), nameOk(s) ? '' : 'disabled')}</div>`,
         );
       };
       const nameLive = (make) => (el) => {
         const s = make(),
           ol = el.querySelector('.rows'),
-          line = el.querySelector('.msg'),
+          line = el.querySelector('.name-line'),
+          add = el.querySelector('.add'),
           main = el.querySelector('.primary');
         let serial = 100;
         const status = () => {
-          line.innerHTML = nameLine(s);
+          const html = nameLine(s);
+          if (line.dataset.html !== html) {
+            line.dataset.html = html;
+            line.innerHTML = html;
+          }
+          add.classList.toggle('away', !canAdd(s));
           main.disabled = !nameOk(s);
           ol.onscroll?.();
         };
@@ -3667,19 +4000,29 @@
         ol.onclick = (e) => {
           const b = e.target.closest('button');
           if (!b) return;
-          if (b.matches('.add')) {
-            s.removed = null;
-            reflow(ol, () => {
-              s.list.push({ key: String(serial++), name: '' });
-              paint();
-            });
-            const inputs = ol.querySelectorAll('input');
-            inputs[inputs.length - 1].focus({ preventScroll: true });
-            ol.scrollTop = ol.scrollHeight;
-          }
           if (b.matches('.remove')) removeAt(indexOf(b));
           if (b.matches('.up')) swap(indexOf(b), indexOf(b) - 1);
           if (b.matches('.down')) swap(indexOf(b), indexOf(b) + 1);
+        };
+        // Adding never takes the focus from where it is: a tap that stole it would open or close the phone's keyboard and move the button.
+        add.onmousedown = (e) => e.preventDefault();
+        add.onclick = (e) => {
+          if (!canAdd(s)) return;
+          const typing =
+            e.detail === 0 ||
+            (ol.contains(document.activeElement) && document.activeElement.matches('input'));
+          s.removed = null;
+          reflow(ol, () => {
+            s.list.push({ key: String(serial++), name: '' });
+            paint();
+          });
+          const row = ol.lastElementChild;
+          if (e.isTrusted && typing) row.querySelector('input').focus({ preventScroll: true });
+          ol.scrollTo({ top: ol.scrollHeight, behavior: calm() ? 'instant' : 'smooth' });
+          row.animate([{ backgroundColor: 'var(--card)' }, { backgroundColor: 'transparent' }], {
+            duration: 700,
+            easing: 'ease-out',
+          });
         };
         const removeAt = (i) => {
           const li = ol.children[i],
@@ -3715,7 +4058,7 @@
           if (e.key === 'Enter') {
             e.preventDefault();
             if (e.repeat) return;
-            (inputs()[i + 1] ?? ol.querySelector('.add') ?? (main.disabled ? null : main))?.focus();
+            (inputs()[i + 1] ?? (canAdd(s) ? add : main.disabled ? null : main))?.focus();
           }
           if (
             (e.key === 'Backspace' || e.key === 'Delete') &&
@@ -3738,19 +4081,16 @@
             paint();
             line.dataset.at = at;
           });
-          ol.querySelectorAll('.row:not(.leaving) input')[+line.dataset.at]?.focus();
+          if (e.isTrusted && e.detail === 0)
+            ol.querySelectorAll('.row:not(.leaving) input')[+line.dataset.at]?.focus();
         };
-        el.querySelector('.seg').onclick = (e) => {
-          const b = e.target.closest('button');
-          if (!b) return;
-          const i = b.nextElementSibling?.matches('button') ? 0 : 1,
-            dir = pickTab(b.parentElement, i);
-          if (!dir) return;
+        segmented(el.querySelector('.seg'), (i, g) => {
+          const dir = pickTab(g, i);
           s.mode = i;
           s.focus = undefined;
           paint();
           slideIn(ol, dir);
-        };
+        });
         ol.onpointerdown = (e) => {
           const grip = e.target.closest('.grip');
           if (!grip || e.button) return;
@@ -3800,7 +4140,7 @@
         });
       const nameScreen = (id, title, make) =>
         screen('setup', id, title, nameDraw(make), nameLive(make));
-      nameScreen('names', 'Tên, đủ 10 người: không còn nút thêm (bấm thử)', players(10));
+      nameScreen('names', 'Tên, đủ 10 người: chỗ nút thêm để trống (bấm thử)', players(10));
       nameScreen('names-9', 'Tên, 9 người: có nút thêm', players(9));
       nameScreen('names-5', 'Tên, 5 người: không xóa thêm được', players(5));
       nameScreen('names-focus', 'Đang gõ: chỉ có gạch dưới', players(7, { focus: 1 }));
@@ -3875,12 +4215,14 @@
       };
       const roleItem = ([r, n]) =>
         `<span class="item" data-item="${r}">${t('play.roles.' + r)}${n ? ` <span class="times">x${n}</span>` : ''}</span>`;
-      const roleSum = (s) => {
-        const places = s.n - GOOD[s.n],
-          items = roleItems(s),
-          g = `${t('side.good')} ${GOOD[s.n]}`,
-          e = `${t('side.evil')} ${places}`;
-        return `<p>${side('good', g, e)}<span class="items" data-side="good">${items.good.map(roleItem).join('')}</span></p><p>${side('evil', e, g)}<span class="items" data-side="evil">${items.evil.map(roleItem).join('')}</span></p>`;
+      const roleSum = (s, cards) => {
+        const items = roleItems(s);
+        return ['good', 'evil']
+          .map(
+            (k) =>
+              `<div class="sum-side ${k}"><p class="sum-name">${cards ? icon(k === 'good' ? 'shield' : 'skull') : seal(k)}<b>${t('side.' + k)} ${k === 'good' ? GOOD[s.n] : s.n - GOOD[s.n]}</b></p><div class="items" data-side="${k}">${items[k].map(roleItem).join('')}</div></div>`,
+          )
+          .join('');
       };
       // Changes only what changed: names that stay keep their node and never fade, they just move over.
       const updateSum = (sum, s) => {
@@ -3938,12 +4280,12 @@
       };
       const noteHtml = (n) =>
         n ? icon(n[0] === 'error' ? 'triangle-alert' : 'info') + `<span>${n[1]}</span>` : '';
-      const roleDraw = (make) => () => {
+      const roleDraw = (make, cards) => () => {
         const s = make(),
           n = roleNote(s);
         return wrap(
-          `<div class="top">${bar(t('setup.roles.title'), back(), none)}${seg(t('setup.roles.preset'), [t('setup.roles.suggested'), t('setup.roles.basic')], presetOf(s))}<div class="sum">${roleSum(s)}</div></div>`,
-          `<ul class="body scroll rows">${[...OPTIONAL, 'lady'].map((k) => `<li><button type="button" role="switch" class="switch-row" data-role="${k}" aria-checked="${k === 'lady' ? s.lady : s.on.includes(k)}"><span><span class="role-name"><b>${k === 'lady' ? t('setup.roles.lady') : t('play.roles.' + k)}</b>${k === 'lady' ? '' : side(k === 'percival' ? 'good' : 'evil')}</span><small>${k === 'lady' ? t('setup.roles.ladyAbout') : t('setup.roles.about.' + k)}</small></span><i class="switch"></i></button></li>`).join('')}</ul>`,
+          `<div class="top">${bar(t('setup.roles.title'), back(), none)}${seg(t('setup.roles.preset'), [t('setup.roles.suggested'), t('setup.roles.basic')], presetOf(s))}<div class="sum${cards ? ' cards' : ''}">${roleSum(s, cards)}</div></div>`,
+          `<ul class="body scroll rows">${[...OPTIONAL, 'lady'].map((k) => `<li><button type="button" role="switch" class="switch-row" data-role="${k}" aria-checked="${k === 'lady' ? s.lady : s.on.includes(k)}">${k === 'lady' ? '<span class="seal-gap"></span>' : seal(k === 'percival' ? 'good' : 'evil')}<span><b>${k === 'lady' ? t('setup.roles.lady') : t('play.roles.' + k)}</b><small>${k === 'lady' ? t('setup.roles.ladyAbout') : t('setup.roles.about.' + k)}</small></span><i class="switch"></i></button></li>`).join('')}</ul>`,
           `<div class="acts col"><p class="msg two ${n?.[0] ?? ''}" role="status">${noteHtml(n)}</p>${btn('primary', t('setup.roles.start'), n?.[0] === 'error' ? 'disabled' : '')}</div>`,
         );
       };
@@ -3975,22 +4317,25 @@
               paint();
             }),
         );
-        g.onclick = (e) => {
-          const b = e.target.closest('button');
-          if (!b) return;
-          const i = b.nextElementSibling?.matches('button') ? 0 : 1,
-            same = b.getAttribute('aria-pressed') === 'true';
-          if (same) return;
+        segmented(g, (i) => {
           pickTab(g, i);
           s.on = [...[SUGGESTED[s.n], []][i]];
           paint();
-        };
+        });
       };
-      const roleScreen = (id, title, n, on, lady) => {
+      const roleScreen = (id, title, n, on, lady, cards) => {
         const make = () => ({ n, on: [...on], lady });
-        screen('setup', id, title, roleDraw(make), roleLive(make));
+        screen('setup', id, title, roleDraw(make, cards), roleLive(make));
       };
       roleScreen('roles', 'Vai gợi ý, 10 người (bấm thử)', 10, SUGGESTED[10], true);
+      roleScreen(
+        'roles-b',
+        'Nhãn phe: cách B (để so sánh, bấm thử)',
+        10,
+        SUGGESTED[10],
+        true,
+        true,
+      );
       roleScreen('roles-basic', 'Bộ cơ bản, 7 người', 7, [], false);
       roleScreen(
         'roles-advice',
@@ -4301,7 +4646,10 @@
           c.onpointerdown = (e) => {
             if (!e.button && start(c, e.pointerId)) c.setPointerCapture(e.pointerId);
           };
-          c.onpointerup = c.onpointercancel = c.onlostpointercapture = letGo;
+          c.onpointerup = c.onpointercancel = letGo;
+          c.onlostpointercapture = (e) => {
+            if (e.target === c) letGo(e);
+          };
           c.onpointermove = (e) => {
             const r = c.getBoundingClientRect();
             if (
@@ -4628,7 +4976,7 @@
         (good, reason, target, results, cards = CARDS) =>
         () => {
           const list = (key, evil) =>
-            `<li class="side"><h2>${side(evil ? 'evil' : 'good', t(key))}</h2><span class="cells" aria-hidden="true">${[1, 2, 3, 4, 5].map((x) => `<i>${x}</i>`).join('')}</span></li>` +
+            `<li class="side"><h2>${sideName(evil ? 'evil' : 'good', t(key))}</h2><span class="cells" aria-hidden="true">${[1, 2, 3, 4, 5].map((x) => `<i>${x}</i>`).join('')}</span></li>` +
             names()
               .map((name, i) =>
                 EVIL.includes(ROLE[i]) !== evil
@@ -4876,15 +5224,33 @@
       /* ---- page ---- */
 
       const root = document.documentElement;
+      const TOP_MIN = 400,
+        TOP_JITTER = 8;
       const moreMark = (e) => {
         const up = e.parentElement.querySelector('.to-top');
+        let last = e.scrollTop,
+          locked = false;
         const f = () => {
-          e.classList.toggle('more', e.scrollTop + e.clientHeight < e.scrollHeight - 4);
-          up?.classList.toggle('on', e.scrollTop > 200);
+          const top = e.scrollTop,
+            by = top - last;
+          e.classList.toggle('more', top + e.clientHeight < e.scrollHeight - 4);
+          if (!up) return;
+          if (top <= TOP_MIN) {
+            up.classList.remove('on');
+            if (Math.abs(by) >= TOP_JITTER || top === 0) last = top;
+            if (top <= 0) locked = false;
+            return;
+          }
+          if (Math.abs(by) < TOP_JITTER) return;
+          last = top;
+          if (by > 0) locked = false;
+          up.classList.toggle('on', by < 0 && !locked);
         };
         e.onscroll = f;
         if (up)
           up.onclick = () => {
+            locked = true;
+            up.classList.remove('on');
             e.focus({ preventScroll: true });
             e.scrollTo({ top: 0, behavior: calm() ? 'instant' : 'smooth' });
           };
