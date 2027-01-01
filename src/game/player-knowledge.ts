@@ -39,6 +39,19 @@ export class PlayerKnowledge {
     [Roles.MINION]: this.FELLOW_EVIL,
   };
 
+  /** Public. In the order of `Roles`, never of the seats, which would tell who has what. */
+  static getRolesInPlay(opts: { players: readonly IPlayer[] }): TRole[] {
+    const dealt = new Set(
+      opts.players.map((player) => {
+        return player.role;
+      }),
+    );
+
+    return Roles.values().filter((role) => {
+      return dealt.has(role);
+    });
+  }
+
   /** The viewer's own card. */
   static resolveOwn(opts: { players: readonly IPlayer[]; playerId: string }): {
     role: TRole;

@@ -1,4 +1,4 @@
-import { KnowledgeReasons, Roles, Sides } from '@/constants';
+import { KnowledgeReasons, Roles, Sides, type TRole } from '@/constants';
 import { PlayerKnowledge, RoleDealer, Shuffle } from '@/game';
 import { describe, expect, test } from 'bun:test';
 import { GameBuilder } from '../helpers/game';
@@ -94,6 +94,30 @@ describe('what a player is', () => {
     expect(() => {
       return PlayerKnowledge.resolveOwn({ players, playerId: 'nobody' });
     }).toThrow('[PlayerKnowledge.resolveOwn]');
+  });
+});
+
+describe('roles in play', () => {
+  const rolesOf = (roles: TRole[]) => {
+    return PlayerKnowledge.getRolesInPlay({ players: GameBuilder.buildPlayers({ roles }) });
+  };
+
+  test('lists each role once', () => {
+    expect(rolesOf([MINION, SERVANT, MERLIN, SERVANT, MINION])).toEqual([MERLIN, SERVANT, MINION]);
+  });
+
+  test('another seat order gives the same list', () => {
+    const roles: TRole[] = [MERLIN, PERCIVAL, SERVANT, MORGANA, MORDRED];
+
+    expect(rolesOf([...roles].reverse())).toEqual(rolesOf(roles));
+  });
+
+  test('a role that is not dealt is not listed', () => {
+    const listed = rolesOf([MERLIN, SERVANT, SERVANT, MINION, OBERON]);
+
+    expect(listed).not.toContain(PERCIVAL);
+    expect(listed).not.toContain(MORGANA);
+    expect(listed).not.toContain(MORDRED);
   });
 });
 
