@@ -52,6 +52,7 @@ export const SetupNamesScreen: React.FC = () => {
             count={list.seats.length}
             removed={list.removed}
             canAdd={list.canAdd && mode === NAMES}
+            needsFix={mode !== NAMES && !list.isReady}
             addRef={list.addButton}
             onAdd={list.add}
             onUndo={list.undo}

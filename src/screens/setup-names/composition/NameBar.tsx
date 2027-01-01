@@ -10,6 +10,8 @@ interface IProps {
   count: number;
   removed: { seat: IDraftSeat; index: number } | null;
   canAdd: boolean;
+  /** A name the next step waits for, where the names cannot be seen. */
+  needsFix: boolean;
   addRef: React.Ref<HTMLButtonElement>;
   onAdd: (opts: { byKeyboard: boolean }) => void;
   onUndo: (opts: { byKeyboard: boolean }) => void;
@@ -33,7 +35,11 @@ export const NameBar: React.FC<IProps> = (props) => {
   return (
     <div className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
       <output className="block min-w-0 leading-tight lining-nums">
-        {removed ? (
+        {props.needsFix ? (
+          <span className="font-bold text-destructive">{t('setup.names.needsFix')}</span>
+        ) : null}
+
+        {!props.needsFix && removed ? (
           <button
             type="button"
             aria-label={t('setup.names.undo', {
@@ -51,9 +57,11 @@ export const NameBar: React.FC<IProps> = (props) => {
 
             <span className="flex-none">{after}</span>
           </button>
-        ) : (
-          t(STATUS_KEYS[count] ?? 'setup.names.count', { count })
-        )}
+        ) : null}
+
+        {!props.needsFix && !removed
+          ? t(STATUS_KEYS[count] ?? 'setup.names.count', { count })
+          : null}
       </output>
 
       <button

@@ -157,6 +157,28 @@ describe('names', () => {
     expect(document.activeElement).toBe(getName(3));
   });
 
+  test('the seat tab says why the next step is off', async () => {
+    seatNames({ count: 6 });
+    const { user } = openApp({ path: '/setup' });
+    await user.clear(getName(2));
+    await user.click(getButton('Seats'));
+
+    expect(screen.getByText('A name needs fixing')).toBeDefined();
+    expect(screen.queryByText('6/10 players')).toBeNull();
+    await user.click(getButton('Names'));
+    await user.type(getName(2), 'Bo');
+    await user.click(getButton('Seats'));
+    expect(screen.getByText('6/10 players')).toBeDefined();
+  });
+
+  test('an untouched empty name counts in the seat tab', async () => {
+    const { user } = openApp({ path: '/setup' });
+
+    await user.click(getButton('Seats'));
+
+    expect(screen.getByText('A name needs fixing')).toBeDefined();
+  });
+
   test('the arrows of the seat mode change the order around the table', async () => {
     seatNames({ count: 5 });
     const { user } = openApp({ path: '/setup' });
