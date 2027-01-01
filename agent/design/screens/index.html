@@ -190,6 +190,7 @@
         outline-offset: 2px;
       }
       .screen {
+        background: var(--background);
         height: 100%;
         max-width: 480px;
         margin-inline: auto;
@@ -298,8 +299,21 @@
         background: var(--destructive);
         color: var(--destructive-foreground);
       }
-      .btn:active:not(:disabled) {
-        transform: translateY(1px);
+      .btn,
+      .icon-btn,
+      .seat,
+      .qcard,
+      .hold {
+        transition:
+          transform 120ms ease-out,
+          background-color 160ms ease-out,
+          color 160ms ease-out,
+          border-color 160ms ease-out;
+      }
+      .btn:active:not(:disabled),
+      .icon-btn:active:not(:disabled),
+      button.seat:active {
+        transform: scale(0.97);
       }
       .acts {
         display: flex;
@@ -355,9 +369,11 @@
         color: var(--foreground);
         font-weight: 800;
       }
-      .track .now .mark {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 2px var(--primary);
+      .halo {
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 4px solid var(--primary);
       }
       .track .two::after {
         content: '';
@@ -809,13 +825,14 @@
       }
       /* segmented */
       .seg {
+        position: relative;
         display: flex;
         align-self: stretch;
         border: 1.5px solid var(--input);
         border-radius: 24px;
-        padding: 0;
       }
       .seg button {
+        position: relative;
         flex: 1;
         min-height: 44px;
         min-width: 44px;
@@ -824,10 +841,26 @@
         font-weight: 700;
         color: var(--muted-foreground);
         line-height: 1.1;
+        white-space: nowrap;
+        transition: color 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
       .seg button[aria-pressed='true'] {
-        background: var(--foreground);
         color: var(--background);
+      }
+      .pill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        border-radius: 22px;
+        background: var(--foreground);
+        transition:
+          transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          width 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 160ms ease-out;
+      }
+      .pill.jump {
+        transition: none;
       }
       /* home */
       .home-bar {
@@ -883,7 +916,11 @@
       .row {
         display: flex;
         align-items: center;
-        min-height: 52px;
+        min-height: 56px;
+        padding-bottom: 6px;
+      }
+      .rows {
+        position: relative;
       }
       .num {
         width: 28px;
@@ -896,37 +933,59 @@
       .icon-btn:disabled {
         color: var(--border);
       }
+      /* name, number, counter and X share one line at 25px; the message has its own 15px below and never moves them */
       .field {
         position: relative;
         flex: 1;
         min-width: 0;
+        height: 50px;
         display: flex;
       }
       .field input {
         width: 100%;
-        height: 52px;
+        height: 100%;
         padding: 0 8px;
         font-size: min(var(--lg), 6cqw);
         font-weight: 700;
-        border-radius: 10px;
         text-overflow: ellipsis;
         user-select: text;
       }
-      .field.bad input {
-        padding-bottom: 20px;
+      .field input:focus-visible {
+        outline: none;
       }
       .field .err {
         position: absolute;
         left: 8px;
-        bottom: 4px;
-        font-size: min(var(--sm), 5cqw);
+        bottom: -3px;
+        font-size: min(var(--sm), 5cqw, 15px);
+        line-height: 16px;
         white-space: nowrap;
-        line-height: 1.1;
         color: var(--destructive);
         font-weight: 700;
+        pointer-events: none;
       }
-      .field.bad {
-        box-shadow: inset 0 -2px var(--destructive);
+      .field::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -6px;
+        height: 2px;
+        background: transparent;
+        transition: background-color 120ms ease-out;
+      }
+      .field.bad::after {
+        background: var(--destructive);
+      }
+      .field:is(:focus-within, .focus)::after {
+        background: var(--ring);
+      }
+      .field.bad:is(:focus-within, .focus)::after {
+        height: 4px;
+        background: linear-gradient(var(--ring) 50%, var(--destructive) 50%);
+      }
+      .leaving {
+        position: absolute;
+        left: 0;
+        pointer-events: none;
       }
       .who {
         flex: 1;
@@ -1109,10 +1168,6 @@
         font-weight: 700;
         font-size: min(var(--lg), 5.4cqw);
       }
-      .qcard[aria-pressed='true'] {
-        box-shadow: 0 0 0 3px var(--primary);
-        border-color: var(--primary);
-      }
       .result {
         display: flex;
         flex-direction: column;
@@ -1252,12 +1307,10 @@
         font-size: var(--x3);
         font-weight: 800;
       }
-      .won.good,
-      .side.good {
+      .won.good {
         color: var(--side-good);
       }
-      .won.evil,
-      .side.evil {
+      .won.evil {
         color: var(--side-evil);
       }
       .win .ha {
@@ -1538,10 +1591,18 @@
       .end.enter .hb {
         animation: whole 500ms cubic-bezier(0.5, 0, 0.2, 1) 200ms backwards;
       }
-      [data-motion='reduced'] .phone * {
+      [data-motion='reduced']
+        .phone
+        :is(
+          .cover.enter h1 b,
+          .digit,
+          .vote-result.enter .badge.r,
+          .vote-result.enter .center,
+          .end.enter h1,
+          .end.enter .lamp
+        ) {
         animation-name: fade !important;
         animation-duration: 150ms !important;
-        animation-iteration-count: 1 !important;
       }
       [data-motion='reduced'] .phone :is(.spin, .half, .ha, .hb, .target) {
         animation: none !important;
@@ -1566,22 +1627,29 @@
       @media (prefers-reduced-motion: reduce) {
         .phone * {
           animation: none !important;
-          transition: none !important;
+          transition-property: color, background-color, border-color, opacity !important;
+        }
+        .phone :active {
+          transform: none !important;
         }
       }
 
       .counter {
         position: absolute;
         right: 8px;
-        top: 8px;
-        font-size: var(--sm);
+        top: 50%;
+        translate: 0 -50%;
+        font-size: min(var(--sm), 5cqw);
         font-weight: 500;
         color: var(--muted-foreground);
         font-variant-numeric: lining-nums tabular-nums;
         pointer-events: none;
       }
-      .field:has(.counter) input {
-        padding-right: calc(50px * var(--ts));
+      .counter:empty {
+        display: none;
+      }
+      .field:not(:has(.counter:empty)) input {
+        padding-right: calc(46px * var(--ts));
       }
       .field.bad .counter {
         color: var(--destructive);
@@ -1589,15 +1657,6 @@
       }
       .fifth .wood::after {
         display: none;
-      }
-      .seg button {
-        white-space: nowrap;
-      }
-      .counter {
-        top: calc(50% - 0.65em);
-      }
-      .field.bad .counter {
-        top: 7px;
       }
       .sum {
         margin-top: 4px;
@@ -1653,6 +1712,290 @@
       }
       .pw {
         overflow-wrap: anywhere;
+      }
+
+      /* side badge */
+      .side-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex: none;
+        border-radius: 8px;
+        padding: 2px 8px 2px 6px;
+        font:
+          700 var(--sm)/1.3 'Alegreya Sans',
+          sans-serif;
+        font-variant-numeric: lining-nums;
+        color: var(--background);
+        white-space: nowrap;
+      }
+      .side-badge.good {
+        background: var(--side-good);
+      }
+      .side-badge.evil {
+        background: var(--side-evil);
+      }
+      .side-badge svg {
+        width: 1.1em;
+        height: 1.1em;
+        stroke-width: 2.5;
+        flex: none;
+      }
+      .sum {
+        min-height: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .sum p {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        min-height: 2.5em;
+      }
+      .sum p + p {
+        margin-top: 0;
+      }
+      .sum p > span:last-child {
+        padding-top: 2px;
+      }
+      .role-name {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .role-name .side-badge {
+        font-size: min(var(--sm), 16px);
+        padding-block: 0;
+      }
+      .side h2 .side-badge {
+        font-size: var(--base);
+      }
+      .pair {
+        display: flex;
+        gap: 8px;
+      }
+      .acts.col .pair .btn {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        padding-inline: 8px;
+      }
+      /* rules */
+      .rules {
+        line-height: 1.35;
+        outline-offset: -3px !important;
+      }
+      .rules section {
+        margin-top: 22px;
+      }
+      .rules h2 {
+        font: 700 var(--x2)/1.2 var(--display);
+        margin-bottom: 8px;
+      }
+      .intro-text {
+        font-size: var(--lg);
+        line-height: 1.3;
+        color: var(--muted-foreground);
+        text-wrap: pretty;
+      }
+      .defs {
+        margin: 6px 0 16px;
+      }
+      .defs li {
+        padding: 7px 0;
+        border-top: 1px solid var(--border);
+      }
+      .defs li:first-child {
+        border: 0;
+      }
+      .defs b {
+        display: block;
+        font-size: var(--lg);
+        line-height: 1.2;
+      }
+      .defs span {
+        color: var(--muted-foreground);
+      }
+      .steps li {
+        display: flex;
+        gap: 12px;
+        padding: 6px 0;
+      }
+      .steps i {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid var(--primary);
+        display: grid;
+        place-items: center;
+        font:
+          800 16px/1 'Alegreya Sans',
+          sans-serif;
+        font-variant-numeric: lining-nums;
+      }
+      .steps b {
+        display: block;
+        font-size: var(--lg);
+        line-height: 1.3;
+      }
+      .rules table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        text-align: center;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .rules th,
+      .rules td {
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        font-size: min(var(--base), 5.6cqw);
+      }
+      .rules thead th {
+        border: 0;
+        font-size: min(var(--sm), 4.2cqw);
+        color: var(--muted-foreground);
+        font-weight: 700;
+      }
+      .rules thead .good {
+        color: var(--side-good);
+      }
+      .rules thead .evil {
+        color: var(--side-evil);
+      }
+      .rules thead svg {
+        width: 20px;
+        height: 20px;
+        margin: auto;
+        stroke-width: 2.5;
+      }
+      .rules tbody th {
+        font-weight: 800;
+      }
+      .twice {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .once b {
+        visibility: hidden;
+      }
+      .twice b,
+      .key {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 8px;
+        padding: 0 4px;
+        background: var(--foreground);
+        color: var(--background);
+        font:
+          700 12px/16px 'Alegreya Sans',
+          sans-serif;
+        font-variant-numeric: lining-nums;
+      }
+      .twice b {
+        padding: 0 3px;
+      }
+      .twice svg,
+      .key svg {
+        width: 9px;
+        height: 9px;
+        stroke-width: 5;
+      }
+      .legend {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+        font-size: var(--sm);
+        color: var(--muted-foreground);
+      }
+      .dots li {
+        position: relative;
+        padding: 5px 0 5px 18px;
+      }
+      .dots li::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: calc(5px + 0.55em);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--primary);
+      }
+      .wins {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .wins li {
+        display: grid;
+        justify-items: start;
+        gap: 4px;
+      }
+      /* quest card */
+      .pick .qcard {
+        position: relative;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: none;
+      }
+      .pick .pat {
+        position: absolute;
+        inset: 12px;
+        display: grid;
+        place-items: center;
+        opacity: 0.35;
+      }
+      .pat svg {
+        width: 100%;
+        height: 100%;
+        max-width: 130px;
+      }
+      .pick .qcard > span:last-child {
+        position: absolute;
+        inset: auto 0 12px;
+        text-align: center;
+      }
+      .holdbar {
+        height: 6px;
+        border-radius: 3px;
+        background: var(--muted);
+        overflow: hidden;
+      }
+      .holdbar i {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+        transform: scaleX(0);
+      }
+      .ghost {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .phone > .ghost:first-child + .screen {
+        position: relative;
+        z-index: 1;
+      }
+      .disc {
+        transform-origin: 50% 50%;
+      }
+      [data-motion='reduced'] .phone :is(.btn, .icon-btn, .seat, .qcard, .hold) {
+        transition-property: background-color, color, border-color;
+      }
+      [data-motion='reduced'] .phone :is(.btn, .icon-btn, .seat):active {
+        transform: none;
+      }
+      [data-motion='reduced'] .pill {
+        transition: opacity 150ms ease-out;
+      }
+      .msg.three {
+        min-height: 3.7em;
       }
     </style>
   </head>
@@ -1856,20 +2199,14 @@
         ['setup.roles.preset', 'Bộ vai', 'Role set'],
         ['setup.roles.suggested', 'Gợi ý', 'Suggested'],
         ['setup.roles.basic', 'Cơ bản', 'Basic'],
-        ['setup.roles.good', 'Thiện {{count}}:', 'Good {{count}}:'],
-        ['setup.roles.evil', 'Ác {{count}}:', 'Evil {{count}}:'],
-        [
-          'setup.roles.about.percival',
-          'Thiện, thấy Merlin và Morgana',
-          'Good, sees Merlin and Morgana',
-        ],
+        ['setup.roles.about.percival', 'Thấy Merlin và Morgana', 'Sees Merlin and Morgana'],
         [
           'setup.roles.about.morgana',
-          'Ác, giống Merlin trong mắt Percival',
-          'Evil, looks like Merlin to Percival',
+          'Giống Merlin trong mắt Percival',
+          'Looks like Merlin to Percival',
         ],
-        ['setup.roles.about.mordred', 'Ác, Merlin không thấy', 'Evil, hidden from Merlin'],
-        ['setup.roles.about.oberon', 'Ác, không biết đồng bọn', 'Evil, a stranger to the others'],
+        ['setup.roles.about.mordred', 'Merlin không thấy', 'Hidden from Merlin'],
+        ['setup.roles.about.oberon', 'Không biết đồng bọn', 'A stranger to the other evil players'],
         ['setup.roles.lady', 'Tiên nữ hồ', 'Lady of the Lake'],
         [
           'setup.roles.ladyAbout',
@@ -1912,26 +2249,10 @@
         ['play.cards.success', 'Thành công', 'Success'],
         ['play.cards.fail', 'Thất bại', 'Fail'],
         [
-          'play.quest.hint',
-          'Chạm vào một lá. Chưa ai biết bạn chọn gì.',
-          'Tap a card. Nobody knows your choice yet.',
-        ],
-        [
-          'play.quest.chosenSuccess',
-          'Bạn đang chọn lá Thành công. Còn đổi được.',
-          'You have picked Success. You can still change.',
-        ],
-        [
-          'play.quest.chosenFail',
-          'Bạn đang chọn lá Thất bại. Còn đổi được.',
-          'You have picked Fail. You can still change it.',
-        ],
-        [
           'play.quest.refused',
-          'Phe Thiện phải dùng lá Thành công. Hãy đổi lá.',
-          'Good must play Success. Please change the card.',
+          'Phe Thiện phải dùng lá Thành công. Hãy giữ lá kia.',
+          'Good must play Success. Please hold the other card.',
         ],
-        ['play.quest.confirm', 'Nộp lá này', 'Play this card'],
         ['play.quest.allPlayed', 'Cả đội đã nộp lá.', 'The whole team has played.'],
         ['play.quest.turn', 'Lật lá', 'Turn the cards'],
         ['play.result.title', 'Nhiệm vụ {{n}}', 'Quest {{n}}'],
@@ -2047,6 +2368,157 @@
         ],
         ['play.leave.confirm', 'Về trang chủ', 'Go home'],
         ['play.leave.cancel', 'Ở lại', 'Stay'],
+        ['side.good', 'Thiện', 'Good'],
+        ['side.evil', 'Ác', 'Evil'],
+        ['home.rules', 'Luật chơi', 'How to play'],
+        ['rules.title', 'Luật chơi', 'How to play'],
+        [
+          'rules.intro',
+          'Phe Thiện cần ba nhiệm vụ thành công. Phe Ác trà trộn vào để phá. Ai cũng nói, không ai phải nói thật.',
+          'Good needs three quests to succeed. Evil hides among them to stop it. Everyone talks, nobody has to tell the truth.',
+        ],
+        ['rules.roles.title', 'Các vai', 'The roles'],
+        [
+          'rules.roles.merlin',
+          'Thấy phe Ác, trừ Mordred. Phải giấu mình tới cuối ván.',
+          'Sees evil, except Mordred. Must stay hidden to the end.',
+        ],
+        [
+          'rules.roles.percival',
+          'Thấy Merlin và Morgana, không biết ai là ai.',
+          'Sees Merlin and Morgana, but not who is who.',
+        ],
+        [
+          'rules.roles.servant',
+          'Không biết gì lúc đầu, phải lắng nghe và suy luận.',
+          'Knows nothing at first. Listens and works it out.',
+        ],
+        [
+          'rules.roles.assassin',
+          'Biết đồng bọn, trừ Oberon. Cuối ván chỉ ra ai là Merlin.',
+          'Knows the other evil players, except Oberon. Names Merlin at the end.',
+        ],
+        [
+          'rules.roles.morgana',
+          'Biết đồng bọn, trừ Oberon. Với Percival, trông giống Merlin.',
+          'Knows the other evil players, except Oberon. Looks like Merlin to Percival.',
+        ],
+        [
+          'rules.roles.mordred',
+          'Biết đồng bọn, trừ Oberon. Merlin không thấy.',
+          'Knows the other evil players, except Oberon. Hidden from Merlin.',
+        ],
+        [
+          'rules.roles.oberon',
+          'Không biết đồng bọn, đồng bọn cũng không biết. Merlin vẫn thấy.',
+          'Does not know the other evil players, nor they him. Merlin still sees him.',
+        ],
+        [
+          'rules.roles.minion',
+          'Biết đồng bọn, trừ Oberon.',
+          'Knows the other evil players, except Oberon.',
+        ],
+        ['rules.quest.title', 'Một nhiệm vụ', 'One quest'],
+        ['rules.quest.team.title', 'Chọn đội.', 'Pick a team.'],
+        [
+          'rules.quest.team',
+          'Đội trưởng chọn đủ số người, được chọn cả mình.',
+          'The leader picks the number of players needed, and may join in.',
+        ],
+        ['rules.quest.vote.title', 'Bỏ phiếu.', 'Vote.'],
+        [
+          'rules.quest.vote',
+          'Cả bàn giơ ngón cái cùng lúc. Quá nửa đồng ý thì đội được đi. Hòa là bác bỏ, người kế tiếp làm đội trưởng.',
+          'Everyone shows a thumb at once. More than half must approve. A tie rejects, and the next player leads.',
+        ],
+        ['rules.quest.quest.title', 'Nộp lá.', 'Play cards.'],
+        [
+          'rules.quest.quest',
+          'Từng người trong đội bí mật nộp một lá. Phe Thiện chỉ được nộp Thành công, phe Ác nộp lá nào cũng được.',
+          'Each team member secretly plays a card. Good may only play Success. Evil may play either.',
+        ],
+        ['rules.quest.result.title', 'Lật lá.', 'Turn the cards.'],
+        [
+          'rules.quest.result',
+          'Một lá Thất bại là nhiệm vụ hỏng. Cả bàn chỉ biết có mấy lá, không biết của ai.',
+          'One Fail is enough for the quest to fail. The table learns how many, never whose.',
+        ],
+        ['rules.table.title', 'Số người mỗi đội', 'Team sizes'],
+        ['rules.table.players', 'Người', 'All'],
+        [
+          'rules.table.twoFails',
+          'Nhiệm vụ này cần 2 lá Thất bại mới hỏng.',
+          'This quest needs 2 Fail cards to fail.',
+        ],
+        ['rules.win.title', 'Thắng thua', 'Winning'],
+        [
+          'rules.win.good',
+          'Ba nhiệm vụ thành công và Sát thủ không tìm ra Merlin.',
+          'Three quests succeed and the Assassin does not find Merlin.',
+        ],
+        [
+          'rules.win.evil',
+          'Khi một trong ba điều dưới đây xảy ra.',
+          'When any of the three things below happens.',
+        ],
+        ['rules.win.fails', 'Ba nhiệm vụ thất bại.', 'Three quests fail.'],
+        [
+          'rules.win.rejected',
+          'Năm đội bị bác bỏ trong cùng một nhiệm vụ.',
+          'Five teams are rejected in the same quest.',
+        ],
+        [
+          'rules.win.assassin',
+          'Ba nhiệm vụ đã thành công, nhưng Sát thủ chỉ đúng Merlin.',
+          'Three quests succeed, but the Assassin names Merlin.',
+        ],
+        ['rules.lady.title', 'Tiên nữ hồ (tùy chọn)', 'Lady of the Lake (optional)'],
+        [
+          'rules.lady.holder',
+          'Người ngồi bên phải đội trưởng đầu tiên giữ Tiên nữ trước. Hợp với ván từ 7 người.',
+          'The player to the right of the first leader holds her first. Best from 7 players.',
+        ],
+        [
+          'rules.lady.look',
+          'Sau nhiệm vụ 2, 3 và 4, người giữ bí mật xem phe của một người chưa từng giữ. Kể lại thật hay dối đều được.',
+          'After quests 2, 3 and 4, the holder secretly sees the side of a player who has never held her, and may lie about it.',
+        ],
+        [
+          'rules.lady.pass',
+          'Người vừa bị xem phe giữ Tiên nữ tiếp theo.',
+          'The player who was looked at holds her next.',
+        ],
+        ['rules.tips.title', 'Mẹo', 'Tips'],
+        [
+          'rules.tips.talk',
+          'Hỏi vì sao đội trưởng chọn từng người. Câu trả lời thường nói nhiều hơn lá bài.',
+          'Ask the leader why each player was picked. Answers often say more than cards.',
+        ],
+        [
+          'rules.tips.votes',
+          'Xem lại lịch sử: ai từ chối đội nào, và khi nào.',
+          'Look back at the history: who rejected which team, and when.',
+        ],
+        [
+          'rules.tips.merlin',
+          'Merlin nên gợi ý vừa đủ. Đoán đúng quá nhiều sẽ bị Sát thủ để ý.',
+          'Merlin should hint just enough. Being right too often draws the Assassin.',
+        ],
+        [
+          'rules.tips.evil',
+          'Phe Ác có thể nộp Thành công để được tin, rồi phá sau.',
+          'Evil can play Success to earn trust, and strike later.',
+        ],
+        [
+          'play.quest.holdHint',
+          'Giữ một lá nửa giây để nộp. Nộp rồi không lấy lại được.',
+          'Hold a card for half a second to play it. You cannot take it back.',
+        ],
+        [
+          'play.quest.holdEarly',
+          'Chưa nộp lá nào. Hãy giữ đủ nửa giây.',
+          'Nothing played yet. Hold for the full half second.',
+        ],
       ];
       const ICONS = {
         x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -2069,13 +2541,15 @@
         plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
         sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
         moon: '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
-        swords:
-          '<path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/>',
         info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
         'triangle-alert':
           '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-        'trash-2':
-          '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+        shield:
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+        skull:
+          '<path d="m12.5 17-.5-1-.5 1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/>',
+        'book-open':
+          '<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
       };
       const SIZES = {
         5: [2, 3, 2, 3, 3],
@@ -2184,7 +2658,7 @@
                       ? 'now'
                       : 'next',
               two = i === 3 && n >= 7;
-            return `<li class="${s}"><span class="mark${two && r === undefined ? ' two' : ''}">${r === true ? icon('check') : r === false ? icon('x') : count}${two && r === undefined ? `<b>2${icon('x')}</b>` : ''}</span><span aria-hidden="true">${t('play.track.quest', { n: i + 1 })}</span><span class="sr">${t('play.track.' + { ok: 'success', bad: 'fail', now: 'now', next: 'next' }[s], { count })}${two ? ', ' + t('play.track.twoFails') : ''}</span></li>`;
+            return `<li class="${s}"><span class="mark${two && r === undefined ? ' two' : ''}">${s === 'now' ? '<i class="halo"></i>' : ''}${r === true ? icon('check') : r === false ? icon('x') : count}${two && r === undefined ? `<b>2${icon('x')}</b>` : ''}</span><span aria-hidden="true">${t('play.track.quest', { n: i + 1 })}</span><span class="sr">${t('play.track.' + { ok: 'success', bad: 'fail', now: 'now', next: 'next' }[s], { count })}${two ? ', ' + t('play.track.twoFails') : ''}</span></li>`;
           })
           .join('')}</ol>`;
       const rejected = (count) =>
@@ -2200,7 +2674,241 @@
           .join('')}</ul></div></div>`;
       const seatBody = (name, { leader, right, note } = {}) =>
         `<span class="name${leader || right ? ' under' : ''}" style="--len:${note ? name.length : lineLength(name)}">${esc(name)}</span>${note ? `<small>${note}</small>` : ''}${leader ? `<span class="badge l">${icon('crown')}</span><span class="sr">, ${t('play.seat.leader')}</span>` : ''}${right ? `<span class="badge r">${icon(right)}</span>` : ''}`;
+      const bump = (el) => {
+        const c = el.querySelector('.center strong');
+        if (c)
+          anim(
+            c,
+            [
+              { opacity: 0, transform: 'translateY(8px)' },
+              { opacity: 1, transform: 'none' },
+            ],
+            160,
+          );
+      };
       const S = [];
+      /* ---- motion helpers. In the app these are `motion` components with the same numbers ---- */
+      const OUT = 'cubic-bezier(.2,.8,.2,1)';
+      const calm = () =>
+        ctx.motion === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Reduced motion keeps only the fades, 150 ms.
+      const anim = (el, frames, ms, o = {}) => {
+        if (calm()) {
+          if (!('opacity' in frames[0])) return null;
+          frames = frames.map((f) => ({ opacity: f.opacity ?? 1 }));
+          ms = Math.min(ms, 150);
+        }
+        return el.animate(frames, { duration: ms, easing: OUT, ...o });
+      };
+      // Moves every [data-key] child from where it was before `change` to where it is after.
+      const reflow = (box, change, ms = 240) => {
+        const tops = new Map(
+          [...box.querySelectorAll('[data-key]')].map((e) => [e.dataset.key, e.offsetTop]),
+        );
+        change();
+        for (const e of box.querySelectorAll('[data-key]')) {
+          const was = tops.get(e.dataset.key);
+          if (was === undefined)
+            anim(
+              e,
+              [
+                { opacity: 0, transform: 'translateY(-8px)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              200,
+            );
+          else if (was !== e.offsetTop)
+            anim(
+              e,
+              [{ transform: `translateY(${was - e.offsetTop}px)` }, { transform: 'none' }],
+              ms,
+            );
+        }
+      };
+      // One element seems to travel from `from` (an old rect) to its new place.
+      const travel = (el, from, ms) => {
+        const to = el.getBoundingClientRect();
+        anim(
+          el,
+          [
+            { transform: `translate(${from.left - to.left}px,${from.top - to.top}px)` },
+            { transform: 'none' },
+          ],
+          ms,
+          { easing: 'cubic-bezier(.5,0,.2,1)' },
+        );
+      };
+      /* segmented control: one pill under the labels */
+      const placePill = (g, how) => {
+        const pill = g.querySelector('.pill'),
+          on = g.querySelector('[aria-pressed=true]');
+        const jump = how === 'jump' || pill.dataset.off === '1';
+        pill.classList.toggle('jump', jump);
+        if (on) {
+          pill.style.width = on.offsetWidth + 'px';
+          pill.style.transform = `translateX(${on.offsetLeft}px)`;
+        }
+        if (jump) void pill.offsetWidth;
+        pill.classList.remove('jump');
+        pill.dataset.off = on ? '' : '1';
+        pill.style.opacity = on ? 1 : 0;
+      };
+      const pickTab = (g, index) => {
+        const b = [...g.querySelectorAll('button')],
+          was = b.findIndex((x) => x.getAttribute('aria-pressed') === 'true');
+        if (was === index) return 0;
+        b.forEach((x, i) => x.setAttribute('aria-pressed', i === index));
+        placePill(g);
+        return was < 0 || index < 0 ? 0 : Math.sign(index - was);
+      };
+      const watchPills = (el) =>
+        el
+          .querySelectorAll('.seg')
+          .forEach((g) => new ResizeObserver(() => placePill(g, 'jump')).observe(g));
+      const slideIn = (el, dir) =>
+        anim(
+          el,
+          [
+            { opacity: 0, transform: `translateX(${dir * 16}px)` },
+            { opacity: 1, transform: 'none' },
+          ],
+          200,
+        );
+      /* dialogs and screens */
+      const openDialog = (p, html) => {
+        if (p.querySelector('.overlay')) return;
+        p.insertAdjacentHTML('beforeend', html);
+        const o = p.querySelector('.overlay');
+        anim(o, [{ opacity: 0 }, { opacity: 1 }], 160);
+        anim(
+          o.firstChild,
+          [
+            { opacity: 0, transform: 'translateY(12px) scale(.96)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          200,
+        );
+      };
+      const closeDialog = (p) => {
+        const o = p.querySelector('.overlay');
+        if (!o) return;
+        o.style.pointerEvents = 'none';
+        const a = anim(o, [{ opacity: 1 }, { opacity: 0 }], 120, { fill: 'forwards' });
+        a ? (a.onfinish = () => o.remove()) : o.remove();
+      };
+      const go = (p, id, kind) => {
+        const s = S.find((x) => x.id === id),
+          old = p.querySelector('.screen');
+        p.querySelectorAll('.ghost,.overlay').forEach((e) => e.remove());
+        const g = document.createElement('div');
+        g.className = 'ghost';
+        g.inert = true;
+        g.append(old);
+        p.innerHTML = s.draw();
+        p.dataset.cur = id;
+        const now = p.querySelector('.screen');
+        p.append(g);
+        if (kind === 'up') p.prepend(g);
+        const gone = (frames, ms) => {
+          const a = anim(g, frames, ms, { fill: 'forwards' });
+          a ? (a.onfinish = () => g.remove()) : g.remove();
+        };
+        if (kind === 'up') {
+          anim(now, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 320);
+          if (calm()) anim(now, [{ opacity: 0 }, { opacity: 1 }], 150);
+          gone([{ opacity: 1 }, { opacity: 1 }], 320);
+        } else if (kind === 'down')
+          gone(
+            calm()
+              ? [{ opacity: 1 }, { opacity: 0 }]
+              : [
+                  { opacity: 1, transform: 'none' },
+                  { opacity: 1, transform: 'translateY(100%)' },
+                ],
+            240,
+          );
+        else if (kind === 'pass') {
+          now.classList.add('enter');
+          gone([{ opacity: 1 }, { opacity: 0 }], 120);
+        } else {
+          const d = kind === 'back' ? -1 : 1;
+          anim(
+            now,
+            [
+              { opacity: 0, transform: `translateX(${d * 32}px)` },
+              { opacity: 1, transform: 'none' },
+            ],
+            240,
+          );
+          gone(
+            [
+              { opacity: 1, transform: 'none' },
+              { opacity: 0, transform: `translateX(${-d * 32}px)` },
+            ],
+            160,
+          );
+        }
+        s.live?.(p);
+        s.play?.(p);
+        wire(p);
+      };
+      const LEFT = '.bar .icon-btn:first-child',
+        RIGHT = '.bar .icon-btn:last-child',
+        MAIN = '.acts .primary';
+      const NAV = {
+        home: { [MAIN]: ['names', 'fwd'], '[data-go=rules]': ['rules', 'fwd'] },
+        'home-saved': {
+          [MAIN]: ['team-10', 'fwd'],
+          '[data-go=new]': ['names', 'fwd'],
+          '[data-go=rules]': ['rules', 'fwd'],
+        },
+        rules: { [LEFT]: ['home', 'back'] },
+        names: { [LEFT]: ['home', 'back'], [MAIN]: ['roles', 'fwd'] },
+        roles: { [LEFT]: ['names', 'back'], [MAIN]: ['cover', 'fwd'] },
+        cover: { '.pass': ['pass', 'pass'] },
+        pass: { '.pass': ['reveal-done', 'fwd'] },
+        'reveal-done': { [MAIN]: ['team-10', 'fwd'] },
+        'team-10': {
+          [RIGHT]: ['history', 'up'],
+          [MAIN]: ['vote-count', 'fwd'],
+          '.acts .outline': ['review', 'fwd'],
+          [LEFT]: 'leave',
+        },
+        history: { [LEFT]: ['team-10', 'down'] },
+        'quest-cover': { '.hold': ['pick', 'fwd'] },
+        review: { [LEFT]: ['team-10', 'back'] },
+      };
+      const NAV_NOTE = 'Nút trong màn này bấm được';
+      const wire = (p) => {
+        watchPills(p);
+        p.querySelectorAll('.scroll').forEach(moreMark);
+      };
+      const navigate = (p, e) => {
+        const b = e.target.closest('button');
+        if (!b || b.disabled) return;
+        if (b.closest('.overlay')) {
+          if (b.matches('.outline')) closeDialog(p);
+          else if (p.dataset.cur === 'team-10') go(p, 'home-saved', 'back');
+          else closeDialog(p);
+          return;
+        }
+        for (const [sel, to] of Object.entries(NAV[p.dataset.cur] ?? {}))
+          if (b.matches(sel)) {
+            if (to === 'leave')
+              openDialog(
+                p,
+                dialog(
+                  t('play.leave.title'),
+                  t('play.leave.text'),
+                  t('play.leave.cancel'),
+                  t('play.leave.confirm'),
+                ),
+              );
+            else go(p, ...to);
+            return;
+          }
+      };
+
       const screen = (group, id, title, draw, live, play) =>
         S.push({ group, id, title, draw, live, play });
       /* ---- team ---- */
@@ -2230,6 +2938,7 @@
                 return draw(true);
               s.setAttribute('aria-pressed', !on);
               draw(false);
+              bump(el);
             };
           draw(false);
         },
@@ -2268,7 +2977,7 @@
           .join('')}</g></svg></div>`;
       };
       const cover = ({ name, stage, hold, next, nextOn, down }) =>
-        `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(name.length, 4)}">${esc(name)}</b></h1></div><div class="body"><div class="stage">${stage}</div></div><div class="cover-acts"><button type="button" class="hold${down ? ' down' : ''}"><span>${hold}</span></button>${btn('outline', next, nextOn ? '' : 'disabled')}</div></div>`;
+        `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(name.length, 4)}">${esc(name)}</b></h1></div><div class="body"><div class="stage">${stage}</div></div><div class="cover-acts"><button type="button" class="hold${down ? ' down' : ''}"><span>${hold}</span></button>${btn('outline', next, nextOn ? '' : 'disabled').replace('btn outline', 'btn outline pass')}</div></div>`;
       const knows = (me, other) => {
         const evilMate = ['assassin', 'morgana', 'mordred', 'minion'];
         if (me === 'merlin')
@@ -2304,34 +3013,85 @@
             j === i ? '' : `<li><span>${esc(name)}</span><span>${tag(roles, i, j)}</span></li>`,
           )
           .join('')}</ul></div>`;
-      const holdLive = (secret, closed) => (el) => {
-        const h = el.querySelector('.hold'),
-          st = el.querySelector('.stage'),
-          p = el.querySelector('.cover-acts .btn');
-        const set = (on) => {
-          if (on === h.classList.contains('down')) return;
-          h.classList.toggle('down', on);
-          st.innerHTML = on ? secret() : closed();
-          h.firstChild.textContent = on ? t('play.cover.release') : t('play.cover.hold');
-          if (on) p.disabled = false;
-        };
-        h.onpointerdown = (e) => {
-          if (e.button) return;
-          h.setPointerCapture(e.pointerId);
-          set(true);
-        };
-        for (const k of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
-          h.addEventListener(k, () => set(false));
-        h.onkeydown = (e) => {
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
+      // Opening may animate; covering removes the secret first, in the same task, then brings the cover back over an empty panel.
+      const OPEN_MS = 180,
+        COVER_MS = 240;
+      const holdLive =
+        (secret, closed, label = 'play.cover.hold') =>
+        (el) => {
+          const h = el.querySelector('.hold'),
+            st = el.querySelector('.stage'),
+            p = el.querySelector('.pass');
+          let opening = null;
+          const set = (on) => {
+            if (on === h.classList.contains('down')) return;
+            h.classList.toggle('down', on);
+            h.firstChild.textContent = TEXT.find(
+              (x) => x[0] === (on ? 'play.cover.release' : label),
+            )[ctx.lang === 'vi' ? 1 : 2];
+            if (on) {
+              st.innerHTML = secret();
+              p.disabled = false;
+              opening = anim(
+                st.firstChild,
+                [
+                  { opacity: 0, transform: 'translateY(10px)' },
+                  { opacity: 1, transform: 'none' },
+                ],
+                calm() ? 100 : OPEN_MS,
+              );
+              return;
+            }
+            const panel = st.firstChild,
+              seen = getComputedStyle(panel).opacity,
+              empty = document.createElement('div');
+            empty.className = panel.className;
+            opening?.cancel();
+            st.innerHTML = closed();
+            if (calm()) return;
+            st.prepend(empty);
+            empty.animate([{ opacity: seen }, { opacity: 0 }], {
+              duration: COVER_MS,
+              easing: 'ease-out',
+              fill: 'forwards',
+            }).onfinish = () => empty.remove();
+            st.querySelector('.disc').animate(
+              [
+                { opacity: 0, transform: 'scale(.94)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              { duration: COVER_MS, easing: OUT },
+            );
+          };
+          const inside = (e) => {
+            const r = h.getBoundingClientRect();
+            return (
+              e.clientX >= r.left - 12 &&
+              e.clientX <= r.right + 12 &&
+              e.clientY >= r.top - 12 &&
+              e.clientY <= r.bottom + 12
+            );
+          };
+          h.onpointerdown = (e) => {
+            if (e.button) return;
+            h.setPointerCapture(e.pointerId);
             set(true);
-          }
+          };
+          h.onpointermove = (e) => {
+            if (h.classList.contains('down') && !inside(e)) set(false);
+          };
+          for (const k of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
+            h.addEventListener(k, () => set(false));
+          h.onkeydown = (e) => {
+            if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+              e.preventDefault();
+              set(true);
+            }
+          };
+          h.onkeyup = () => set(false);
+          h.oncontextmenu = (e) => e.preventDefault();
+          document.addEventListener('visibilitychange', () => set(false));
         };
-        h.onkeyup = () => set(false);
-        h.oncontextmenu = (e) => e.preventDefault();
-        document.addEventListener('visibilitychange', () => set(false));
-      };
       const revealCover = (id, title, i, n = 10) =>
         screen(
           'reveal',
@@ -2390,13 +3150,13 @@
       const dialog = (title, text, no, yes, kind = 'primary') =>
         `<div class="overlay"><div class="dialog" role="group" aria-labelledby="dt"><h2 id="dt">${title}</h2><p>${text}</p><div class="acts">${btn('outline', no)}${btn(kind, yes)}</div></div></div>`;
       const seg = (label, items, on) =>
-        `<div class="seg" role="group" aria-label="${label}">${items.map((x, i) => `<button type="button" aria-pressed="${i === on}">${x}</button>`).join('')}</div>`;
+        `<div class="seg" role="group" aria-label="${label}"><i class="pill"></i>${items.map((x, i) => `<button type="button" aria-pressed="${i === on}">${x}</button>`).join('')}</div>`;
       const segLive = (el) =>
         el.querySelectorAll('.seg').forEach(
           (g) =>
             (g.onclick = (e) => {
               const b = e.target.closest('button');
-              if (b) for (const x of g.children) x.setAttribute('aria-pressed', x === b);
+              if (b) pickTab(g, [...g.querySelectorAll('button')].indexOf(b));
             }),
         );
       const prompt = (title, text, main, n = 10) =>
@@ -2405,13 +3165,18 @@
         setTimeout(() => {
           if (el.isConnected) f();
         }, ms);
+      /* ---- side badge: public screens only, never on the reveal, a quest card or the Lady ---- */
+      const side = (k, label) =>
+        `<span class="side-badge ${k}">${icon(k === 'good' ? 'shield' : 'skull')}${label ?? t('side.' + k)}</span>`;
       /* ---- home ---- */
-      const home = (saved) => () =>
-        wrap(
+      const home = (saved) => () => {
+        const rules = `<button type="button" class="btn outline" data-go="rules">${t('home.rules')}</button>`;
+        return wrap(
           `<div class="top"><header class="bar home-bar">${seg(t('language.label'), ['Tiếng Việt', 'English'], ctx.lang === 'vi' ? 0 : 1)}${iconBtn(ctx.theme === 'dark' ? 'sun' : 'moon', ctx.theme === 'dark' ? 'theme.toLight' : 'theme.toDark')}</header></div>`,
           `<div class="body home"><div class="emblem">${ICON_ART}</div><h1>${t('app.title')}</h1><p>${t('app.tagline')}</p></div>`,
-          `<div class="acts col">${saved ? `<button type="button" class="btn primary">${t('home.continue')}<small>${t('home.saved', { count: 7, quest: 3 })}</small></button>${btn('outline', t('home.newGame'))}` : btn('primary', t('home.newGame'))}</div>`,
+          `<div class="acts col">${saved ? `<button type="button" class="btn primary">${t('home.continue')}<small>${t('home.saved', { count: 7, quest: 3 })}</small></button><div class="pair">${btn('outline', t('home.newGame'), 'data-go="new"')}${rules}</div>` : btn('primary', t('home.newGame')) + rules}</div>`,
         );
+      };
       const ICON_ART = `<svg viewBox="-170 -170 340 340" aria-hidden="true"><circle r="118" fill="var(--card)" stroke="var(--border)" stroke-width="5"/>${[
         0, 1, 2, 3, 4, 5, 6,
       ]
@@ -2422,8 +3187,8 @@
         .join(
           '',
         )}<g fill="var(--foreground)">${[0, 1, 2, 3, 4].map((i) => `<path transform="rotate(${i * 72})" d="M0-62L13-26 0-8-13-26z"/>`).join('')}</g></svg>`;
-      screen('home', 'home', 'Lần đầu, chưa có ván', home(false), segLive);
-      screen('home', 'home-saved', 'Có ván đang lưu', home(true), segLive);
+      screen('home', 'home', 'Lần đầu, chưa có ván (bấm thử)', home(false), segLive);
+      screen('home', 'home-saved', 'Có ván đang lưu (bấm thử)', home(true), segLive);
       screen(
         'home',
         'home-replace',
@@ -2438,142 +3203,388 @@
             'destructive',
           ),
       );
-      /* ---- setup ---- */
-      const nameTop = (mode) =>
-        `<div class="top">${bar(t('setup.names.title'), back(), none)}<p class="lead">${t('setup.names.hint')}</p>${seg(t('setup.names.mode'), [t('setup.names.modeNames'), t('setup.names.modeSeats')], mode)}</div>`;
-      const nameRows = (n, errors = {}) =>
-        `<ol class="body scroll rows">${names(n)
-          .map((name, i) => {
-            const e = errors[i],
-              v = e?.value ?? name;
-            return `<li class="row"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}"><input name="player-${i}" value="${esc(v)}" autocomplete="off" spellcheck="false" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}>${[...v].length >= 12 ? `<span class="counter" aria-hidden="true">${[...v].length}/14</span>` : ''}${e ? `<span class="err">${t(e.key, e)}</span>` : ''}</span><button type="button" class="icon-btn" aria-label="${t('setup.names.remove', { name: v || i + 1 })}"${n === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
-          })
+      /* ---- rules ---- */
+      const ruleRoles = (k, list) =>
+        `${side(k, t('play.end.' + k + 'Side'))}<ul class="defs">${list.map((r) => `<li><b>${t('play.roles.' + r)}</b><span>${t('rules.roles.' + r)}</span></li>`).join('')}</ul>`;
+      const ruleTable = () =>
+        `<table><thead><tr><th scope="col">${t('rules.table.players')}</th><th scope="col" class="good">${icon('shield')}<span class="sr">${t('side.good')}</span></th><th scope="col" class="evil">${icon('skull')}<span class="sr">${t('side.evil')}</span></th>${[1, 2, 3, 4, 5].map((n) => `<th scope="col">${t('play.track.quest', { n })}</th>`).join('')}</tr></thead><tbody>${Object.entries(
+          SIZES,
+        )
+          .map(
+            ([n, sizes]) =>
+              `<tr><th scope="row">${n}</th><td>${GOOD[n]}</td><td>${n - GOOD[n]}</td>${sizes.map((s, i) => `<td>${i === 3 ? `<span class="twice${n >= 7 ? '' : ' once'}">${s}<b aria-hidden="true">2${icon('x')}</b>${n >= 7 ? `<span class="sr">, ${t('play.track.twoFails')}</span>` : ''}</span>` : s}</td>`).join('')}</tr>`,
+          )
           .join(
             '',
-          )}<li><button type="button" class="add"${n === 10 ? ' disabled' : ''}>${icon('plus')}${t('setup.names.add')}</button></li></ol>`;
-      const nameActs = (msg, off) =>
-        `<div class="acts col"><p class="msg one">${msg}</p>${btn('primary', t('setup.names.next'), off ? 'disabled' : '')}</div>`;
-      screen(
-        'setup',
-        'names',
-        'Tên, 10 người',
-        () => wrap(nameTop(0), nameRows(10), nameActs(t('setup.names.count', { count: 10 }))),
-        segLive,
-      );
-      screen(
-        'setup',
-        'names-5',
-        'Tên, 5 người: không xóa thêm được',
-        () => wrap(nameTop(0), nameRows(5), nameActs(t('setup.names.countMin'))),
-        segLive,
-      );
-      screen(
-        'setup',
+          )}</tbody></table><p class="legend"><span class="key" aria-hidden="true">2${icon('x')}</span>${t('rules.table.twoFails')}</p>`;
+      const ruleSteps = () =>
+        `<ol class="steps">${['team', 'vote', 'quest', 'result'].map((k, i) => `<li><i aria-hidden="true">${i + 1}</i><p><b>${t('rules.quest.' + k + '.title')}</b>${t('rules.quest.' + k)}</p></li>`).join('')}</ol>`;
+      const plain = (keys) =>
+        `<ul class="dots">${keys.map((k) => `<li>${t(k)}</li>`).join('')}</ul>`;
+      const ruleSection = (title, html) => `<section><h2>${t(title)}</h2>${html}</section>`;
+      const rules = () =>
+        wrap(
+          `<div class="top">${bar(t('rules.title'), back(), none)}</div>`,
+          `<div class="body scroll rules" tabindex="0" role="region" aria-label="${t('rules.title')}"><p class="intro-text">${t('rules.intro')}</p>${ruleSection('rules.roles.title', ruleRoles('good', ['merlin', 'percival', 'servant']) + ruleRoles('evil', ['assassin', 'morgana', 'mordred', 'oberon', 'minion']))}${ruleSection('rules.quest.title', ruleSteps())}${ruleSection('rules.table.title', ruleTable())}${ruleSection('rules.win.title', `<ul class="wins"><li>${side('good', t('play.end.good'))}<span>${t('rules.win.good')}</span></li><li>${side('evil', t('play.end.evil'))}<span>${t('rules.win.evil')}</span></li></ul>` + plain(['rules.win.fails', 'rules.win.rejected', 'rules.win.assassin']))}${ruleSection('rules.lady.title', plain(['rules.lady.holder', 'rules.lady.look', 'rules.lady.pass']))}${ruleSection('rules.tips.title', plain(['rules.tips.talk', 'rules.tips.votes', 'rules.tips.merlin', 'rules.tips.evil']))}</div>`,
+          '',
+        );
+      const scrolled = (sel) => (el) => {
+        const f = () => {
+          const b = el.querySelector('.scroll');
+          b.scrollTop =
+            sel === 'end'
+              ? b.scrollHeight
+              : b.querySelectorAll('section')[sel].offsetTop - b.offsetTop - 4;
+        };
+        requestAnimationFrame(f);
+      };
+      screen('rules', 'rules', 'Luật chơi, đầu trang', rules);
+      screen('rules', 'rules-quest', 'Đã cuộn: một nhiệm vụ', rules, scrolled(1));
+      screen('rules', 'rules-table', 'Đã cuộn: bảng số người', rules, scrolled(2));
+      screen('rules', 'rules-end', 'Đã cuộn: cuối trang', rules, scrolled('end'));
+      /* ---- players ---- */
+      const MAX = 14;
+      const lengthOf = (s) => [...s.trim().normalize('NFC')].length;
+      const problemOf = (list, i) => {
+        const p = list[i],
+          v = p.name.trim().normalize('NFC');
+        if (!v) return p.touched ? 'setup.errors.nameEmpty' : null;
+        if (lengthOf(v) > MAX) return 'setup.errors.nameTooLong';
+        return list.some(
+          (o, j) => j < i && o.name.trim().normalize('NFC').toLowerCase() === v.toLowerCase(),
+        )
+          ? 'setup.errors.nameTaken'
+          : null;
+      };
+      const fieldNote = (v) => (lengthOf(v) >= 12 ? `${lengthOf(v)}/${MAX}` : '');
+      const nameRow = (s, i) => {
+        const p = s.list[i],
+          e = problemOf(s.list, i),
+          name = esc(p.name || i + 1);
+        return s.mode
+          ? `<li class="row" data-key="${p.key}"><button type="button" class="icon-btn grip" aria-label="${t('setup.names.drag', { name: p.name })}">${icon('grip-vertical')}</button><span class="who">${name}</span><button type="button" class="icon-btn up" aria-label="${t('setup.names.up', { name: p.name })}"${i ? '' : ' disabled'}>${icon('arrow-up')}</button><button type="button" class="icon-btn down" aria-label="${t('setup.names.down', { name: p.name })}"${i < s.list.length - 1 ? '' : ' disabled'}>${icon('arrow-down')}</button></li>`
+          : `<li class="row" data-key="${p.key}"><span class="num">${i + 1}</span><span class="field${e ? ' bad' : ''}${s.focus === i ? ' focus' : ''}"><input name="player-${i}" value="${esc(p.name)}" autocomplete="off" spellcheck="false" aria-label="${t('setup.names.input', { n: i + 1 })}"${e ? ' aria-invalid="true"' : ''}><span class="counter" aria-hidden="true">${fieldNote(p.name)}</span><span class="err">${e ? t(e) : ''}</span></span><button type="button" class="icon-btn remove" aria-label="${t('setup.names.remove', { name: p.name || i + 1 })}"${s.list.length === 5 ? ' disabled' : ''}>${icon('x')}</button></li>`;
+      };
+      const nameList = (s) =>
+        s.list.map((_, i) => nameRow(s, i)).join('') +
+        (!s.mode && s.list.length < 10
+          ? `<li data-key="add"><button type="button" class="add">${icon('plus')}${t('setup.names.add')}</button></li>`
+          : '');
+      const nameLine = (s) =>
+        s.removed
+          ? `${t('setup.names.removed', { name: s.removed.player.name || s.removed.at + 1 })} <button type="button" class="link">${t('common.undo')}</button>`
+          : s.list.length === 5
+            ? t('setup.names.countMin')
+            : t('setup.names.count', { count: s.list.length });
+      const nameOk = (s) => s.list.every((p, i) => p.name.trim() && !problemOf(s.list, i));
+      const nameDraw = (make) => () => {
+        const s = make();
+        return wrap(
+          `<div class="top">${bar(t('setup.names.title'), back(), none)}<p class="lead">${t('setup.names.hint')}</p>${seg(t('setup.names.mode'), [t('setup.names.modeNames'), t('setup.names.modeSeats')], s.mode)}</div>`,
+          `<ol class="body scroll rows">${nameList(s)}</ol>`,
+          `<div class="acts col"><p class="msg one" role="status">${nameLine(s)}</p>${btn('primary', t('setup.names.next'), nameOk(s) ? '' : 'disabled')}</div>`,
+        );
+      };
+      const nameLive = (make) => (el) => {
+        const s = make(),
+          ol = el.querySelector('.rows'),
+          line = el.querySelector('.msg'),
+          main = el.querySelector('.primary');
+        let serial = 100;
+        const status = () => {
+          line.innerHTML = nameLine(s);
+          main.disabled = !nameOk(s);
+          ol.onscroll?.();
+        };
+        const paint = () => {
+          ol.innerHTML = nameList(s);
+          status();
+        };
+        // Typing never rebuilds a row: only the marks around the field change, so Telex and VNI are left alone.
+        const marks = () =>
+          [...ol.querySelectorAll('.field')].forEach((f, i) => {
+            const e = problemOf(s.list, i);
+            f.classList.toggle('bad', !!e);
+            f.querySelector('.err').textContent = e
+              ? TEXT.find((x) => x[0] === e)[ctx.lang === 'vi' ? 1 : 2]
+              : '';
+            f.querySelector('.counter').textContent = fieldNote(s.list[i].name);
+            e
+              ? f.firstChild.setAttribute('aria-invalid', 'true')
+              : f.firstChild.removeAttribute('aria-invalid');
+          });
+        const indexOf = (x) =>
+          s.list.findIndex((p) => p.key === x.closest('[data-key]').dataset.key);
+        const swap = (i, j) => {
+          reflow(ol, () => {
+            [s.list[i], s.list[j]] = [s.list[j], s.list[i]];
+            paint();
+          });
+          ol.children[j]
+            .querySelector(j < i ? '.up:not(:disabled)' : '.down:not(:disabled)')
+            ?.focus({ preventScroll: true });
+        };
+        ol.oninput = (e) => {
+          s.list[indexOf(e.target)].name = e.target.value;
+          s.removed = null;
+          marks();
+          status();
+        };
+        ol.addEventListener('focusin', (e) => {
+          if (e.target.matches('input') && s.focus !== undefined) {
+            s.focus = undefined;
+            ol.querySelector('.focus')?.classList.remove('focus');
+          }
+        });
+        ol.addEventListener('focusout', (e) => {
+          if (e.target.matches('input')) {
+            const i = indexOf(e.target);
+            if (s.list[i]) {
+              s.list[i].touched = true;
+              marks();
+            }
+          }
+        });
+        ol.onclick = (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          if (b.matches('.add')) {
+            s.removed = null;
+            reflow(ol, () => {
+              s.list.push({ key: String(serial++), name: '' });
+              paint();
+            });
+            const inputs = ol.querySelectorAll('input');
+            inputs[inputs.length - 1].focus({ preventScroll: true });
+            ol.scrollTop = ol.scrollHeight;
+          }
+          if (b.matches('.remove')) {
+            const i = indexOf(b),
+              li = b.closest('li'),
+              g = li.cloneNode(true),
+              w = li.offsetWidth;
+            g.removeAttribute('data-key');
+            g.inert = true;
+            g.classList.add('leaving');
+            g.style.cssText = `top:${li.offsetTop}px;width:${w}px`;
+            reflow(ol, () => {
+              const [player] = s.list.splice(i, 1);
+              s.removed = { player, at: i };
+              s.focus = undefined;
+              paint();
+            });
+            ol.append(g);
+            const a = anim(
+              g,
+              [
+                { opacity: 1, transform: 'none' },
+                { opacity: 0, transform: 'translateX(-16px)' },
+              ],
+              160,
+              { fill: 'forwards' },
+            );
+            a ? (a.onfinish = () => g.remove()) : g.remove();
+          }
+          if (b.matches('.up')) swap(indexOf(b), indexOf(b) - 1);
+          if (b.matches('.down')) swap(indexOf(b), indexOf(b) + 1);
+        };
+        line.onclick = (e) => {
+          if (!e.target.closest('.link')) return;
+          reflow(ol, () => {
+            s.list.splice(s.removed.at, 0, s.removed.player);
+            s.removed = null;
+            paint();
+          });
+        };
+        el.querySelector('.seg').onclick = (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          const i = b.nextElementSibling?.matches('button') ? 0 : 1,
+            dir = pickTab(b.parentElement, i);
+          if (!dir) return;
+          s.mode = i;
+          s.focus = undefined;
+          paint();
+          slideIn(ol, dir);
+        };
+        ol.onpointerdown = (e) => {
+          const grip = e.target.closest('.grip');
+          if (!grip || e.button) return;
+          e.preventDefault();
+          const li = grip.closest('li'),
+            h = li.offsetHeight;
+          let at = indexOf(grip),
+            y0 = e.clientY;
+          li.classList.add('drag');
+          const move = (m) => {
+            let dy = m.clientY - y0;
+            const step = dy > h / 2 && at < s.list.length - 1 ? 1 : dy < -h / 2 && at > 0 ? -1 : 0;
+            if (step) {
+              const other = ol.children[at + step];
+              step > 0 ? li.before(other) : li.after(other);
+              [s.list[at], s.list[at + step]] = [s.list[at + step], s.list[at]];
+              at += step;
+              y0 += step * h;
+              dy -= step * h;
+              anim(other, [{ transform: `translateY(${step * h}px)` }, { transform: 'none' }], 180);
+            }
+            li.style.transform = `translateY(${dy}px)`;
+          };
+          const up = () => {
+            document.removeEventListener('pointermove', move);
+            document.removeEventListener('pointerup', up);
+            document.removeEventListener('pointercancel', up);
+            const from = li.style.transform;
+            paint();
+            if (from) anim(ol.children[at], [{ transform: from }, { transform: 'none' }], 180);
+          };
+          document.addEventListener('pointermove', move);
+          document.addEventListener('pointerup', up);
+          document.addEventListener('pointercancel', up);
+        };
+      };
+      const players =
+        (n, o = {}) =>
+        () => ({
+          mode: 0,
+          ...o,
+          list: names(n).map((name, i) => ({
+            key: String(i),
+            name: o.with?.[i] ?? name,
+            touched: true,
+          })),
+        });
+      const nameScreen = (id, title, make) =>
+        screen('setup', id, title, nameDraw(make), nameLive(make));
+      nameScreen('names', 'Tên, đủ 10 người: không còn nút thêm (bấm thử)', players(10));
+      nameScreen('names-9', 'Tên, 9 người: có nút thêm', players(9));
+      nameScreen('names-5', 'Tên, 5 người: không xóa thêm được', players(5));
+      nameScreen('names-focus', 'Đang gõ: chỉ có gạch dưới', players(7, { focus: 1 }));
+      nameScreen(
         'names-errors',
         'Ba lỗi của tên',
-        () =>
-          wrap(
-            nameTop(0),
-            nameRows(7, {
-              1: { value: '', key: 'setup.errors.nameEmpty' },
-              3: { value: 'an', key: 'setup.errors.nameTaken' },
-              4: { value: 'Nguyễn Hoàng Bảo Trâm', key: 'setup.errors.nameTooLong', count: 21 },
-            }),
-            nameActs(t('setup.names.count', { count: 7 }), true),
-          ),
-        segLive,
+        players(7, { with: { 1: '', 3: 'an', 4: 'Nguyễn Hoàng Bảo Trâm' } }),
       );
-      screen(
-        'setup',
-        'names-undo',
-        'Vừa xóa một người',
-        () =>
-          wrap(
-            nameTop(0),
-            nameRows(9),
-            nameActs(
-              `${t('setup.names.removed', { name: 'Thảo' })} <button type="button" class="link">${t('common.undo')}</button>`,
-            ),
-          ),
-        segLive,
+      nameScreen(
+        'names-focus-error',
+        'Đang gõ ở ô có lỗi',
+        players(7, { focus: 4, with: { 1: '', 3: 'an', 4: 'Nguyễn Hoàng Bảo Trâm' } }),
       );
-      screen(
-        'setup',
-        'seats',
-        'Đổi chỗ, đang kéo Dũng',
-        () =>
-          wrap(
-            nameTop(1),
-            `<ol class="body scroll rows">${names(10)
-              .map(
-                (name, i) =>
-                  `<li class="row${i === 3 ? ' drag' : ''}"><button type="button" class="icon-btn grip" aria-label="${t('setup.names.drag', { name })}">${icon('grip-vertical')}</button><span class="who">${esc(name)}</span><button type="button" class="icon-btn" aria-label="${t('setup.names.up', { name })}"${i ? '' : ' disabled'}>${icon('arrow-up')}</button><button type="button" class="icon-btn" aria-label="${t('setup.names.down', { name })}"${i < 9 ? '' : ' disabled'}>${icon('arrow-down')}</button></li>`,
-              )
-              .join('')}</ol>`,
-            nameActs(t('setup.names.count', { count: 10 })),
-          ),
-        segLive,
-      );
+      nameScreen('names-undo', 'Vừa xóa một người', () => ({
+        ...players(9)(),
+        removed: { at: 9, player: { key: '9', name: 'Thảo', touched: true } },
+      }));
+      nameScreen('seats', 'Đổi chỗ: kéo tay nắm hoặc bấm mũi tên', players(10, { mode: 1 }));
+      /* ---- roles ---- */
       const GOOD = { 5: 3, 6: 4, 7: 4, 8: 5, 9: 6, 10: 6 };
-      const roles = (n, on, preset, lady, note) => () => {
+      const SUGGESTED = {
+        5: ['percival', 'morgana'],
+        6: ['percival', 'morgana'],
+        7: ['percival', 'morgana', 'mordred'],
+        8: ['percival', 'morgana', 'mordred'],
+        9: ['percival', 'morgana', 'mordred'],
+        10: ['percival', 'morgana', 'mordred', 'oberon'],
+      };
+      const OPTIONAL = ['percival', 'morgana', 'mordred', 'oberon'];
+      const presetOf = (s) =>
+        [SUGGESTED[s.n], []].findIndex(
+          (p) => p.length === s.on.length && p.every((r) => s.on.includes(r)),
+        );
+      const roleNote = (s) => {
+        const places = s.n - GOOD[s.n];
+        if (1 + s.on.filter((x) => x !== 'percival').length > places)
+          return ['error', t('setup.errors.tooManyEvil', { count: places })];
+        if (s.on.includes('morgana') && !s.on.includes('percival'))
+          return ['advice', t('setup.advice.morganaWithoutPercival')];
+        if (
+          s.n === 5 &&
+          s.on.includes('percival') &&
+          !s.on.includes('mordred') &&
+          !s.on.includes('morgana')
+        )
+          return ['advice', t('setup.advice.percivalNeedsEvil')];
+        return null;
+      };
+      const roleSum = (s) => {
         const r = (k) => t('play.roles.' + k),
-          evil = on.filter((x) => x !== 'percival'),
+          places = s.n - GOOD[s.n],
           g = [r('merlin')],
           e = [r('assassin')];
-        if (on.includes('percival')) g.push(r('percival'));
-        g.push(`${r('servant')} x${GOOD[n] - g.length}`);
-        e.push(...evil.map(r));
-        const mi = n - GOOD[n] - e.length;
-        if (mi > 0) e.push(`${r('minion')} x${mi}`);
+        if (s.on.includes('percival')) g.push(r('percival'));
+        g.push(`${r('servant')} x${GOOD[s.n] - g.length}`);
+        e.push(...OPTIONAL.filter((x) => x !== 'percival' && s.on.includes(x)).map(r));
+        if (places > e.length) e.push(`${r('minion')} x${places - e.length}`);
+        return `<p>${side('good', `${t('side.good')} ${GOOD[s.n]}`)}<span>${g.join(', ')}</span></p><p>${side('evil', `${t('side.evil')} ${places}`)}<span>${e.join(', ')}</span></p>`;
+      };
+      const noteHtml = (n) =>
+        n ? icon(n[0] === 'error' ? 'triangle-alert' : 'info') + `<span>${n[1]}</span>` : '';
+      const roleDraw = (make) => () => {
+        const s = make(),
+          n = roleNote(s);
         return wrap(
-          `<div class="top">${bar(t('setup.roles.title'), back(), none)}${seg(t('setup.roles.preset'), [t('setup.roles.suggested'), t('setup.roles.basic')], preset)}<div class="sum"><p><b>${t('setup.roles.good', { count: GOOD[n] })}</b> ${g.join(', ')}</p><p><b>${t('setup.roles.evil', { count: n - GOOD[n] })}</b> ${e.join(', ')}</p></div></div>`,
-          `<ul class="body scroll rows">${['percival', 'morgana', 'mordred', 'oberon', 'lady'].map((k) => `<li><button type="button" role="switch" class="switch-row" aria-checked="${k === 'lady' ? lady : on.includes(k)}"><span><b>${k === 'lady' ? t('setup.roles.lady') : r(k)}</b><small>${k === 'lady' ? t('setup.roles.ladyAbout') : t('setup.roles.about.' + k)}</small></span><i class="switch"></i></button></li>`).join('')}</ul>`,
-          `<div class="acts col"><p class="msg two ${note?.[0] ?? ''}">${note ? icon(note[0] === 'error' ? 'triangle-alert' : 'info') + `<span>${t(note[1], { count: n - GOOD[n] })}</span>` : ''}</p>${btn('primary', t('setup.roles.start'), note?.[0] === 'error' ? 'disabled' : '')}</div>`,
+          `<div class="top">${bar(t('setup.roles.title'), back(), none)}${seg(t('setup.roles.preset'), [t('setup.roles.suggested'), t('setup.roles.basic')], presetOf(s))}<div class="sum">${roleSum(s)}</div></div>`,
+          `<ul class="body scroll rows">${[...OPTIONAL, 'lady'].map((k) => `<li><button type="button" role="switch" class="switch-row" data-role="${k}" aria-checked="${k === 'lady' ? s.lady : s.on.includes(k)}"><span><span class="role-name"><b>${k === 'lady' ? t('setup.roles.lady') : t('play.roles.' + k)}</b>${k === 'lady' ? '' : side(k === 'percival' ? 'good' : 'evil')}</span><small>${k === 'lady' ? t('setup.roles.ladyAbout') : t('setup.roles.about.' + k)}</small></span><i class="switch"></i></button></li>`).join('')}</ul>`,
+          `<div class="acts col"><p class="msg two ${n?.[0] ?? ''}" role="status">${noteHtml(n)}</p>${btn('primary', t('setup.roles.start'), n?.[0] === 'error' ? 'disabled' : '')}</div>`,
         );
       };
-      const switchLive = (el) => {
-        segLive(el);
+      const roleLive = (make) => (el) => {
+        const s = make(),
+          g = el.querySelector('.seg'),
+          sum = el.querySelector('.sum'),
+          msg = el.querySelector('.msg');
+        const paint = (dir) => {
+          el.querySelectorAll('[role=switch]').forEach((b) => {
+            const k = b.dataset.role;
+            b.setAttribute('aria-checked', k === 'lady' ? s.lady : s.on.includes(k));
+          });
+          const html = roleSum(s);
+          if (sum.innerHTML !== html) {
+            sum.innerHTML = html;
+            dir ? slideIn(sum, dir) : anim(sum, [{ opacity: 0.4 }, { opacity: 1 }], 160);
+          }
+          const n = roleNote(s),
+            was = msg.textContent;
+          msg.className = `msg two ${n?.[0] ?? ''}`;
+          msg.innerHTML = noteHtml(n);
+          if (n && msg.textContent !== was) anim(msg, [{ opacity: 0 }, { opacity: 1 }], 160);
+          el.querySelector('.primary').disabled = n?.[0] === 'error';
+        };
         el.querySelectorAll('[role=switch]').forEach(
-          (s) =>
-            (s.onclick = () =>
-              s.setAttribute('aria-checked', s.getAttribute('aria-checked') !== 'true')),
+          (b) =>
+            (b.onclick = () => {
+              const k = b.dataset.role;
+              if (k === 'lady') s.lady = !s.lady;
+              else s.on = s.on.includes(k) ? s.on.filter((x) => x !== k) : [...s.on, k];
+              pickTab(g, presetOf(s));
+              paint(0);
+            }),
         );
+        g.onclick = (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          const i = b.nextElementSibling?.matches('button') ? 0 : 1,
+            same = b.getAttribute('aria-pressed') === 'true';
+          if (same) return;
+          const dir = pickTab(g, i);
+          s.on = [...[SUGGESTED[s.n], []][i]];
+          paint(dir);
+        };
       };
-      screen(
-        'setup',
-        'roles',
-        'Vai gợi ý, 10 người',
-        roles(10, ['percival', 'morgana', 'mordred', 'oberon'], 0, true),
-        switchLive,
-      );
-      screen('setup', 'roles-basic', 'Bộ cơ bản, 7 người', roles(7, [], 1, false), switchLive);
-      screen(
-        'setup',
+      const roleScreen = (id, title, n, on, lady) => {
+        const make = () => ({ n, on: [...on], lady });
+        screen('setup', id, title, roleDraw(make), roleLive(make));
+      };
+      roleScreen('roles', 'Vai gợi ý, 10 người (bấm thử)', 10, SUGGESTED[10], true);
+      roleScreen('roles-basic', 'Bộ cơ bản, 7 người', 7, [], false);
+      roleScreen(
         'roles-advice',
-        'Lời nhắc: vẫn chia vai được',
-        roles(8, ['morgana', 'mordred'], -1, false, [
-          'advice',
-          'setup.advice.morganaWithoutPercival',
-        ]),
-        switchLive,
+        'Chỉnh tay: không tab nào sáng, có lời nhắc',
+        8,
+        ['morgana', 'mordred'],
+        false,
       );
-      screen(
-        'setup',
-        'roles-advice5',
-        'Lời nhắc ván 5 người',
-        roles(5, ['percival'], -1, false, ['advice', 'setup.advice.percivalNeedsEvil']),
-        switchLive,
-      );
-      screen(
-        'setup',
-        'roles-error',
-        'Lỗi: quá nhiều vai Ác',
-        roles(7, ['percival', 'morgana', 'mordred', 'oberon'], -1, false, [
-          'error',
-          'setup.errors.tooManyEvil',
-        ]),
-        switchLive,
-      );
+      roleScreen('roles-advice5', 'Lời nhắc ván 5 người', 5, ['percival'], false);
+      roleScreen('roles-error', 'Lỗi: quá nhiều vai Ác', 7, OPTIONAL, false);
       /* ---- reveal, rest ---- */
       const enter = (el) => el.querySelector('.screen').classList.add('enter');
       screen(
@@ -2587,7 +3598,10 @@
             hold: t('play.cover.hold'),
             next: t('play.cover.next', { name: names(10)[2] }),
           }),
-        null,
+        holdLive(
+          () => slab(1, ROLE, 10),
+          () => disc(10),
+        ),
         enter,
       );
       screen('reveal', 'reveal-done', 'Mọi người đã xem vai', () =>
@@ -2606,6 +3620,23 @@
               `<button type="button" class="${seatClass(name)}">${seatBody(name)}</button>`,
           }),
           '',
+        ),
+      );
+      screen(
+        'reveal',
+        'review-cover',
+        'Xem lại vai: giữ nút để thử',
+        () =>
+          cover({
+            name: names(10)[6],
+            stage: disc(10),
+            hold: t('play.cover.hold'),
+            next: t('common.continue'),
+            nextOn: false,
+          }),
+        holdLive(
+          () => slab(6, ROLE, 10),
+          () => disc(10),
         ),
       );
       screen('reveal', 'review-hold', 'Xem lại vai: đang giữ', () =>
@@ -2698,6 +3729,7 @@
             s.querySelector('.vote-sr').textContent =
               ', ' + t(v[i] ? 'play.seat.approves' : 'play.seat.rejects');
             el.querySelector('.center').innerHTML = voteCount(v);
+            bump(el);
           };
         });
       };
@@ -2756,64 +3788,125 @@
         enter,
       );
       /* ---- quest ---- */
-      const qcover = () =>
-        `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(names(10)[1].length, 4)}">${esc(names(10)[1])}</b></h1><p class="lead">${t('play.quest.progress', { n: 4, index: 1, count: 5 })}</p></div><div class="body"><div class="stage">${disc(10)}</div></div><div class="cover-acts"><button type="button" class="hold tap"><span>${t('play.quest.open')}</span></button></div></div>`;
-      screen('quest', 'quest-cover', 'Màn che của từng người', qcover);
-      const choose = (sel, side) => () => {
-        const order = side === 'good' ? ['success', 'fail'] : ['fail', 'success'];
-        return wrap(
+      const qcover = (who = 1, turn = 1) =>
+        `<div class="screen cover"><div class="top"><h1>${t('play.cover.passTo')} <b style="--len:${Math.max(names(10)[who].length, 4)}">${esc(names(10)[who])}</b></h1><p class="lead">${t('play.quest.progress', { n: 4, index: turn, count: 5 })}</p></div><div class="body"><div class="stage">${disc(10)}</div></div><div class="cover-acts"><button type="button" class="hold tap"><span>${t('play.quest.open')}</span></button></div></div>`;
+      screen('quest', 'quest-cover', 'Màn che của từng người (bấm thử)', () => qcover());
+      // Hold a card to play it. The progress line sits apart from the cards and grows from its middle, so it points at neither.
+      const HOLD_MS = 500,
+        ORDER = ['fail', 'success'];
+      const choose = (msg, down) => () =>
+        wrap(
           `<div class="top"><h1 class="mid-title">${t('play.quest.title')}</h1><p class="lead"><b>${esc(names(10)[1])}</b></p></div>`,
-          `<div class="body pick">${order.map((k) => `<button type="button" class="qcard" data-k="${k}" aria-pressed="${sel === k}">${t('play.cards.' + k)}</button>`).join('')}</div>`,
-          `<div class="acts col"><p class="msg two" role="status">${pickMsg(sel, side)}</p>${btn('primary', t('play.quest.confirm'), sel ? '' : 'disabled')}</div>`,
+          `<div class="body pick">${ORDER.map((k) => `<button type="button" class="qcard" data-k="${k}"><span class="pat">${STAR}</span><span>${t('play.cards.' + k)}</span></button>`).join('')}</div>`,
+          `<div class="acts col"><div class="holdbar" aria-hidden="true"><i${down ? ' style="transform:scaleX(.6)"' : ''}></i></div><p class="msg three" role="status">${t(msg)}</p></div>`,
         );
-      };
-      const pickMsg = (sel, side) =>
-        t(
-          !sel
-            ? 'play.quest.hint'
-            : sel === 'success'
-              ? 'play.quest.chosenSuccess'
-              : side === 'good'
-                ? 'play.quest.refused'
-                : 'play.quest.chosenFail',
-        );
-      const pickLive = (side) => (el) =>
-        el.querySelectorAll('.qcard').forEach(
-          (c) =>
-            (c.onclick = () => {
-              el.querySelectorAll('.qcard').forEach((x) => x.setAttribute('aria-pressed', x === c));
-              el.querySelector('.msg').innerHTML = pickMsg(c.dataset.k, side);
-              el.querySelector('.primary').disabled = false;
+      const pickLive = (side) => (el) => {
+        const line = el.querySelector('.holdbar i'),
+          msg = el.querySelector('.msg');
+        const say = (k) => {
+          msg.innerHTML = t(k);
+        };
+        // The hold in progress: its card, and the pointer or key that started it. Nothing else may end it: pressing one card blurs the other, also when a second finger does it. So blur counts only for a key, or when the whole window loses focus.
+        let held = null;
+        const end = () => {
+          clearTimeout(held.timer);
+          held.run.cancel();
+          held = null;
+        };
+        const cancel = () => {
+          if (!held) return;
+          end();
+          say('play.quest.holdEarly');
+        };
+        const start = (card, by) => {
+          if (held) return false;
+          say('play.quest.holdHint');
+          held = {
+            card,
+            by,
+            run: line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+              duration: HOLD_MS,
+              fill: 'forwards',
+              easing: calm() ? 'steps(4,end)' : 'linear',
             }),
-        );
+            timer: setTimeout(() => {
+              end();
+              if (card.dataset.k === 'fail' && side === 'good') say('play.quest.refused');
+              else go(el, 'quest-next', 'pass');
+            }, HOLD_MS),
+          };
+          return true;
+        };
+        el.querySelectorAll('.qcard').forEach((c) => {
+          const mine = (by) => held?.card === c && held.by === by,
+            letGo = (e) => {
+              if (mine(e.pointerId)) cancel();
+            };
+          c.onpointerdown = (e) => {
+            if (!e.button && start(c, e.pointerId)) c.setPointerCapture(e.pointerId);
+          };
+          c.onpointerup = c.onpointercancel = c.onlostpointercapture = letGo;
+          c.onpointermove = (e) => {
+            const r = c.getBoundingClientRect();
+            if (
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom
+            )
+              letGo(e);
+          };
+          c.onkeydown = (e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              if (!e.repeat) start(c, e.key);
+            }
+          };
+          c.onkeyup = (e) => {
+            if (mine(e.key)) cancel();
+          };
+          c.onblur = () => {
+            if (held?.card === c && (typeof held.by === 'string' || !document.hasFocus())) cancel();
+          };
+          c.oncontextmenu = (e) => e.preventDefault();
+        });
+        document.addEventListener('visibilitychange', cancel);
+      };
       screen(
         'quest',
         'pick',
-        'Chưa chọn, chạm thử như phe Thiện',
-        choose(null, 'good'),
+        'Chờ chọn: giữ một lá, thử như phe Thiện',
+        choose('play.quest.holdHint'),
         pickLive('good'),
       );
       screen(
         'quest',
-        'pick-success',
-        'Đang chọn Thành công',
-        choose('success', 'good'),
-        pickLive('good'),
+        'pick-evil',
+        'Chờ chọn: thử như phe Ác',
+        choose('play.quest.holdHint'),
+        pickLive('evil'),
+      );
+      screen(
+        'quest',
+        'pick-hold',
+        'Đang giữ, chưa đủ nửa giây',
+        choose('play.quest.holdHint', true),
+      );
+      screen(
+        'quest',
+        'pick-early',
+        'Thả sớm: chưa nộp gì',
+        choose('play.quest.holdEarly'),
+        pickLive('evil'),
       );
       screen(
         'quest',
         'pick-refused',
-        'Phe Thiện chọn Thất bại: từ chối kín đáo',
-        choose('fail', 'good'),
+        'Phe Thiện giữ Thất bại: từ chối bằng chữ',
+        choose('play.quest.refused'),
         pickLive('good'),
       );
-      screen(
-        'quest',
-        'pick-fail',
-        'Phe Ác chọn Thất bại, hai lá đổi bên',
-        choose('fail', 'evil'),
-        pickLive('evil'),
-      );
+      screen('quest', 'quest-next', 'Đã nộp: sang màn che của người kế', () => qcover(2, 2));
       screen('quest', 'quest-done', 'Cả đội đã nộp lá', () =>
         prompt(t('play.table.place'), t('play.quest.allPlayed'), t('play.quest.turn')),
       );
@@ -2959,7 +4052,17 @@
           nextOn: !!k,
           down: !!k,
         });
-      screen('lady', 'lady-cover', 'Màn che của người giữ', ladyCover(null));
+      screen(
+        'lady',
+        'lady-cover',
+        'Màn che của người giữ, giữ nút để thử',
+        ladyCover(null),
+        holdLive(
+          () => ladySlab('good'),
+          () => disc(10),
+          'play.lady.hold',
+        ),
+      );
       screen('lady', 'lady-good', 'Đang giữ: phe Thiện', ladyCover('good'));
       screen('lady', 'lady-evil', 'Đang giữ: phe Ác', ladyCover('evil'));
       screen('lady', 'lady-done', 'Tiên nữ sang tay', () =>
@@ -3072,8 +4175,8 @@
       const end =
         (good, reason, target, results, cards = CARDS) =>
         () => {
-          const list = (side, evil) =>
-            `<li class="side ${evil ? 'evil' : 'good'}"><h2>${t(side)}</h2><span class="cells" aria-hidden="true">${[1, 2, 3, 4, 5].map((x) => `<i>${x}</i>`).join('')}</span></li>` +
+          const list = (key, evil) =>
+            `<li class="side"><h2>${side(evil ? 'evil' : 'good', t(key))}</h2><span class="cells" aria-hidden="true">${[1, 2, 3, 4, 5].map((x) => `<i>${x}</i>`).join('')}</span></li>` +
             names()
               .map((name, i) =>
                 EVIL.includes(ROLE[i]) !== evil
@@ -3193,8 +4296,108 @@
           ),
         teamUnder.live,
       );
+      /* ---- motion ---- */
+      const advance = (el) =>
+        wait(
+          700,
+          () => {
+            const halo = el.querySelector('.halo').getBoundingClientRect(),
+              crown = el.querySelector('.badge.l').getBoundingClientRect(),
+              seats = [...el.querySelectorAll('.seat')],
+              li = [...el.querySelectorAll('.ring li')],
+              lead = el.querySelector('.lead b');
+            el.querySelector('.track').outerHTML = track(10, [true, false, true]);
+            const marks = el.querySelectorAll('.track .mark');
+            anim(
+              marks[2],
+              [
+                { opacity: 0, transform: 'scale(.7)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              240,
+            );
+            travel(el.querySelector('.halo'), halo, 360);
+            seats[4].innerHTML = seatBody(names(10)[4]);
+            seats[5].innerHTML = seatBody(names(10)[5], { leader: true });
+            travel(seats[5].querySelector('.badge.l'), crown, 360);
+            lead.textContent = names(10)[5];
+            anim(lead, [{ opacity: 0 }, { opacity: 1 }], 200);
+            el.querySelector('.rej').outerHTML = rejected(0);
+          },
+          el,
+        );
+      const before = team(10, 2, [], 1, 4);
+      screen(
+        'motion',
+        'm-advance',
+        'Ô nhiệm vụ tiến một bước, vương miện sang ghế kế',
+        before.draw,
+        before.live,
+        advance,
+      );
+      const auto = (id, title, from, steps) =>
+        screen(
+          'motion',
+          id,
+          title,
+          S.find((x) => x.id === from).draw,
+          (el) => {
+            el.dataset.cur = from;
+            S.find((x) => x.id === from).live?.(el);
+          },
+          (el) => steps.forEach(([ms, f]) => wait(ms, () => f(el), el)),
+        );
+      auto('m-screens', 'Sang màn kế, rồi quay lại', 'home', [
+        [700, (el) => go(el, 'names', 'fwd')],
+        [1900, (el) => go(el, 'home', 'back')],
+      ]);
+      auto('m-history', 'Mở và đóng lịch sử', 'team-10', [
+        [700, (el) => go(el, 'history', 'up')],
+        [2100, (el) => go(el, 'team-10', 'down')],
+      ]);
+      auto('m-dialog', 'Mở và đóng hộp thoại', 'team-10', [
+        [
+          700,
+          (el) =>
+            openDialog(
+              el,
+              dialog(
+                t('play.leave.title'),
+                t('play.leave.text'),
+                t('play.leave.cancel'),
+                t('play.leave.confirm'),
+              ),
+            ),
+        ],
+        [2100, closeDialog],
+      ]);
+      auto('m-seats', 'Chọn ghế, số ở giữa đổi theo', 'team-10', [
+        [700, (el) => el.querySelectorAll('.seat')[9].click()],
+        [1500, (el) => el.querySelectorAll('.seat')[9].click()],
+        [2300, (el) => el.querySelectorAll('.seat')[0].click()],
+      ]);
+      auto('m-tabs', 'Viên chọn trượt giữa hai mục', 'names', [
+        [700, (el) => el.querySelectorAll('.seg button')[1].click()],
+        [1700, (el) => el.querySelectorAll('.seg button')[0].click()],
+      ]);
+      auto('m-rows', 'Xóa, rồi hoàn tác một người', 'names', [
+        [700, (el) => el.querySelectorAll('.remove')[2].click()],
+        [1900, (el) => el.querySelector('.link').click()],
+      ]);
+      auto('m-hold', 'Giữ và thả màn che', 'cover', [
+        [
+          700,
+          (el) =>
+            el.querySelector('.hold').dispatchEvent(new KeyboardEvent('keydown', { key: ' ' })),
+        ],
+        [
+          2200,
+          (el) => el.querySelector('.hold').dispatchEvent(new KeyboardEvent('keyup', { key: ' ' })),
+        ],
+      ]);
       const GROUPS = {
         home: 'Trang chủ',
+        rules: 'Luật chơi',
         setup: 'Tạo ván',
         reveal: 'Xem vai',
         team: 'Chọn đội',
@@ -3206,6 +4409,7 @@
         end: 'Kết thúc',
         history: 'Lịch sử',
         dialog: 'Hộp thoại',
+        motion: 'Chuyển động',
       };
 
       /* ---- page ---- */
@@ -3221,11 +4425,13 @@
         const p = document.createElement('section');
         p.className = 'phone';
         p.dataset.id = s.id;
+        p.dataset.cur = s.id;
+        p.addEventListener('click', (e) => navigate(p, e));
         p.setAttribute('aria-label', s.title);
         p.innerHTML = s.draw();
         s.live?.(p);
         s.play?.(p);
-        p.querySelectorAll('.scroll').forEach(moreMark);
+        wire(p);
         return p;
       };
       const render = () => {
