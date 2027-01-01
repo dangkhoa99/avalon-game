@@ -1,4 +1,8 @@
-import { ConstClassValuesRule, ReactLintConfig } from '@venizia/dev-configs/linters';
+import {
+  ConstClassValuesRule,
+  PreferFrameworkAPIRule,
+  ReactLintConfig,
+} from '@venizia/dev-configs/linters';
 
 const TESTS = ['**/src/__tests__/**'];
 
@@ -35,6 +39,8 @@ const BANNED_CLASSES = [
 export default ReactLintConfig.create({
   rules: {
     [ConstClassValuesRule.NAME]: ConstClassValuesRule.build({ severity: 'error' }),
+    // Its hooks come from `@venizia/ardor-react`, which this app does not use.
+    [PreferFrameworkAPIRule.NAME]: PreferFrameworkAPIRule.build({ hooks: false }),
     'jsx-a11y/anchor-ambiguous-text': 'error',
     'jsx-a11y/autocomplete-valid': 'error',
     'jsx-a11y/img-redundant-alt': 'error',
