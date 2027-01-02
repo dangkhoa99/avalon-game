@@ -12,6 +12,7 @@
         "@dnd-kit/utilities": "^3.2.2",
         "@fontsource-variable/alegreya": "^6.0.2",
         "@fontsource/alegreya-sans": "^6.0.2",
+        "@vercel/analytics": "^2.0.1",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.5.2",
         "i18next": "^27.2.17",
@@ -606,6 +607,8 @@
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.1.2", "", { "os": "win32", "cpu": "x64" }, "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ=="],
 
     "@venizia/dev-configs": ["@venizia/dev-configs@0.5.2-1", "", { "dependencies": { "oxc-parser": "^0.163.0" }, "peerDependencies": { "eslint": "^9.0.0 || ^10.0.0" }, "optionalPeers": ["eslint"], "bin": { "devz": "dist/cli/index.js" } }, "sha512-3YcGeL4pT/pbC5a781mtUWCdsvdmGXWLwp3o2kbBbMrPF3+IBK09Jx1zDH/oWoyanIesSJPYBjDms4U1s3C7tg=="],
+
+    "@vercel/analytics": ["@vercel/analytics@2.0.1", "", { "peerDependencies": { "@remix-run/react": "^2", "@sveltejs/kit": "^1 || ^2", "next": ">= 13", "nuxt": ">= 3", "react": "^18 || ^19 || ^19.0.0-rc", "svelte": ">= 4", "vue": "^3", "vue-router": "^4" }, "optionalPeers": ["@remix-run/react", "@sveltejs/kit", "next", "nuxt", "react", "svelte", "vue", "vue-router"] }, "sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g=="],
 
     "@vite-pwa/assets-generator": ["@vite-pwa/assets-generator@2.0.0", "", { "dependencies": { "cac": "^7.0.0", "consola": "^3.4.2", "picocolors": "^1.1.1", "sharp": "^0.35.4", "sharp-ico": "^0.1.5", "unconfig": "^7.5.0" }, "bin": { "pwa-assets-generator": "./bin/pwa-assets-generator.mjs" } }, "sha512-GBjHBLBzOP1GDJTc7MjeDdeJTi+PS9eFjw3HYjNHXnEbkS7vRS/YFwl8VW5/4vWF0Fo35Mji1yXAABvSVzu0Ew=="],
 

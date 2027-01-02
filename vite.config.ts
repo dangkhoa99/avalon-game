@@ -5,6 +5,10 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  define: {
+    // Vercel sets VERCEL=1 while it builds; only there does /_vercel/insights exist.
+    'import.meta.env.VITE_ON_VERCEL': JSON.stringify(process.env.VERCEL === '1'),
+  },
   plugins: [
     react(),
     tailwindcss(),
