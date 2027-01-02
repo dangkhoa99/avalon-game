@@ -10,6 +10,7 @@ import {
   openApp,
   resetApp,
   seatNames,
+  skipGuard,
 } from '../helpers/app';
 
 beforeEach(resetApp);
@@ -86,11 +87,18 @@ describe('names', () => {
     seatNames({ count: 5 });
     openApp({ path: '/setup' });
 
-    fireEvent.click(getButton('Add a player'), { detail: 1 });
+    skipGuard();
+
+    const tapAdd = () => {
+      fireEvent.pointerDown(getButton('Add a player'));
+      fireEvent.click(getButton('Add a player'), { detail: 1 });
+    };
+
+    tapAdd();
     expect(document.activeElement).toBe(document.body);
 
     getName(1).focus();
-    fireEvent.click(getButton('Add a player'), { detail: 1 });
+    tapAdd();
     expect(document.activeElement).toBe(getName(7));
   });
 
